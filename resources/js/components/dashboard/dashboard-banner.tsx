@@ -22,7 +22,7 @@ export function DashboardBanner({ headline, stats }: DashboardBannerProps) {
                 {day}
             </span>
             <div className="relative flex flex-col gap-1 p-6">
-                <p className="text-sm">{label}</p>
+                <p className="text-sm">Today, {label}</p>
                 <h1 className="max-w-2xl text-2xl font-semibold sm:text-3xl">{headline}</h1>
             </div>
             <BannerStats stats={stats} className="bg-primary-hover" />

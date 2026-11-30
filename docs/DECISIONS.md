@@ -52,3 +52,4 @@ Choices made where `docs/SPEC.md` was silent. One line each: decision, then reas
 - Lecture numbers stay unique in the whole subject, not per exam; rows from before the exam column count as Mid Term.
 - "Newest first" sorts by id, the order of creation: editing a record or extending a deadline does not move it.
 - Every file field is a drop box built in the app, as Rax DS has none; a dropped file of a wrong type is rejected by the server rule, not in the browser.
+- The student dashboard shows who the student is instead of counts; pending assignments, subjects and marks follow below.

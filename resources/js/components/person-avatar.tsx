@@ -1,5 +1,7 @@
 import { Avatar, AvatarFallback, cn } from '@rax-ds/ui';
 
+import { initials } from '@/lib/initials';
+
 export function PersonAvatar({ name, onBanner }: { name: string; onBanner?: boolean }) {
     return (
         <Avatar aria-hidden="true">
@@ -13,13 +15,4 @@ export function PersonAvatar({ name, onBanner }: { name: string; onBanner?: bool
             </AvatarFallback>
         </Avatar>
     );
-}
-
-function initials(name: string) {
-    const words = name.split(' ').filter(word => word && !word.endsWith('.'));
-
-    return [words.at(0), words.length > 1 ? words.at(-1) : '']
-        .map(word => word?.charAt(0))
-        .join('')
-        .toUpperCase();
 }

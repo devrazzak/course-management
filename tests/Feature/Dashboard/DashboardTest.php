@@ -78,7 +78,13 @@ class DashboardTest extends TestCase
 
         $this->actingAs($student)->get(route('student.dashboard'))
             ->assertInertia(fn ($page) => $page
-                ->where('stats', ['subjects' => 1, 'pending_assignments' => 2, 'graded_submissions' => 2])
+                ->where('student', [
+                    'name' => $student->name,
+                    'email' => $student->email,
+                    'university_id' => $student->university_id,
+                    'batch_name' => $student->batch->name,
+                ])
+                ->has('pending', 2)
                 ->where('pending.0.id', $newer->id)
                 ->where('pending.1.id', $older->id)
                 ->where('pending.0.subject_code', $subject->code)

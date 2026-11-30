@@ -8,19 +8,19 @@ import type { GradedSubmission } from '@/types/models';
 
 export function MarkCards({ submissions }: { submissions: GradedSubmission[] }) {
     return (
-        <CardList items={submissions} empty="No marks yet.">
+        <CardList items={submissions} empty="Your teachers have not given any marks yet.">
             {submission => (
                 <ContentCard
                     href={show.url(submission.assignment_id)}
                     tone="secondary"
                     icon={<TaskIcon />}
                     title={submission.assignment_title}
-                    detail={`${submission.subject_code} · Graded ${formatDate(submission.graded_at)}`}
+                    detail={`${submission.subject_code}\nMarks given ${formatDate(submission.graded_at)}`}
                     footer={
                         <StatusRow
                             tone="secondary"
-                            status="Graded"
-                            value={`${submission.marks} / ${submission.total_marks} marks`}
+                            status="Your marks"
+                            value={`${submission.marks} / ${submission.total_marks}`}
                         />
                     }
                 />

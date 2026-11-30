@@ -63,7 +63,7 @@ class DashboardService
     }
 
     /**
-     * @return array{stats: array<string, int>, pending: Collection<int, Assignment>, recentMarks: Collection<int, Submission>, subjects: Collection<int, Subject>}
+     * @return array{pending: Collection<int, Assignment>, recentMarks: Collection<int, Submission>, subjects: Collection<int, Subject>}
      */
     public function forStudent(User $student): array
     {
@@ -77,11 +77,6 @@ class DashboardService
             ->whereHas('assignment.subject', $isStudied);
 
         return [
-            'stats' => [
-                'subjects' => Subject::query()->studiedBy($student)->count(),
-                'pending_assignments' => $pending->count(),
-                'graded_submissions' => $graded->count(),
-            ],
             'pending' => $pending
                 ->with([
                     'subject',

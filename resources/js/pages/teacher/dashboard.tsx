@@ -18,16 +18,20 @@ export default function TeacherDashboard({ stats, toGrade, subjects }: TeacherDa
     return (
         <>
             <DashboardBanner
-                headline={ungraded > 0 ? `${plural(ungraded, 'submission')} to grade` : 'Every submission is graded'}
+                headline={
+                    ungraded > 0
+                        ? `You have ${plural(ungraded, 'submission')} to grade`
+                        : 'You have no submissions to grade'
+                }
                 stats={[
-                    { label: 'Active subjects', value: stats.subjects, href: index.url() },
-                    { label: 'Open assignments', value: stats.open_assignments },
-                    { label: 'To grade', value: ungraded },
+                    { label: 'Your active subjects', value: stats.subjects, href: index.url() },
+                    { label: 'Assignments open for submission', value: stats.open_assignments },
+                    { label: 'Submissions to grade', value: ungraded },
                 ]}
             />
             {toGrade.length > 0 && (
                 <section className="flex flex-col gap-4">
-                    <SectionHeader title="Waiting for grading" />
+                    <SectionHeader title="Assignments waiting for your marks" />
                     <AssignmentCards assignments={toGrade} />
                 </section>
             )}

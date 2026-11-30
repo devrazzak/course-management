@@ -52,6 +52,15 @@ export type Student = {
     status: UserStatus;
 };
 
+/** A student on their own dashboard. */
+export type StudentProfile = {
+    name: string;
+    /** Students may have no email. */
+    email: string | null;
+    university_id: string;
+    batch_name: string;
+};
+
 export type Subject = {
     id: number;
     code: string;

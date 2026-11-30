@@ -59,3 +59,11 @@ export type Subject = {
     lectures_count?: number;
     assignments_count?: number;
 };
+
+export type Lecture = {
+    id: number;
+    lecture_no: number;
+    title: string;
+    description: string | null;
+    created_at: string;
+};

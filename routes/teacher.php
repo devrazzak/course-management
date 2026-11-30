@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Teacher\ArchivedSubjectController;
 use App\Http\Controllers\Teacher\BatchController;
+use App\Http\Controllers\Teacher\LectureController;
 use App\Http\Controllers\Teacher\SubjectController;
 use Illuminate\Support\Facades\Route;
 
@@ -15,3 +16,6 @@ Route::controller(ArchivedSubjectController::class)->name('subjects.')->group(fu
     Route::patch('subjects/{subject}/restore', 'restore')->name('restore');
 });
 Route::resource('subjects', SubjectController::class)->except('destroy');
+
+Route::resource('subjects.lectures', LectureController::class)->shallow()->except(['index', 'show']);
+Route::get('lectures/{lecture}/download', [LectureController::class, 'download'])->name('lectures.download');

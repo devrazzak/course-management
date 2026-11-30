@@ -7,9 +7,11 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\ListSubjectsRequest;
 use App\Http\Requests\Teacher\StoreSubjectRequest;
 use App\Http\Requests\Teacher\UpdateSubjectRequest;
+use App\Http\Resources\LectureResource;
 use App\Http\Resources\SubjectResource;
 use App\Models\Subject;
 use App\Services\BatchService;
+use App\Services\LectureService;
 use App\Services\SubjectService;
 use App\Support\Semester;
 use Illuminate\Http\RedirectResponse;
@@ -53,12 +55,13 @@ class SubjectController extends Controller
         return redirect()->route('teacher.subjects.show', $subject)->with('success', 'Subject created.');
     }
 
-    public function show(Subject $subject): Response
+    public function show(Subject $subject, LectureService $lectureService): Response
     {
         Gate::authorize('manage', $subject);
 
         return Inertia::render('teacher/subjects/show', [
             'subject' => SubjectResource::make($subject->load(['batch', 'teacher'])),
+            'lectures' => LectureResource::collection($lectureService->listForSubject($subject)),
         ]);
     }
 

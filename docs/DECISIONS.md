@@ -32,3 +32,5 @@ Choices made where `docs/SPEC.md` was silent. One line each: decision, then reas
 - Batch pages of the admin and the teacher are separate controllers and pages that share React components, as the controllers must be split by role.
 - The batch of a subject cannot be changed after creation: its submissions belong to the students of that batch.
 - An unknown semester in the URL falls back to the latest semester instead of an error.
+- Files are stored under random names and downloaded with a readable name built from the record, because the schema has no original file name.
+- Every lecture has exactly one file, as the schema has one `file_path`; several files can be uploaded as several lectures.

@@ -146,13 +146,11 @@ class GradeSubmissionTest extends TestCase
         $student = $this->student('S-1');
         $submission = $this->submissionOf($student);
 
-        foreach ([$student, User::factory()->admin()->create()] as $user) {
-            $this->actingAs($user);
+        $this->actingAs($student);
 
-            $this->get(route('teacher.assignments.show', $this->assignment))->assertForbidden();
-            $this->get(route('teacher.submissions.download', $submission))->assertForbidden();
-            $this->patch(route('teacher.submissions.grade', $submission), ['marks' => '20'])->assertForbidden();
-        }
+        $this->get(route('teacher.assignments.show', $this->assignment))->assertForbidden();
+        $this->get(route('teacher.submissions.download', $submission))->assertForbidden();
+        $this->patch(route('teacher.submissions.grade', $submission), ['marks' => '20'])->assertForbidden();
     }
 
     private function student(string $universityId): User

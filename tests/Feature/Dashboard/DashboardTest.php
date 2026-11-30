@@ -19,8 +19,8 @@ class DashboardTest extends TestCase
     {
         $pending = User::factory()->teacher()->status(UserStatus::Pending)->count(2)->create();
         User::factory()->status(UserStatus::Disabled)->create();
-        Subject::factory()->create();
-        Subject::factory()->archived()->create();
+        $subject = Subject::factory()->create();
+        $archived = Subject::factory()->archived()->create();
 
         // Each of the two subjects brings its own teacher and a batch with a creator
         $this->actingAs(User::factory()->admin()->create())
@@ -32,8 +32,15 @@ class DashboardTest extends TestCase
                     'teachers' => 4,
                     'students' => 0,
                     'batches' => 2,
-                    'subjects' => 1,
+                    'disabled' => 1,
                 ])
+                ->has('teachers', 4)
+                ->where('teachers', fn ($teachers) => $teachers->pluck('subjects_count', 'id')->get($subject->teacher_id) === 1
+                    && $teachers->pluck('subjects_count', 'id')->get($archived->teacher_id) === 0)
+                ->has('batches', 2)
+                ->where('batches.1.id', $subject->batch_id)
+                ->where('batches.1.subjects_count', 1)
+                ->where('batches.1.students_count', 0)
                 ->has('pendingTeachers', 2)
                 ->where('pendingTeachers.0.id', $pending->last()->id)
                 ->where('pendingTeachers.0.can.review', true));

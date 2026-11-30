@@ -4,9 +4,9 @@ import { cn } from '@rax-ds/ui';
 export type BannerStat = { label: string; value: number | string; href?: string };
 
 /** The row of numbers at the bottom of a banner. */
-export function BannerStats({ stats, className }: { stats: BannerStat[]; className?: string }) {
+export function BannerStats({ stats }: { stats: BannerStat[] }) {
     return (
-        <dl className={cn('relative flex flex-wrap border-t border-white/20', className)}>
+        <dl className="relative flex flex-wrap border-t border-white/20">
             {stats.map(({ label, value, href }) => (
                 <div
                     key={label}

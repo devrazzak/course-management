@@ -13,7 +13,7 @@ class SubjectPolicy
         return $user->hasRole(UserRole::Teacher) || $user->hasRole(UserRole::Student);
     }
 
-    /** Counts only: the admin does not see submissions or marks. */
+    /** Activity counts of every subject. */
     public function viewReport(User $user): bool
     {
         return $user->hasRole(UserRole::Admin);
@@ -21,7 +21,7 @@ class SubjectPolicy
 
     public function create(User $user): bool
     {
-        return $user->hasRole(UserRole::Teacher);
+        return $user->hasRole(UserRole::Admin) || $user->hasRole(UserRole::Teacher);
     }
 
     public function view(User $user, Subject $subject): bool
@@ -32,7 +32,8 @@ class SubjectPolicy
     /** Edit or archive the subject and manage everything inside it. */
     public function manage(User $user, Subject $subject): bool
     {
-        return $user->hasRole(UserRole::Teacher) && $subject->teacher_id === $user->id;
+        return $user->hasRole(UserRole::Admin)
+            || ($user->hasRole(UserRole::Teacher) && $subject->teacher_id === $user->id);
     }
 
     /** A subject with content is archived instead. */

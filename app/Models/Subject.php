@@ -51,6 +51,18 @@ class Subject extends Model
         return $this->hasManyThrough(Submission::class, Assignment::class);
     }
 
+    /**
+     * One per assignment from every active student, plus those of others who did submit.
+     * Needs the counts of the report list.
+     *
+     * @return Attribute<int, never>
+     */
+    protected function expectedSubmissionsCount(): Attribute
+    {
+        return Attribute::get(fn (): int => $this->assignments_count * $this->batch->active_students_count
+            + $this->outside_submissions_count);
+    }
+
     /** @return Attribute<Semester, never> */
     protected function semester(): Attribute
     {

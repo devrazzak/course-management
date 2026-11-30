@@ -122,3 +122,19 @@ export function ChevronDownIcon() {
         </Icon>
     );
 }
+
+export function StudentIcon() {
+    return (
+        <Icon>
+            <path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5" />
+        </Icon>
+    );
+}
+
+export function BanIcon() {
+    return (
+        <Icon>
+            <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M5.600 5.600l12.800 12.800" />
+        </Icon>
+    );
+}

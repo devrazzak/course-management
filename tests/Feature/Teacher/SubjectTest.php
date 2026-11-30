@@ -188,14 +188,12 @@ class SubjectTest extends TestCase
     {
         $subject = $this->subject();
 
-        foreach (['admin', 'student'] as $role) {
-            $this->actingAs(User::factory()->{$role}()->create());
+        $this->actingAs(User::factory()->student()->create());
 
-            $this->get(route('teacher.subjects.index'))->assertForbidden();
-            $this->get(route('teacher.subjects.show', $subject))->assertForbidden();
-            $this->post(route('teacher.subjects.store'), $this->payload())->assertForbidden();
-            $this->delete(route('teacher.subjects.destroy', $subject))->assertForbidden();
-        }
+        $this->get(route('teacher.subjects.index'))->assertForbidden();
+        $this->get(route('teacher.subjects.show', $subject))->assertForbidden();
+        $this->post(route('teacher.subjects.store'), $this->payload())->assertForbidden();
+        $this->delete(route('teacher.subjects.destroy', $subject))->assertForbidden();
     }
 
     /** @param array<string, mixed> $attributes */

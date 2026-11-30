@@ -25,9 +25,27 @@ class UserListTest extends TestCase
         $this->get(route('admin.users.index'))->assertInertia(fn ($page) => $page
             ->component('admin/users/index')
             ->has('users.data', 3)
-            ->where('users.data.0.id', $student->id)
-            ->where('users.data.0.batch_name', $student->batch->name)
-            ->missing('users.data.0.password'));
+            ->where('users.data.2.id', $student->id)
+            ->where('users.data.2.batch_name', $student->batch->name)
+            ->missing('users.data.2.password'));
+    }
+
+    public function test_the_user_list_keeps_students_in_university_id_order(): void
+    {
+        $second = User::factory()->student()->create(['university_id' => '202400000002']);
+        $first = User::factory()->student()->create(['university_id' => '202400000001']);
+        $third = User::factory()->student()->create(['university_id' => '202400000003']);
+
+        $this->get(route('admin.users.index', ['role' => 'student']))
+            ->assertInertia(fn ($page) => $page
+                ->where('users.data.0.id', $first->id)
+                ->where('users.data.1.id', $second->id)
+                ->where('users.data.2.id', $third->id));
+
+        // Without a filter the staff, here the admin and the batch creators, come first
+        $this->get(route('admin.users.index'))
+            ->assertInertia(fn ($page) => $page->where('users.data', fn ($users) => $users->pluck('id')->slice(-3)->values()->all()
+                === [$first->id, $second->id, $third->id]));
     }
 
     public function test_it_searches_by_name_email_and_university_id(): void

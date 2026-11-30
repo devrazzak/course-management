@@ -9,9 +9,12 @@ use Symfony\Component\HttpFoundation\Response;
 
 class EnsureUserHasRole
 {
-    public function handle(Request $request, Closure $next, string $role): Response
+    public function handle(Request $request, Closure $next, string ...$roles): Response
     {
-        abort_unless($request->user()->hasRole(UserRole::from($role)), Response::HTTP_FORBIDDEN);
+        abort_unless(
+            in_array($request->user()->role, array_map(UserRole::from(...), $roles), true),
+            Response::HTTP_FORBIDDEN,
+        );
 
         return $next($request);
     }

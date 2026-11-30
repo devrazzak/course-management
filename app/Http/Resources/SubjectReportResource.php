@@ -26,6 +26,7 @@ class SubjectReportResource extends JsonResource
             'assignments_count' => $this->assignments_count,
             'submissions_count' => $this->submissions_count,
             'graded_count' => $this->graded_count,
+            'expected_count' => $this->expected_submissions_count,
         ];
     }
 }

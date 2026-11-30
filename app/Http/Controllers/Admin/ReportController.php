@@ -4,9 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ListSubjectsRequest;
-use App\Http\Resources\SubjectReportResource;
 use App\Models\Subject;
 use App\Services\ReportExportService;
+use App\Services\ReportService;
 use App\Services\SubjectService;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
@@ -17,7 +17,7 @@ class ReportController extends Controller
 {
     public function __construct(private readonly SubjectService $subjectService) {}
 
-    public function index(ListSubjectsRequest $request): Response
+    public function index(ListSubjectsRequest $request, ReportService $reportService): Response
     {
         Gate::authorize('viewReport', Subject::class);
 
@@ -26,7 +26,7 @@ class ReportController extends Controller
         return Inertia::render('admin/reports/index', [
             'semesters' => $list['semesters'],
             'semester' => $list['semester'],
-            'subjects' => SubjectReportResource::collection($list['subjects']),
+            'batches' => $reportService->byBatch($list['subjects']),
         ]);
     }
 

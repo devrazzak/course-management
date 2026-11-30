@@ -17,14 +17,6 @@ export function toDateTimeInput(iso: string) {
     return iso.slice(0, 16);
 }
 
-/** The current date in Dhaka, such as Monday 30 November. */
-export function today() {
-    const now = new Date();
-    const label = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone });
-
-    return { day: now.toLocaleDateString('en-GB', { day: 'numeric', timeZone }), label: label.format(now) };
-}
-
 /** How far the deadline is, in Dhaka days. */
 export function dueIn(iso: string) {
     if (new Date(iso) < new Date()) {

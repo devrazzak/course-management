@@ -19,4 +19,10 @@ Route::middleware(['auth', 'active', 'password.changed'])->group(function (): vo
             ->name("{$role}.")
             ->group(__DIR__."/{$role}.php");
     }
+
+    // The admin can do everything a teacher does with a subject, on the same pages
+    Route::middleware('role:teacher,admin')
+        ->prefix('teacher')
+        ->name('teacher.')
+        ->group(__DIR__.'/teaching.php');
 });

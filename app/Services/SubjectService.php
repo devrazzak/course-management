@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Enums\UserStatus;
 use App\Models\Batch;
 use App\Models\Subject;
 use App\Models\User;
@@ -31,19 +32,42 @@ class SubjectService
     }
 
     /**
+     * The active subjects of every teacher in the batch.
+     *
+     * @return array{semesters: array<int, array{value: string, label: string}>, semester: ?string, subjects: Collection<int, Subject>}
+     */
+    public function listForBatch(Batch $batch, ?string $semesterKey): array
+    {
+        return $this->listBySemester(Subject::query()->whereBelongsTo($batch)->active(), $semesterKey);
+    }
+
+    /**
      * Every subject of a semester, archived ones too, with its activity counts.
      *
      * @return array{semesters: array<int, array{value: string, label: string}>, semester: ?string, subjects: Collection<int, Subject>}
      */
-    public function listForReport(?string $semesterKey): array
+    public function listForReport(?string $semesterKey, ?Batch $batch = null): array
     {
-        return $this->listBySemester(
-            Subject::query()->withCount([
+        $subjects = Subject::query()
+            ->when($batch, fn (Builder $query) => $query->whereBelongsTo($batch))
+            ->withCount([
                 'submissions',
                 'submissions as graded_count' => fn (Builder $query) => $query->whereNotNull('graded_at'),
-            ]),
-            $semesterKey,
-        );
+                // From students who left the batch or were disabled afterwards
+                'submissions as outside_submissions_count' => fn (Builder $query) => $query
+                    ->whereDoesntHave('student', fn (Builder $query) => $query
+                        ->where('status', UserStatus::Active)
+                        ->whereColumn('users.batch_id', 'subjects.batch_id')),
+            ]);
+
+        $list = $this->listBySemester($subjects, $semesterKey);
+
+        // Subjects of one batch share its model, so each batch is counted once
+        (new Collection($list['subjects']->pluck('batch')->unique('id')))->loadCount([
+            'students as active_students_count' => fn (Builder $query) => $query->where('status', UserStatus::Active),
+        ]);
+
+        return $list;
     }
 
     /**
@@ -52,6 +76,19 @@ class SubjectService
     public function archivedOfTeacher(User $teacher): Collection
     {
         return $teacher->subjects()
+            ->where('is_archived', true)
+            ->withDetails()
+            ->latestSemesterFirst()
+            ->latest('id')
+            ->get();
+    }
+
+    /**
+     * @return Collection<int, Subject>
+     */
+    public function archivedOfBatch(Batch $batch): Collection
+    {
+        return $batch->subjects()
             ->where('is_archived', true)
             ->withDetails()
             ->latestSemesterFirst()

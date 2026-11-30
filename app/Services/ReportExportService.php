@@ -14,7 +14,7 @@ class ReportExportService
     {
         $file = fopen('php://temp', 'r+');
         $this->writeRow($file, [
-            'Code', 'Title', 'Batch', 'Teacher', 'Semester', 'Lectures', 'Assignments', 'Submissions', 'Graded',
+            'Code', 'Title', 'Batch', 'Teacher', 'Semester', 'Lectures', 'Assignments', 'Expected submissions', 'Submissions', 'Graded',
         ]);
 
         foreach ($subjects as $subject) {
@@ -26,6 +26,7 @@ class ReportExportService
                 $subject->semester->label(),
                 $subject->lectures_count,
                 $subject->assignments_count,
+                $subject->expected_submissions_count,
                 $subject->submissions_count,
                 $subject->graded_count,
             ]);

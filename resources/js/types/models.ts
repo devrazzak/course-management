@@ -53,6 +53,14 @@ export type Student = {
     status: UserStatus;
 };
 
+/** A teacher in the list of the admin dashboard. */
+export type TeacherLoad = {
+    id: number;
+    name: string;
+    designation: string | null;
+    subjects_count: number;
+};
+
 /** A student on their own dashboard. */
 export type StudentProfile = {
     name: string;
@@ -78,6 +86,7 @@ export type Subject = {
     year: number;
     semester: string;
     is_archived: boolean;
+    batch_id: number;
     batch_name: string;
     teacher_name: string;
     lectures_count?: number;
@@ -163,4 +172,22 @@ export type SubjectReport = {
     assignments_count: number;
     submissions_count: number;
     graded_count: number;
+    expected_count: number;
+};
+
+export type ReportTotals = {
+    subjects: number;
+    lectures: number;
+    assignments: number;
+    submissions: number;
+    graded: number;
+    expected: number;
+};
+
+export type BatchSummary = {
+    id: number;
+    name: string;
+    /** Active students. */
+    students: number;
+    totals: ReportTotals;
 };

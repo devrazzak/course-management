@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\BatchController;
+use App\Http\Controllers\Admin\BatchReportController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\StudentBatchController;
@@ -37,6 +38,13 @@ foreach (['teachers/create', 'students/create', 'students/import'] as $oldPage) 
 }
 
 Route::resource('batches', BatchController::class)->only(['index', 'store', 'show', 'destroy']);
+Route::get('batches/{batch}/archived-subjects', [BatchController::class, 'archivedSubjects'])
+    ->name('batches.archived-subjects');
 
 Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
 Route::get('reports/export', [ReportController::class, 'export'])->name('reports.export');
+Route::controller(BatchReportController::class)->prefix('reports/batches/{batch}')->name('reports.batches.')
+    ->group(function (): void {
+        Route::get('/', 'show')->name('show');
+        Route::get('export', 'export')->name('export');
+    });

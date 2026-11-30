@@ -123,12 +123,13 @@ Foreign keys use `restrictOnDelete()`; records with history are archived or disa
 
 ### Batches
 - Teachers and the admin can create batches. A teacher sees batches they created or that contain one of their subjects.
-- The batch page of a teacher opens with their own active subjects in that batch; the student list (P2.2) is the second tab. The batch list of a teacher counts the same subjects. The batch page of the admin shows the students.
+- The batch page of a teacher opens with their own active subjects in that batch; the student list (P2.2) is the second tab. The batch list of a teacher counts the same subjects. The batch page of the admin has two tabs: the students, then the active subjects of every teacher in the batch, one semester at a time (each card opens the subject).
 - A batch without students and subjects can be deleted by the teacher who created it or by the admin. A batch with students or any subject, archived or of another teacher, cannot be deleted.
 
 ### Subjects
-- A teacher creates a subject inside a batch with code, title, term and year.
-- Lists show the newest record first: subjects, lectures, assignments, batches, users and the dashboard lists. Student lists inside a batch or an assignment stay in university ID order.
+- A teacher creates a subject inside a batch with code, title, term and year. The admin can too, and also chooses the active teacher who teaches it.
+- The admin can do everything a teacher can do with every subject: edit, archive, delete, lectures, assignments, deadlines, submissions and grading. The admin works from the batch page: its subjects tab has Create subject and the archived subjects of the batch. A subject or assignment then opens on the teacher pages; the teacher dashboard, batch pages and subject lists stay teacher only.
+- Lists show the newest record first: subjects, lectures, assignments, batches, users and the dashboard lists. Student lists are always in university ID order: inside a batch, inside an assignment and in the user list, where the other users come first (newest first) and the students follow.
 - Pages list subjects by semester; the default is the latest semester that has subjects.
 - Archived subjects are hidden from students and listed separately for the teacher.
 - A teacher can delete an own subject that has no lectures and no assignments, archived or not. Any other subject can only be archived.
@@ -178,14 +179,19 @@ PHP must allow these sizes on every server: `upload_max_filesize` at least 25M a
 
 Stored on the private `local` disk under `lectures/{subject_id}/`, `assignments/{assignment_id}/`, `submissions/{assignment_id}/`.
 
+### Reports
+The admin sees a card per batch for one semester, and one page per batch with its subjects; both can be exported as CSV. Archived subjects are included.
+- **Submitted** = submissions out of the expected ones: one per assignment from every active student of the batch, plus those of students who later left the batch or were disabled.
+- **Marked** = graded submissions out of the submitted ones.
+
 ## Authorization matrix
 
 | Action | Admin | Teacher | Student |
 | --- | --- | --- | --- |
 | Manage users, approve teachers, import students | ✅ | – | – |
 | Create batches | ✅ | ✅ | – |
-| Manage a subject, its lectures and assignments | – | Own subjects only | – |
-| View or grade submissions | – | Own subjects only | – |
+| Manage a subject, its lectures and assignments | All subjects | Own subjects only | – |
+| View or grade submissions | All subjects | Own subjects only | – |
 | View subjects, lectures, assignments | – | – | Own batch, not archived |
 | Submit, view own marks | – | – | Own batch, own submission |
 

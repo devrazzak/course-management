@@ -1,5 +1,7 @@
 import { Alert, AlertTitle, Button } from '@rax-ds/ui';
 
+import { useSubjectParents } from '@/hooks/use-subject-parents';
+
 import { AssignmentCards } from '@/components/assignments/assignment-cards';
 import { CreateAssignmentForm } from '@/components/assignments/assignment-form';
 import { BannerHeader } from '@/components/banner-header';
@@ -13,7 +15,6 @@ import { ArchiveButton } from '@/components/subjects/archive-button';
 import { DeleteSubjectButton } from '@/components/subjects/delete-subject-button';
 import { EditSubjectForm } from '@/components/subjects/subject-form';
 import { download } from '@/routes/teacher/lectures';
-import { index } from '@/routes/teacher/subjects';
 import type { Assignment, Lecture, Option, Subject, UploadLimits } from '@/types/models';
 
 type SubjectsShowProps = {
@@ -37,6 +38,8 @@ export default function SubjectsShow({
     exams,
     limits,
 }: SubjectsShowProps) {
+    const parents = useSubjectParents(subject);
+
     return (
         <>
             <BannerHeader
@@ -50,7 +53,7 @@ export default function SubjectsShow({
                     { label: 'Assignments', value: assignments.length },
                     { label: 'Open assignments', value: assignments.filter(({ is_closed }) => !is_closed).length },
                 ]}
-                parents={[{ label: 'Subjects', href: index.url() }]}
+                parents={parents}
                 actions={
                     <>
                         <ArchiveButton subject={subject} />

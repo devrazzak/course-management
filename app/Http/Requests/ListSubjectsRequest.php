@@ -4,7 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-/** Used by both the teacher and the student area. */
+/** Every page that lists subjects by semester. */
 class ListSubjectsRequest extends FormRequest
 {
     /**

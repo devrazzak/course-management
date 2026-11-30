@@ -18,11 +18,12 @@ class DashboardService
     public function __construct(private readonly SubjectService $subjectService) {}
 
     /**
-     * @return array{stats: array<string, int>, pendingTeachers: Collection<int, User>}
+     * @return array{stats: array<string, int>, pendingTeachers: Collection<int, User>, teachers: Collection<int, User>, batches: Collection<int, Batch>}
      */
     public function forAdmin(): array
     {
         $pendingTeachers = User::query()->where('role', UserRole::Teacher)->where('status', UserStatus::Pending);
+        $isActive = fn (Builder $query) => $query->active();
 
         return [
             'stats' => [
@@ -30,9 +31,22 @@ class DashboardService
                 'teachers' => $this->activeUsers(UserRole::Teacher),
                 'students' => $this->activeUsers(UserRole::Student),
                 'batches' => Batch::query()->count(),
-                'subjects' => Subject::query()->active()->count(),
+                'disabled' => User::query()->where('status', UserStatus::Disabled)->count(),
             ],
             'pendingTeachers' => $pendingTeachers->with('batch')->withHistory()->latest('id')->limit($this->listSize())->get(),
+            'teachers' => User::query()
+                ->where('role', UserRole::Teacher)
+                ->where('status', UserStatus::Active)
+                ->withCount(['subjects' => $isActive])
+                ->latest('id')
+                ->limit($this->listSize())
+                ->get(),
+            'batches' => Batch::query()
+                ->with('creator')
+                ->withCount(['students', 'subjects' => $isActive])
+                ->latest('id')
+                ->limit($this->listSize())
+                ->get(),
         ];
     }
 

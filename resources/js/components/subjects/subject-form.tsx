@@ -7,9 +7,19 @@ import { dialogVisit } from '@/lib/visit';
 import { store, update } from '@/routes/teacher/subjects';
 import type { Option, Subject } from '@/types/models';
 
-export function CreateSubjectForm({ batches, terms }: { batches: Option[]; terms: Option[] }) {
+type CreateSubjectFormProps = {
+    terms: Option[];
+    /** The batches to choose from; left out when the batch is already known. */
+    batches?: Option[];
+    batchId?: number;
+    /** Set for the admin, who chooses who teaches the subject. */
+    teachers?: Option[];
+};
+
+export function CreateSubjectForm({ terms, batches, batchId, teachers }: CreateSubjectFormProps) {
     const form = useForm({
-        batch_id: '',
+        teacher_id: '',
+        batch_id: batchId ? String(batchId) : '',
         code: '',
         title: '',
         term: '',
@@ -22,16 +32,29 @@ export function CreateSubjectForm({ batches, terms }: { batches: Option[]; terms
             processing={form.processing}
             onSubmit={() => form.submit(store(), dialogVisit)}
         >
-            <SelectField
-                id="batch_id"
-                label="Batch"
-                placeholder="Select a batch"
-                hint="Is the batch missing? Create it on the Batches page first."
-                options={batches}
-                value={form.data.batch_id}
-                onValueChange={value => form.setData('batch_id', value)}
-                error={form.errors.batch_id}
-            />
+            {batches && (
+                <SelectField
+                    id="batch_id"
+                    label="Batch"
+                    placeholder="Select a batch"
+                    hint="Is the batch missing? Create it on the Batches page first."
+                    options={batches}
+                    value={form.data.batch_id}
+                    onValueChange={value => form.setData('batch_id', value)}
+                    error={form.errors.batch_id}
+                />
+            )}
+            {teachers && (
+                <SelectField
+                    id="teacher_id"
+                    label="Teacher"
+                    placeholder="Select a teacher"
+                    options={teachers}
+                    value={form.data.teacher_id}
+                    onValueChange={value => form.setData('teacher_id', value)}
+                    error={form.errors.teacher_id}
+                />
+            )}
             <SubjectFields
                 values={form.data}
                 onChange={(field, value) => form.setData(field, value)}

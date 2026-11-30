@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Teacher;
 
 use App\Enums\Exam;
 use App\Enums\Term;
+use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ListSubjectsRequest;
 use App\Http\Requests\Teacher\StoreSubjectRequest;
@@ -46,7 +47,7 @@ class SubjectController extends Controller
     {
         Gate::authorize('create', Subject::class);
 
-        $subject = $this->subjectService->create($request->user(), $request->validated());
+        $subject = $this->subjectService->create($request->teacher(), $request->safe()->except('teacher_id'));
 
         return redirect()->route('teacher.subjects.show', $subject)->with('success', 'Subject created.');
     }
@@ -93,12 +94,17 @@ class SubjectController extends Controller
         return redirect()->route('teacher.subjects.show', $subject)->with('success', 'Subject saved.');
     }
 
-    public function destroy(Subject $subject): RedirectResponse
+    public function destroy(Request $request, Subject $subject): RedirectResponse
     {
         Gate::authorize('delete', $subject);
 
         $this->subjectService->delete($subject);
 
-        return redirect()->route('teacher.subjects.index')->with('success', 'Subject deleted.');
+        // The admin has no subjects page and goes back to the batch
+        $list = $request->user()->hasRole(UserRole::Admin)
+            ? route('admin.batches.show', ['batch' => $subject->batch_id, 'tab' => 'subjects'])
+            : route('teacher.subjects.index');
+
+        return redirect($list)->with('success', 'Subject deleted.');
     }
 }

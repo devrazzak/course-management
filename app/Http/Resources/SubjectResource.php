@@ -24,6 +24,7 @@ class SubjectResource extends JsonResource
             'year' => $this->year,
             'semester' => $this->semester->label(),
             'is_archived' => $this->is_archived,
+            'batch_id' => $this->batch_id,
             'batch_name' => $this->batch->name,
             'teacher_name' => $this->teacher->name,
             'lectures_count' => $this->whenCounted('lectures'),

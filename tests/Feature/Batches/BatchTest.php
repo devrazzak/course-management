@@ -89,6 +89,26 @@ class BatchTest extends TestCase
                 ->where('canDelete', false));
     }
 
+    public function test_the_batch_page_of_the_admin_lists_the_active_subjects_by_semester(): void
+    {
+        $batch = Batch::factory()->create();
+        $older = Subject::factory()->for($batch)->create(['term' => 'spring', 'year' => 2026]);
+        $newer = Subject::factory()->count(2)->for($batch)->create(['term' => 'fall', 'year' => 2026]);
+        Subject::factory()->for($batch)->archived()->create();
+        Subject::factory()->create();
+
+        $this->actingAs(User::factory()->admin()->create())->get(route('admin.batches.show', $batch))
+            ->assertInertia(fn ($page) => $page
+                ->where('batch.subjects_count', 3)
+                ->where('semester', 'fall-2026')
+                ->has('semesters', 2)
+                ->has('subjects', 2)
+                ->where('subjects.0.id', $newer[1]->id));
+
+        $this->get(route('admin.batches.show', [$batch, 'semester' => 'spring-2026']))
+            ->assertInertia(fn ($page) => $page->has('subjects', 1)->where('subjects.0.id', $older->id));
+    }
+
     public function test_the_batch_page_of_a_teacher_lists_only_their_active_subjects_in_it(): void
     {
         $teacher = User::factory()->teacher()->create();

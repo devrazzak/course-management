@@ -11,6 +11,27 @@ use Illuminate\Database\Eloquent\Builder;
 class UserService
 {
     /**
+     * Active teachers as select options.
+     *
+     * @return array<int, array{value: string, label: string}>
+     */
+    public function teacherOptions(): array
+    {
+        return User::query()
+            ->where('role', UserRole::Teacher)
+            ->where('status', UserStatus::Active)
+            ->orderBy('name')
+            ->get(['id', 'name', 'university_id'])
+            ->map(fn (User $teacher): array => [
+                'value' => (string) $teacher->id,
+                'label' => "{$teacher->name} ({$teacher->university_id})",
+            ])
+            ->all();
+    }
+
+    /**
+     * Other users come first, newest first; students follow in university ID order.
+     *
      * @param  array{search?: ?string, role?: ?string, status?: ?string}  $filters
      * @return LengthAwarePaginator<int, User>
      */
@@ -22,6 +43,8 @@ class UserService
             ->when($filters['search'] ?? null, fn (Builder $query, string $search) => $query->search($search))
             ->when($filters['role'] ?? null, fn (Builder $query, string $role) => $query->where('role', $role))
             ->when($filters['status'] ?? null, fn (Builder $query, string $status) => $query->where('status', $status))
+            ->orderByRaw('case when role = ? then 1 else 0 end', [UserRole::Student->value])
+            ->orderByRaw('case when role = ? then university_id end', [UserRole::Student->value])
             ->latest('id')
             ->paginate(config('course.pagination.per_page'))
             ->withQueryString();

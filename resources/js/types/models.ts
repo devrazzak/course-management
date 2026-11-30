@@ -1,1 +1,29 @@
 export type UserRole = 'admin' | 'teacher' | 'student';
+export type UserStatus = 'pending' | 'active' | 'rejected' | 'disabled';
+
+export type Option = { value: string; label: string };
+
+export type Paginated<T> = {
+    data: T[];
+    links: { prev: string | null; next: string | null };
+    meta: { current_page: number; last_page: number; total: number };
+};
+
+export type User = {
+    id: number;
+    name: string;
+    email: string;
+    role: UserRole;
+    university_id: string | null;
+    designation: string | null;
+    batch_id: number | null;
+    batch_name: string | null;
+    status: UserStatus;
+    can: {
+        review: boolean;
+        enable: boolean;
+        disable: boolean;
+        reset_password: boolean;
+        change_batch: boolean;
+    };
+};

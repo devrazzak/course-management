@@ -1,0 +1,119 @@
+<?php
+
+namespace Tests\Feature\Admin;
+
+use App\Enums\UserStatus;
+use App\Models\Batch;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
+use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\TestCase;
+
+class ManageUserTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private User $admin;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->admin = User::factory()->admin()->create();
+        $this->actingAs($this->admin);
+    }
+
+    #[DataProvider('statusChanges')]
+    public function test_status_changes(string $action, UserStatus $from, UserStatus $to): void
+    {
+        $teacher = User::factory()->teacher()->status($from)->create();
+
+        $this->patch(route("admin.users.{$action}", $teacher))->assertSessionHas('success');
+
+        $this->assertSame($to, $teacher->refresh()->status);
+    }
+
+    /** @return array<string, array{string, UserStatus, UserStatus}> */
+    public static function statusChanges(): array
+    {
+        return [
+            'approve' => ['approve', UserStatus::Pending, UserStatus::Active],
+            'reject' => ['reject', UserStatus::Pending, UserStatus::Rejected],
+            'disable' => ['disable', UserStatus::Active, UserStatus::Disabled],
+            'enable' => ['enable', UserStatus::Disabled, UserStatus::Active],
+        ];
+    }
+
+    #[DataProvider('forbiddenStatusChanges')]
+    public function test_a_status_change_from_the_wrong_status_is_forbidden(string $action, UserStatus $from): void
+    {
+        $teacher = User::factory()->teacher()->status($from)->create();
+
+        $this->patch(route("admin.users.{$action}", $teacher))->assertForbidden();
+
+        $this->assertSame($from, $teacher->refresh()->status);
+    }
+
+    /** @return array<string, array{string, UserStatus}> */
+    public static function forbiddenStatusChanges(): array
+    {
+        return [
+            'approve a rejected teacher' => ['approve', UserStatus::Rejected],
+            'reject an active teacher' => ['reject', UserStatus::Active],
+            'enable a pending teacher' => ['enable', UserStatus::Pending],
+            'disable a pending teacher' => ['disable', UserStatus::Pending],
+        ];
+    }
+
+    public function test_the_password_is_reset_to_the_university_id(): void
+    {
+        $student = User::factory()->student()->create();
+
+        $this->patch(route('admin.users.reset-password', $student))->assertSessionHas('success');
+
+        $student->refresh();
+        $this->assertTrue(Hash::check($student->university_id, $student->password));
+        $this->assertTrue($student->must_change_password);
+    }
+
+    public function test_admin_accounts_cannot_be_disabled_or_reset(): void
+    {
+        $this->patch(route('admin.users.disable', $this->admin))->assertForbidden();
+        $this->patch(route('admin.users.reset-password', $this->admin))->assertForbidden();
+    }
+
+    public function test_the_batch_of_a_student_can_be_changed(): void
+    {
+        $student = User::factory()->student()->create();
+        $batch = Batch::factory()->create();
+
+        $this->patch(route('admin.users.batch.update', $student), ['batch_id' => $batch->id])
+            ->assertSessionHas('success');
+
+        $this->assertSame($batch->id, $student->refresh()->batch_id);
+    }
+
+    public function test_a_teacher_cannot_be_put_in_a_batch(): void
+    {
+        $teacher = User::factory()->teacher()->create();
+
+        $this->patch(route('admin.users.batch.update', $teacher), ['batch_id' => Batch::factory()->create()->id])
+            ->assertForbidden();
+    }
+
+    public function test_other_roles_cannot_manage_users(): void
+    {
+        $student = User::factory()->student()->create();
+
+        foreach ([User::factory()->teacher()->create(), $student] as $user) {
+            $this->actingAs($user);
+
+            $this->get(route('admin.users.index'))->assertForbidden();
+            $this->get(route('admin.teachers.create'))->assertForbidden();
+            $this->post(route('admin.students.store'))->assertForbidden();
+            $this->patch(route('admin.users.disable', $student))->assertForbidden();
+            $this->patch(route('admin.users.reset-password', $student))->assertForbidden();
+        }
+    }
+}

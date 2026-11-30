@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Enums\UserRole;
+use App\Enums\UserStatus;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\ListUsersRequest;
+use App\Http\Resources\UserResource;
+use App\Models\User;
+use App\Services\BatchService;
+use App\Services\UserService;
+use Illuminate\Support\Facades\Gate;
+use Inertia\Inertia;
+use Inertia\Response;
+
+class UserController extends Controller
+{
+    public function index(ListUsersRequest $request, UserService $userService, BatchService $batchService): Response
+    {
+        Gate::authorize('viewAny', User::class);
+
+        return Inertia::render('admin/users/index', [
+            'users' => UserResource::collection($userService->paginate($request->validated())),
+            'filters' => $request->safe(['search', 'role', 'status']),
+            'roles' => UserRole::options(),
+            'statuses' => UserStatus::options(),
+            'batches' => $batchService->options(),
+        ]);
+    }
+}

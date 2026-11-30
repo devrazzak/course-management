@@ -21,3 +21,6 @@ Choices made where `docs/SPEC.md` was silent. One line each: decision, then reas
 - Flash toasts are a fixed Rax DS `Alert`: Rax DS has no toast component, and this avoids another package.
 - The profile page (P1.4, in no plan step) was built with step 7; a user edits their name and email, while university ID, designation and batch stay with the admin.
 - 403, 404 and 503 (and 500 outside debug) render one Inertia error page instead of the Laravel default.
+- Status changes follow one path each (pending → active/rejected, active ↔ disabled); anything else is 403. A rejected teacher stays rejected, because the spec only allows reviewing pending teachers.
+- Admin accounts cannot be disabled or reset from the users page: the admin comes from the seeder, and this avoids locking everyone out.
+- Buttons are shown from `can` flags that the server computes with the policies, so React holds no authorization rules.

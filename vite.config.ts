@@ -15,6 +15,19 @@ export default defineConfig({
         react(),
         tailwindcss(),
     ],
+    build: {
+        rolldownOptions: {
+            output: {
+                // Keep libraries out of the app chunk, so a code change does not reload them
+                codeSplitting: {
+                    groups: [
+                        { name: 'react', test: /node_modules\/(\.pnpm\/)?(react|react-dom|scheduler)[@/]/ },
+                        { name: 'ui', test: /node_modules\/(\.pnpm\/)?(@rax-ds|radix-ui|@radix-ui|@floating-ui)/ },
+                    ],
+                },
+            },
+        },
+    },
     resolve: {
         alias: {
             '@': fileURLToPath(new URL('./resources/js', import.meta.url)),

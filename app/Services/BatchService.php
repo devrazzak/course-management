@@ -28,15 +28,19 @@ class BatchService
      */
     public function paginateAll(): LengthAwarePaginator
     {
-        return $this->paginate(Batch::query());
+        return $this->paginate(Batch::query()->withCount('subjects'));
     }
 
     /**
+     * The subject count is the same as on the batch page: own and active.
+     *
      * @return LengthAwarePaginator<int, Batch>
      */
     public function paginateForTeacher(User $teacher): LengthAwarePaginator
     {
-        return $this->paginate(Batch::query()->visibleToTeacher($teacher));
+        return $this->paginate(Batch::query()->visibleToTeacher($teacher)->withCount([
+            'subjects' => fn (Builder $query) => $query->whereBelongsTo($teacher, 'teacher')->active(),
+        ]));
     }
 
     /**
@@ -67,7 +71,7 @@ class BatchService
     private function paginate(Builder $query): LengthAwarePaginator
     {
         return $query->with('creator')
-            ->withCount(['students', 'subjects'])
+            ->withCount('students')
             ->orderByDesc('id')
             ->paginate(config('course.pagination.per_page'))
             ->withQueryString();

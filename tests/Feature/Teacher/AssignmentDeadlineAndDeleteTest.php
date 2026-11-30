@@ -44,6 +44,8 @@ class AssignmentDeadlineAndDeleteTest extends TestCase
     {
         $assignment = $this->assignment(['attachment_path' => $this->storedFile()]);
 
+        $this->get(route('teacher.assignments.show', $assignment))
+            ->assertInertia(fn ($page) => $page->where('canDelete', true));
         $this->delete(route('teacher.assignments.destroy', $assignment))
             ->assertRedirect(route('teacher.subjects.show', ['subject' => $this->subject, 'tab' => 'assignments']));
 

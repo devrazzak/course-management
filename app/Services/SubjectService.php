@@ -89,6 +89,11 @@ class SubjectService
         $subject->update($data);
     }
 
+    public function delete(Subject $subject): void
+    {
+        $subject->delete();
+    }
+
     public function setArchived(Subject $subject, bool $isArchived): void
     {
         $subject->update(['is_archived' => $isArchived]);

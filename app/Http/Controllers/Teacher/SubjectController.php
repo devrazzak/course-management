@@ -18,6 +18,7 @@ use App\Services\BatchService;
 use App\Services\LectureService;
 use App\Services\SubjectService;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -51,6 +52,7 @@ class SubjectController extends Controller
     }
 
     public function show(
+        Request $request,
         Subject $subject,
         LectureService $lectureService,
         AssignmentService $assignmentService,
@@ -61,6 +63,7 @@ class SubjectController extends Controller
             'subject' => SubjectResource::make($subject->load(['batch', 'teacher'])),
             'lectures' => LectureResource::collection($lectureService->listForSubject($subject)),
             'assignments' => AssignmentResource::collection($assignmentService->listForSubject($subject)),
+            'canDelete' => $request->user()->can('delete', $subject),
             'terms' => Term::options(),
             'exams' => Exam::options(),
             'nextLectureNumber' => $lectureService->nextNumber($subject),
@@ -88,5 +91,14 @@ class SubjectController extends Controller
         $this->subjectService->update($subject, $request->validated());
 
         return redirect()->route('teacher.subjects.show', $subject)->with('success', 'Subject saved.');
+    }
+
+    public function destroy(Subject $subject): RedirectResponse
+    {
+        Gate::authorize('delete', $subject);
+
+        $this->subjectService->delete($subject);
+
+        return redirect()->route('teacher.subjects.index')->with('success', 'Subject deleted.');
     }
 }

@@ -10,6 +10,7 @@ import { UploadLectureForm } from '@/components/lectures/lecture-form';
 import { LectureMenu } from '@/components/lectures/lecture-menu';
 import { PageTabs } from '@/components/page-tabs';
 import { ArchiveButton } from '@/components/subjects/archive-button';
+import { DeleteSubjectButton } from '@/components/subjects/delete-subject-button';
 import { EditSubjectForm } from '@/components/subjects/subject-form';
 import { download } from '@/routes/teacher/lectures';
 import { index } from '@/routes/teacher/subjects';
@@ -19,6 +20,7 @@ type SubjectsShowProps = {
     subject: Subject;
     lectures: Lecture[];
     assignments: Assignment[];
+    canDelete: boolean;
     nextLectureNumber: number;
     terms: Option[];
     exams: Option[];
@@ -29,6 +31,7 @@ export default function SubjectsShow({
     subject,
     lectures,
     assignments,
+    canDelete,
     nextLectureNumber,
     terms,
     exams,
@@ -62,6 +65,7 @@ export default function SubjectsShow({
                         >
                             <EditSubjectForm subject={subject} terms={terms} />
                         </FormDialog>
+                        <DeleteSubjectButton subject={subject} canDelete={canDelete} />
                     </>
                 }
             />

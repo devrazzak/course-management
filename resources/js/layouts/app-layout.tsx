@@ -31,7 +31,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                     <MobileNav role={user.role} />
                     <UserMenu user={user} />
                 </header>
-                <main className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-6 lg:px-8 lg:py-8">{children}</main>
+                <main className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-6 lg:px-8 lg:py-8">{children}</main>
             </div>
         </div>
     );

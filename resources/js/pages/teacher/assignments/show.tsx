@@ -39,7 +39,6 @@ export default function AssignmentsShow({
                 ]}
                 actions={
                     <>
-                        {canDelete && <DeleteAssignmentButton assignment={assignment} />}
                         <FormDialog
                             title="Edit assignment"
                             wide
@@ -53,6 +52,7 @@ export default function AssignmentsShow({
                             <EditAssignmentForm assignment={assignment} exams={exams} limits={limits} />
                         </FormDialog>
                         <ExtendDeadlineDialog key={assignment.due_at} assignment={assignment} />
+                        <DeleteAssignmentButton assignment={assignment} canDelete={canDelete} />
                     </>
                 }
             />

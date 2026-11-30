@@ -22,7 +22,7 @@ Route::controller(ArchivedSubjectController::class)->name('subjects.')->group(fu
 });
 // The form is a dialog on the subjects page; this keeps old links working
 Route::get('subjects/create', fn (): RedirectResponse => redirect()->route('teacher.subjects.index'));
-Route::resource('subjects', SubjectController::class)->except(['create', 'destroy']);
+Route::resource('subjects', SubjectController::class)->except('create');
 
 Route::resource('subjects.lectures', LectureController::class)->shallow()->except(['index', 'show']);
 Route::get('lectures/{lecture}/download', [LectureController::class, 'download'])->name('lectures.download');

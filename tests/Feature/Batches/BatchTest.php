@@ -16,10 +16,14 @@ class BatchTest extends TestCase
     public function test_the_admin_sees_every_batch(): void
     {
         Batch::factory()->count(2)->create();
+        Subject::factory()->for(Batch::query()->first())->count(2)->create();
 
         $this->actingAs(User::factory()->admin()->create())
             ->get(route('admin.batches.index'))
-            ->assertInertia(fn ($page) => $page->component('admin/batches/index')->has('batches.data', 2));
+            ->assertInertia(fn ($page) => $page
+                ->component('admin/batches/index')
+                ->has('batches.data', 2)
+                ->where('batches.data.1.subjects_count', 2));
     }
 
     public function test_a_teacher_sees_batches_they_created_or_teach_in(): void
@@ -27,6 +31,8 @@ class BatchTest extends TestCase
         $teacher = User::factory()->teacher()->create();
         $taught = Batch::factory()->create();
         Subject::factory()->for($taught)->for($teacher, 'teacher')->create();
+        Subject::factory()->for($taught)->for($teacher, 'teacher')->archived()->create();
+        Subject::factory()->for($taught)->create();
         $created = Batch::factory()->for($teacher, 'creator')->create();
         Batch::factory()->create();
 

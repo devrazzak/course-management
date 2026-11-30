@@ -123,7 +123,7 @@ Foreign keys use `restrictOnDelete()`; records with history are archived or disa
 
 ### Batches
 - Teachers and the admin can create batches. A teacher sees batches they created or that contain one of their subjects.
-- The batch page of a teacher opens with their own active subjects in that batch; the student list (P2.2) is the second tab. The batch page of the admin shows the students.
+- The batch page of a teacher opens with their own active subjects in that batch; the student list (P2.2) is the second tab. The batch list of a teacher counts the same subjects. The batch page of the admin shows the students.
 - A batch with students or subjects cannot be deleted.
 
 ### Subjects
@@ -131,6 +131,7 @@ Foreign keys use `restrictOnDelete()`; records with history are archived or disa
 - Lists show the newest record first: subjects, lectures, assignments, batches, users and the dashboard lists. Student lists inside a batch or an assignment stay in university ID order.
 - Pages list subjects by semester; the default is the latest semester that has subjects.
 - Archived subjects are hidden from students and listed separately for the teacher.
+- A teacher can delete an own subject that has no lectures and no assignments, archived or not. Any other subject can only be archived.
 
 ### Lectures
 - Teacher uploads files with a lecture number and title. Lectures can be edited or deleted (the file is deleted too).
@@ -141,7 +142,7 @@ Foreign keys use `restrictOnDelete()`; records with history are archived or disa
 - Teacher creates an assignment for the Mid Term or the Final, with title, instructions, optional attachment, deadline, total marks and the late rule.
 - **Extend deadline**: the teacher sets a new `due_at`; it must be later than the current one. Only `due_at` changes. The normal edit form has no deadline field, so this is the only way to change it.
 - An assignment is "closed" when `now > due_at` and `allow_late` is false. There is no closed column.
-- An assignment with submissions cannot be deleted.
+- A teacher can delete an own assignment that has no submissions; its question file is deleted too. An assignment with submissions cannot be deleted.
 - A student can submit when: the subject belongs to their batch, the subject is not archived, the submission is not graded, and either `now <= due_at` or `allow_late` is true.
 - Submitting again replaces the file (old file deleted) and updates `submitted_at`.
 - Status shown to the student: Pending (no submission), Submitted, Late, Graded.

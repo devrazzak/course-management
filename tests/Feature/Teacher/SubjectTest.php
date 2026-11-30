@@ -3,7 +3,9 @@
 namespace Tests\Feature\Teacher;
 
 use App\Enums\Term;
+use App\Models\Assignment;
 use App\Models\Batch;
+use App\Models\Lecture;
 use App\Models\Subject;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -143,6 +145,34 @@ class SubjectTest extends TestCase
         $this->put(route('teacher.subjects.update', $subject), $this->payload())->assertForbidden();
         $this->patch(route('teacher.subjects.archive', $subject))->assertForbidden();
         $this->patch(route('teacher.subjects.restore', $subject))->assertForbidden();
+        $this->delete(route('teacher.subjects.destroy', $subject))->assertForbidden();
+        $this->assertModelExists($subject);
+    }
+
+    public function test_an_empty_subject_can_be_deleted(): void
+    {
+        foreach ([$this->subject(), $this->subject(['is_archived' => true])] as $subject) {
+            $this->get(route('teacher.subjects.show', $subject))
+                ->assertInertia(fn ($page) => $page->where('canDelete', true));
+            $this->delete(route('teacher.subjects.destroy', $subject))
+                ->assertRedirect(route('teacher.subjects.index'));
+
+            $this->assertModelMissing($subject);
+        }
+    }
+
+    public function test_a_subject_with_a_lecture_or_an_assignment_cannot_be_deleted(): void
+    {
+        $withLecture = Lecture::factory()->for($this->subject())->create()->subject;
+        $withAssignment = Assignment::factory()->for($this->subject())->create()->subject;
+
+        foreach ([$withLecture, $withAssignment] as $subject) {
+            $this->get(route('teacher.subjects.show', $subject))
+                ->assertInertia(fn ($page) => $page->where('canDelete', false));
+            $this->delete(route('teacher.subjects.destroy', $subject))->assertForbidden();
+
+            $this->assertModelExists($subject);
+        }
     }
 
     public function test_the_old_form_pages_redirect(): void
@@ -164,6 +194,7 @@ class SubjectTest extends TestCase
             $this->get(route('teacher.subjects.index'))->assertForbidden();
             $this->get(route('teacher.subjects.show', $subject))->assertForbidden();
             $this->post(route('teacher.subjects.store'), $this->payload())->assertForbidden();
+            $this->delete(route('teacher.subjects.destroy', $subject))->assertForbidden();
         }
     }
 

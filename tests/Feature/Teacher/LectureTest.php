@@ -41,6 +41,7 @@ class LectureTest extends TestCase
             ->where('lectures.0.exam', 'midterm')
             ->where('exams.0.value', 'final')
             ->where('exams.1.value', 'midterm')
+            ->where('exams.1.label', 'Mid Term')
             ->missing('lectures.0.file_path'));
     }
 

@@ -111,6 +111,7 @@ export default function SubjectsShow({
                         action: (
                             <FormDialog
                                 title="Create assignment"
+                                wide
                                 description="Students of the batch can see it at once."
                                 trigger={<Button size="sm">Create assignment</Button>}
                             >

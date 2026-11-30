@@ -34,15 +34,17 @@ export function CreateAssignmentForm({ subjectId, exams, limits }: CreateAssignm
                 exams={exams}
                 limits={limits}
                 progress={form.progress?.percentage}
-            />
-            <TextField
-                id="due_at"
-                label="Deadline"
-                type="datetime-local"
-                hint="It can be extended later, but not moved earlier."
-                value={form.data.due_at}
-                onValueChange={value => form.setData('due_at', value)}
-                error={form.errors.due_at}
+                deadline={
+                    <TextField
+                        id="due_at"
+                        label="Deadline"
+                        type="datetime-local"
+                        hint="It can be extended later, but not moved earlier."
+                        value={form.data.due_at}
+                        onValueChange={value => form.setData('due_at', value)}
+                        error={form.errors.due_at}
+                    />
+                }
             />
         </DialogForm>
     );

@@ -1,6 +1,6 @@
-import { Checkbox, Field, FieldContent, FieldDescription, FieldError, FieldLabel } from '@rax-ds/ui';
+import { Field, FieldContent, FieldDescription, FieldError, FieldLabel, Switch } from '@rax-ds/ui';
 
-type CheckboxFieldProps = {
+type SwitchFieldProps = {
     id: string;
     label: string;
     checked: boolean;
@@ -9,14 +9,15 @@ type CheckboxFieldProps = {
     hint?: string;
 };
 
-export function CheckboxField({ id, label, checked, onCheckedChange, error, hint }: CheckboxFieldProps) {
+export function SwitchField({ id, label, checked, onCheckedChange, error, hint }: SwitchFieldProps) {
     return (
         <Field orientation="horizontal" data-invalid={!!error}>
-            <Checkbox
+            <Switch
                 id={id}
+                size="sm"
                 checked={checked}
                 aria-describedby={`${id}-hint ${id}-error`}
-                onCheckedChange={value => onCheckedChange(value === true)}
+                onCheckedChange={onCheckedChange}
             />
             <FieldContent>
                 <FieldLabel htmlFor={id}>{label}</FieldLabel>

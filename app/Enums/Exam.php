@@ -12,4 +12,12 @@ enum Exam: string
     // Lists show the exams in this order
     case Final = 'final';
     case Midterm = 'midterm';
+
+    public function label(): string
+    {
+        return match ($this) {
+            self::Final => 'Final',
+            self::Midterm => 'Mid Term',
+        };
+    }
 }

@@ -134,11 +134,11 @@ Foreign keys use `restrictOnDelete()`; records with history are archived or disa
 
 ### Lectures
 - Teacher uploads files with a lecture number and title. Lectures can be edited or deleted (the file is deleted too).
-- The teacher marks every lecture as Midterm or Final when uploading; the subject page shows the two groups separately, Final before Midterm.
+- The teacher marks every lecture as Mid Term or Final when uploading; the subject page shows the two groups separately, Final before Mid Term.
 - Students of the subject's batch can view and download them.
 
 ### Assignments and submissions
-- Teacher creates an assignment for the Midterm or the Final, with title, instructions, optional attachment, deadline, total marks and the late rule.
+- Teacher creates an assignment for the Mid Term or the Final, with title, instructions, optional attachment, deadline, total marks and the late rule.
 - **Extend deadline**: the teacher sets a new `due_at`; it must be later than the current one. Only `due_at` changes. The normal edit form has no deadline field, so this is the only way to change it.
 - An assignment is "closed" when `now > due_at` and `allow_late` is false. There is no closed column.
 - An assignment with submissions cannot be deleted.
@@ -157,7 +157,7 @@ These match the Input Controls section of the report. Maximum lengths not listed
 - University ID: letters, digits and hyphen only, so it can never look like an email at login.
 - Email: required for admins and teachers, optional for students; valid and unique when given.
 - Designation is required for teachers.
-- Exam of a lecture or assignment: required, Midterm or Final.
+- Exam of a lecture or assignment: required, Mid Term or Final.
 - Year: from 2000 to next year. Lecture number: 1–999.
 - Total marks: whole number 1–999 (`marks` is `decimal(5,2)`), and not below marks already given for the assignment.
 - Deadline: in the future when the assignment is created.

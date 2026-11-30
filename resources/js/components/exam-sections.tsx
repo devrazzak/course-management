@@ -12,7 +12,7 @@ type ExamSectionsProps<T> = {
     children: (items: T[]) => ReactNode;
 };
 
-/** Midterm and Final items apart from each other; an exam without items is left out. */
+/** Mid Term and Final items apart from each other; an exam without items is left out. */
 export function ExamSections<T extends { exam: Exam }>({ exams, items, empty, children }: ExamSectionsProps<T>) {
     if (items.length === 0) {
         return <EmptyState>{empty}</EmptyState>;

@@ -28,7 +28,7 @@ export function LectureFields({ values, onChange, errors, exams, limits, fileHin
             <SelectField
                 id="exam"
                 label="Exam"
-                placeholder="Midterm or Final"
+                placeholder="Mid Term or Final"
                 options={exams}
                 value={values.exam}
                 onValueChange={exam => onChange({ exam })}

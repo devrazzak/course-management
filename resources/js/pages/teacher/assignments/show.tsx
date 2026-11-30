@@ -42,6 +42,7 @@ export default function AssignmentsShow({
                         {canDelete && <DeleteAssignmentButton assignment={assignment} />}
                         <FormDialog
                             title="Edit assignment"
+                            wide
                             description="Use Extend deadline to change the deadline."
                             trigger={
                                 <Button variant="surface" size="sm">

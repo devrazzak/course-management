@@ -8,7 +8,6 @@ use App\Http\Resources\SubjectReportResource;
 use App\Models\Subject;
 use App\Services\ReportExportService;
 use App\Services\SubjectService;
-use App\Support\Semester;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -25,8 +24,8 @@ class ReportController extends Controller
         $list = $this->subjectService->listForReport($request->validated('semester'));
 
         return Inertia::render('admin/reports/index', [
-            'semesters' => array_map(fn (Semester $semester): array => $semester->toOption(), $list['semesters']),
-            'semester' => $list['semester']?->key(),
+            'semesters' => $list['semesters'],
+            'semester' => $list['semester'],
             'subjects' => SubjectReportResource::collection($list['subjects']),
         ]);
     }
@@ -37,7 +36,7 @@ class ReportController extends Controller
 
         $list = $this->subjectService->listForReport($request->validated('semester'));
         $csv = $exportService->toCsv($list['subjects']);
-        $name = 'subject-report-'.($list['semester']?->key() ?? 'empty').'.csv';
+        $name = 'subject-report-'.($list['semester'] ?? 'empty').'.csv';
 
         return response()->streamDownload(fn () => print ($csv), $name, ['Content-Type' => 'text/csv']);
     }

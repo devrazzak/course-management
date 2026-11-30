@@ -1,7 +1,7 @@
 import { Link } from '@inertiajs/react';
 import { Card, CardContent } from '@rax-ds/ui';
 
-export type Stat = { label: string; value: number; href?: string };
+type Stat = { label: string; value: number; href?: string };
 
 export function StatCards({ stats }: { stats: Stat[] }) {
     return (

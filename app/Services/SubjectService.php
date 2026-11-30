@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Collection;
 class SubjectService
 {
     /**
-     * @return array{semesters: array<int, Semester>, semester: ?Semester, subjects: Collection<int, Subject>}
+     * @return array{semesters: array<int, array{value: string, label: string}>, semester: ?string, subjects: Collection<int, Subject>}
      */
     public function listForTeacher(User $teacher, ?string $semesterKey): array
     {
@@ -22,7 +22,7 @@ class SubjectService
     }
 
     /**
-     * @return array{semesters: array<int, Semester>, semester: ?Semester, subjects: Collection<int, Subject>}
+     * @return array{semesters: array<int, array{value: string, label: string}>, semester: ?string, subjects: Collection<int, Subject>}
      */
     public function listForStudent(User $student, ?string $semesterKey): array
     {
@@ -32,7 +32,7 @@ class SubjectService
     /**
      * Every subject of a semester, archived ones too, with its activity counts.
      *
-     * @return array{semesters: array<int, Semester>, semester: ?Semester, subjects: Collection<int, Subject>}
+     * @return array{semesters: array<int, array{value: string, label: string}>, semester: ?string, subjects: Collection<int, Subject>}
      */
     public function listForReport(?string $semesterKey): array
     {
@@ -83,7 +83,7 @@ class SubjectService
      * The subjects of one semester: the asked one, or the latest that has subjects.
      *
      * @param  Builder<Subject>  $subjects
-     * @return array{semesters: array<int, Semester>, semester: ?Semester, subjects: Collection<int, Subject>}
+     * @return array{semesters: array<int, array{value: string, label: string}>, semester: ?string, subjects: Collection<int, Subject>}
      */
     private function listBySemester(Builder $subjects, ?string $semesterKey): array
     {
@@ -98,8 +98,8 @@ class SubjectService
             ?? $semesters->first();
 
         return [
-            'semesters' => $semesters->all(),
-            'semester' => $semester,
+            'semesters' => $semesters->map->toOption()->all(),
+            'semester' => $semester?->key(),
             'subjects' => $subjects
                 ->where('term', $semester?->term)
                 ->where('year', $semester?->year)

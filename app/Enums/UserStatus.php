@@ -12,9 +12,4 @@ enum UserStatus: string
     case Active = 'active';
     case Rejected = 'rejected';
     case Disabled = 'disabled';
-
-    public function label(): string
-    {
-        return $this->name;
-    }
 }

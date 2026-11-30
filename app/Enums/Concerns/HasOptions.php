@@ -4,6 +4,11 @@ namespace App\Enums\Concerns;
 
 trait HasOptions
 {
+    public function label(): string
+    {
+        return $this->name;
+    }
+
     /**
      * Select options for React.
      *

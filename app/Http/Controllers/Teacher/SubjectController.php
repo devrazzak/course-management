@@ -15,7 +15,6 @@ use App\Services\AssignmentService;
 use App\Services\BatchService;
 use App\Services\LectureService;
 use App\Services\SubjectService;
-use App\Support\Semester;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
@@ -32,8 +31,8 @@ class SubjectController extends Controller
         $list = $this->subjectService->listForTeacher($request->user(), $request->validated('semester'));
 
         return Inertia::render('teacher/subjects/index', [
-            'semesters' => array_map(fn (Semester $semester): array => $semester->toOption(), $list['semesters']),
-            'semester' => $list['semester']?->key(),
+            'semesters' => $list['semesters'],
+            'semester' => $list['semester'],
             'subjects' => SubjectResource::collection($list['subjects']),
         ]);
     }

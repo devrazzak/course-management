@@ -2,7 +2,7 @@ import { SelectField } from '@/components/form/select-field';
 import { TextField } from '@/components/form/text-field';
 import type { Option } from '@/types/models';
 
-export type SubjectFieldValues = { code: string; title: string; term: string; year: string };
+type SubjectFieldValues = { code: string; title: string; term: string; year: string };
 
 type SubjectFieldsProps = {
     values: SubjectFieldValues;

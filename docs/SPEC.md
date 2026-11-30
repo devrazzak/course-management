@@ -30,7 +30,7 @@ All tables also have Laravel `created_at` / `updated_at`.
 | --- | --- | --- |
 | id | bigint PK | |
 | name | varchar(100) | |
-| email | varchar(100) | unique |
+| email | varchar(100) null | unique; required for admins and teachers, optional for students |
 | password | varchar(255) | hashed |
 | role | enum `admin`, `teacher`, `student` | `UserRole` |
 | university_id | varchar(20) null | unique; student ID or teacher ID; also a login identifier |
@@ -105,17 +105,18 @@ Foreign keys use `restrictOnDelete()`; records with history are archived or disa
 ## Business rules
 
 ### Accounts and login
-- Login field accepts **email or university ID** plus password.
+- Login field accepts **email or university ID** plus password. A student without an email logs in with the university ID.
 - Only `active` users can log in. `pending` → "waiting for admin approval"; `rejected` / `disabled` → "account is not active".
 - Accounts created by the admin (single or CSV) get the **university ID as the default password** and `must_change_password = true`. Admin password reset does the same.
 - While `must_change_password` is true, every page redirects to the change-password page. Saving a new password sets it to false.
+- Email is required for admins and teachers and optional for students, who may also remove it from the profile. An empty email is saved as null, because the unique index allows many nulls but only one empty string.
 - Teacher self-registration: name, email, university ID, designation, password → status `pending`, `must_change_password = false`.
 - Admin approves (→ `active`) or rejects (→ `rejected`, with a required reason saved in `reject_reason`) pending teachers. The reason is not shown at login.
 - Users are never deleted, only disabled.
 
 ### CSV student import
-- Admin selects a batch and uploads a CSV with header `name,university_id,email`.
-- Each row is validated alone: missing fields, invalid email, or an existing email / university ID → the row is skipped with a reason. Valid rows are created.
+- Admin selects a batch and uploads a CSV with header `name,university_id` or `name,university_id,email`. With the email column, the value is still optional in every row.
+- Each row is validated alone: missing name or university ID, invalid email, or an existing email / university ID → the row is skipped with a reason. Valid rows are created.
 - The result shows how many were added and which rows were skipped and why.
 
 ### Batches
@@ -149,6 +150,7 @@ These match the Input Controls section of the report. Maximum lengths not listed
 
 - New password: 8–72 characters (bcrypt ignores the bytes after 72), confirmed, different from the university ID. Changing it from the profile also needs the current password.
 - University ID: letters, digits and hyphen only, so it can never look like an email at login.
+- Email: required for admins and teachers, optional for students; valid and unique when given.
 - Designation is required for teachers.
 - Year: from 2000 to next year. Lecture number: 1–999.
 - Total marks: whole number 1–999 (`marks` is `decimal(5,2)`), and not below marks already given for the assignment.

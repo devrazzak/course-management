@@ -33,7 +33,7 @@ class UserFactory extends Factory
 
     public function teacher(): static
     {
-        return $this->state([
+        return $this->state(fn (): array => [
             'role' => UserRole::Teacher,
             'university_id' => fake()->unique()->numerify('T-####'),
             'designation' => 'Lecturer',

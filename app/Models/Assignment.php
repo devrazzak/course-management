@@ -5,6 +5,8 @@ namespace App\Models;
 use App\Support\DownloadName;
 use Database\Factories\AssignmentFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -28,6 +30,17 @@ class Assignment extends Model
     {
         // Submissions need their assignment to know whether they are late
         return $this->hasMany(Submission::class)->chaperone();
+    }
+
+    /**
+     * Assignments that still accept submissions, the opposite of `is_closed`.
+     *
+     * @param  Builder<self>  $query
+     */
+    #[Scope]
+    protected function open(Builder $query): void
+    {
+        $query->where(fn (Builder $query) => $query->where('due_at', '>=', now())->orWhere('allow_late', true));
     }
 
     /** @return Attribute<bool, never> */

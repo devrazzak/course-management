@@ -42,3 +42,4 @@ Choices made where `docs/SPEC.md` was silent. One line each: decision, then reas
 - A student keeps no access to a subject after it is archived or after moving to another batch, including their own submission there (the spec allows "own batch, not archived" only).
 - The submission list shows active students of the batch plus anyone who submitted, so work of a moved or disabled student is never lost.
 - A teacher may change marks after grading: the spec only stops the student from replacing the file.
+- Dashboards show counts and one or two short lists (pending teachers; work to grade; pending assignments and recent marks), the simplest reading of P5.4.

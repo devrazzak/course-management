@@ -11,6 +11,10 @@ return [
         'per_page' => 15,
     ],
 
+    'dashboard' => [
+        'list_size' => 5,
+    ],
+
     // Sizes are in kilobytes, the unit of Laravel's `max` file rule
     'uploads' => [
         'lecture' => [

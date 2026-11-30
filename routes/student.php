@@ -1,12 +1,13 @@
 <?php
 
 use App\Http\Controllers\Student\AssignmentController;
+use App\Http\Controllers\Student\DashboardController;
 use App\Http\Controllers\Student\LectureController;
 use App\Http\Controllers\Student\SubjectController;
 use App\Http\Controllers\Student\SubmissionController;
 use Illuminate\Support\Facades\Route;
 
-Route::inertia('dashboard', 'student/dashboard')->name('dashboard');
+Route::get('dashboard', DashboardController::class)->name('dashboard');
 
 Route::resource('subjects', SubjectController::class)->only(['index', 'show']);
 

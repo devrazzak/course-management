@@ -58,6 +58,17 @@ class Subject extends Model
     }
 
     /**
+     * Subjects a student can see: own batch and not archived.
+     *
+     * @param  Builder<self>  $query
+     */
+    #[Scope]
+    protected function studiedBy(Builder $query, User $student): void
+    {
+        $query->where('batch_id', $student->batch_id)->active();
+    }
+
+    /**
      * What the subject lists show.
      *
      * @param  Builder<self>  $query

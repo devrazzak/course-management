@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\BatchController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\StudentBatchController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\StudentImportController;
@@ -10,7 +11,7 @@ use App\Http\Controllers\Admin\UserPasswordController;
 use App\Http\Controllers\Admin\UserStatusController;
 use Illuminate\Support\Facades\Route;
 
-Route::inertia('dashboard', 'admin/dashboard')->name('dashboard');
+Route::get('dashboard', DashboardController::class)->name('dashboard');
 
 Route::get('users', [UserController::class, 'index'])->name('users.index');
 

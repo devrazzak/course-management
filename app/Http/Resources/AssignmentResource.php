@@ -19,6 +19,7 @@ class AssignmentResource extends JsonResource
         return [
             'id' => $this->id,
             'title' => $this->title,
+            'subject_code' => $this->whenLoaded('subject', fn (): string => $this->subject->code),
             'description' => $this->description,
             'has_attachment' => $this->attachment_path !== null,
             'due_at' => $this->due_at->toIso8601String(),
@@ -26,6 +27,7 @@ class AssignmentResource extends JsonResource
             'allow_late' => $this->allow_late,
             'is_closed' => $this->is_closed,
             'submissions_count' => $this->whenCounted('submissions'),
+            'ungraded_count' => $this->whenCounted('ungraded'),
         ];
     }
 }

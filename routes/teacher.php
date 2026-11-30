@@ -4,12 +4,13 @@ use App\Http\Controllers\Teacher\ArchivedSubjectController;
 use App\Http\Controllers\Teacher\AssignmentController;
 use App\Http\Controllers\Teacher\AssignmentDeadlineController;
 use App\Http\Controllers\Teacher\BatchController;
+use App\Http\Controllers\Teacher\DashboardController;
 use App\Http\Controllers\Teacher\LectureController;
 use App\Http\Controllers\Teacher\SubjectController;
 use App\Http\Controllers\Teacher\SubmissionController;
 use Illuminate\Support\Facades\Route;
 
-Route::inertia('dashboard', 'teacher/dashboard')->name('dashboard');
+Route::get('dashboard', DashboardController::class)->name('dashboard');
 
 Route::resource('batches', BatchController::class)->only(['index', 'store', 'show', 'destroy']);
 

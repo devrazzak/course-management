@@ -26,10 +26,7 @@ class SubjectService
      */
     public function listForStudent(User $student, ?string $semesterKey): array
     {
-        return $this->listBySemester(
-            Subject::query()->where('batch_id', $student->batch_id)->active(),
-            $semesterKey,
-        );
+        return $this->listBySemester(Subject::query()->studiedBy($student), $semesterKey);
     }
 
     /**

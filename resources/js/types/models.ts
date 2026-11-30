@@ -78,7 +78,9 @@ export type Assignment = {
     total_marks: number;
     allow_late: boolean;
     is_closed: boolean;
+    subject_code?: string;
     submissions_count?: number;
+    ungraded_count?: number;
 };
 
 export type SubmissionStatus = 'pending' | 'submitted' | 'late' | 'graded';
@@ -100,6 +102,7 @@ export type StudentAssignment = {
     due_at: string;
     total_marks: number;
     is_closed: boolean;
+    subject_code?: string;
     status: SubmissionStatus;
     marks: number | null;
 };
@@ -110,4 +113,14 @@ export type RosterEntry = {
     name: string;
     university_id: string;
     submission: Submission | null;
+};
+
+export type GradedSubmission = {
+    id: number;
+    assignment_id: number;
+    assignment_title: string;
+    subject_code: string;
+    marks: number;
+    total_marks: number;
+    graded_at: string;
 };

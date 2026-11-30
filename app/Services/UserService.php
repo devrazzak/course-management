@@ -10,6 +10,8 @@ use Illuminate\Database\Eloquent\Builder;
 
 class UserService
 {
+    public function __construct(private readonly FileService $fileService) {}
+
     /**
      * Active teachers as select options.
      *
@@ -84,6 +86,8 @@ class UserService
     public function delete(User $user): void
     {
         $user->delete();
+
+        $this->fileService->delete($user->avatar_path);
     }
 
     public function changeBatch(User $student, int $batchId): void

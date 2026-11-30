@@ -9,11 +9,13 @@ import type { RosterEntry } from '@/types/models';
 
 type SubmissionCardProps = { entry: RosterEntry; totalMarks: number };
 
-export function SubmissionCard({ entry: { name, university_id, submission }, totalMarks }: SubmissionCardProps) {
+export function SubmissionCard({ entry, totalMarks }: SubmissionCardProps) {
+    const { name, avatar_url, university_id, submission } = entry;
+
     return (
         <Card className="h-full gap-4">
             <CardContent className="flex items-start justify-between gap-3">
-                <PersonLine name={name} detail={university_id} />
+                <PersonLine name={name} avatarUrl={avatar_url} detail={university_id} />
                 <SubmissionStatusBadge status={submission?.status ?? 'missing'} />
             </CardContent>
             <CardContent className="mt-auto flex items-baseline justify-between gap-3 text-sm">

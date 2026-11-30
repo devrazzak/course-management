@@ -27,6 +27,7 @@ class SubjectResource extends JsonResource
             'batch_id' => $this->batch_id,
             'batch_name' => $this->batch->name,
             'teacher_name' => $this->teacher->name,
+            'teacher_avatar_url' => $this->teacher->avatar_url,
             'lectures_count' => $this->whenCounted('lectures'),
             'assignments_count' => $this->whenCounted('assignments'),
         ];

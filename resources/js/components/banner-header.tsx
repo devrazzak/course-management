@@ -16,6 +16,7 @@ type BannerHeaderProps = {
     /** Last part of the breadcrumb; the code when left out. */
     current?: string;
     person: string;
+    personAvatarUrl: string | null;
     detail: string;
     parents: ParentPage[];
     stats: BannerStat[];
@@ -28,6 +29,7 @@ export function BannerHeader({
     title,
     current = code,
     person,
+    personAvatarUrl,
     detail,
     parents,
     stats,
@@ -52,7 +54,7 @@ export function BannerHeader({
                             <h1 className="text-2xl font-semibold sm:text-3xl">{title}</h1>
                         </div>
                         <div className="flex items-center gap-3 text-sm">
-                            <PersonAvatar name={person} onBanner />
+                            <PersonAvatar name={person} src={personAvatarUrl} onBanner />
                             <p>
                                 <span className="block font-medium">{person}</span>
                                 {detail}

@@ -21,6 +21,7 @@ export function AssignmentBanner({ subject, assignment, parents, actions }: Assi
             title={assignment.title}
             current={assignment.title}
             person={subject.teacher_name}
+            personAvatarUrl={subject.teacher_avatar_url}
             detail={`${subject.batch_name} · ${examLabels[assignment.exam]}`}
             parents={parents}
             stats={[

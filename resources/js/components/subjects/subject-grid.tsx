@@ -31,6 +31,7 @@ export function SubjectGrid({ subjects, showUrl, showSemester, empty }: SubjectG
                 >
                     <PersonLine
                         name={subject.teacher_name}
+                        avatarUrl={subject.teacher_avatar_url}
                         detail={showSemester ? `${subject.batch_name} · ${subject.semester}` : subject.batch_name}
                     />
                     <CardCounts

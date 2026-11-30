@@ -19,6 +19,8 @@ class UserFactory extends Factory
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
             'password' => 'password',
+            // Set, so a factory user has the attribute that every loaded user has
+            'avatar_path' => null,
             'role' => UserRole::Student,
             'university_id' => fake()->unique()->numerify('2023######'),
             'status' => UserStatus::Active,

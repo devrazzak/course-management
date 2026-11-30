@@ -29,7 +29,11 @@ export function BatchList({ batches, showUrl, empty }: BatchListProps) {
                         title={batch.name}
                         mark={codeNumber(batch.name)}
                     >
-                        <PersonLine name={batch.creator_name} detail="Created this batch" />
+                        <PersonLine
+                            name={batch.creator_name}
+                            avatarUrl={batch.creator_avatar_url}
+                            detail="Created this batch"
+                        />
                         <CardCounts
                             counts={[
                                 { label: 'students', value: batch.students_count },

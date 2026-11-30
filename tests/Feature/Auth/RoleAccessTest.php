@@ -39,6 +39,7 @@ class RoleAccessTest extends TestCase
                 'name' => $user->name,
                 'role' => 'student',
                 'university_id' => $user->university_id,
+                'avatar_url' => null,
             ]));
     }
 

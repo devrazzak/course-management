@@ -1,13 +1,21 @@
 import { useForm, usePage } from '@inertiajs/react';
-import { Button, Card, CardContent, CardHeader, CardTitle, FieldGroup } from '@rax-ds/ui';
+import { Button, Card, CardContent, FieldGroup } from '@rax-ds/ui';
 import type { FormEvent } from 'react';
 
 import { TextField } from '@/components/form/text-field';
+import { PhotoUpload } from '@/components/profile/photo-upload';
 import { update } from '@/routes/profile';
+import type { UploadLimits } from '@/types/models';
 
-export function ProfileForm({ profile }: { profile: { name: string; email: string | null } }) {
+export type Profile = { name: string; email: string | null; phone: string | null };
+
+export function ProfileForm({ profile, photoLimits }: { profile: Profile; photoLimits: UploadLimits }) {
     const { user } = usePage().props.auth;
-    const form = useForm({ name: profile.name, email: profile.email ?? '' });
+    const form = useForm({
+        name: profile.name,
+        email: profile.email ?? '',
+        phone: profile.phone ?? '',
+    });
 
     const submit = (event: FormEvent) => {
         event.preventDefault();
@@ -16,10 +24,12 @@ export function ProfileForm({ profile }: { profile: { name: string; email: strin
 
     return (
         <Card padding="lg">
-            <CardHeader>
-                <CardTitle>Profile</CardTitle>
-            </CardHeader>
-            <CardContent className="pt-5">
+            <CardContent>
+                <div className="flex flex-col items-center gap-1 pb-6 text-center">
+                    <PhotoUpload limits={photoLimits} />
+                    <p className="text-lg font-semibold">{user?.name}</p>
+                    <p className="text-sm text-muted-foreground">{user?.university_id}</p>
+                </div>
                 <form onSubmit={submit}>
                     <FieldGroup>
                         <TextField
@@ -38,6 +48,15 @@ export function ProfileForm({ profile }: { profile: { name: string; email: strin
                             value={form.data.email}
                             onValueChange={value => form.setData('email', value)}
                             error={form.errors.email}
+                        />
+                        <TextField
+                            id="phone"
+                            label="Phone number (optional)"
+                            type="tel"
+                            autoComplete="tel"
+                            value={form.data.phone}
+                            onValueChange={value => form.setData('phone', value)}
+                            error={form.errors.phone}
                         />
                         <Button type="submit" size="sm" className="self-start" loading={form.processing}>
                             Save profile

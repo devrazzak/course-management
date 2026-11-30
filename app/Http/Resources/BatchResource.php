@@ -20,6 +20,7 @@ class BatchResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'creator_name' => $this->creator->name,
+            'creator_avatar_url' => $this->creator->avatar_url,
             'students_count' => $this->whenCounted('students'),
             'subjects_count' => $this->whenCounted('subjects'),
         ];

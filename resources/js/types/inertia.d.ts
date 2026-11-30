@@ -5,6 +5,7 @@ export type AuthUser = {
     name: string;
     role: UserRole;
     university_id: string | null;
+    avatar_url: string | null;
 };
 
 declare module '@inertiajs/core' {

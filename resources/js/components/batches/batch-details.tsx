@@ -34,6 +34,7 @@ export function BatchDetails({
                 code={batch.name}
                 title={batch.name}
                 person={batch.creator_name}
+                personAvatarUrl={batch.creator_avatar_url}
                 detail="Created this batch"
                 stats={stats}
                 parents={[{ label: 'Batches', href: indexUrl }]}

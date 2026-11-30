@@ -30,6 +30,10 @@ return [
             'extensions' => ['pdf', 'doc', 'docx', 'zip'],
             'max_kb' => 10 * 1024,
         ],
+        'avatar' => [
+            'extensions' => ['jpg', 'jpeg', 'png', 'webp'],
+            'max_kb' => 2 * 1024,
+        ],
         'student_csv' => [
             'extensions' => ['csv', 'txt'],
             'max_kb' => 2 * 1024,

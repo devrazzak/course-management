@@ -1,5 +1,5 @@
 import { useForm } from '@inertiajs/react';
-import { Button, Card, CardContent, CardHeader, CardTitle, FieldGroup } from '@rax-ds/ui';
+import { Button, Card, CardContent, FieldGroup } from '@rax-ds/ui';
 import type { FormEvent } from 'react';
 
 import { PasswordField } from '@/components/form/password-field';
@@ -15,10 +15,7 @@ export function PasswordForm() {
 
     return (
         <Card padding="lg">
-            <CardHeader>
-                <CardTitle>Change password</CardTitle>
-            </CardHeader>
-            <CardContent className="pt-5">
+            <CardContent>
                 <form onSubmit={submit}>
                     <FieldGroup>
                         <PasswordField

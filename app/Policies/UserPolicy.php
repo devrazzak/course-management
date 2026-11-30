@@ -18,6 +18,21 @@ class UserPolicy
         return $user->hasRole(UserRole::Admin);
     }
 
+    /**
+     * Pictures of teachers and the admin show on cards that everyone sees. The picture of a student is for
+     * the student, the admin and the teachers who have them in a batch or got a submission from them.
+     */
+    public function viewPhoto(User $user, User $target): bool
+    {
+        if ($user->is($target) || $user->hasRole(UserRole::Admin) || ! $target->hasRole(UserRole::Student)) {
+            return true;
+        }
+
+        return $user->hasRole(UserRole::Teacher)
+            && ($user->subjects()->where('batch_id', $target->batch_id)->exists()
+                || $target->submissions()->whereRelation('assignment.subject', 'teacher_id', $user->id)->exists());
+    }
+
     /** Approve or reject a teacher registration. */
     public function review(User $user, User $target): bool
     {

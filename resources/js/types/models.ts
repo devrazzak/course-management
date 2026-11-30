@@ -16,6 +16,7 @@ export type Paginated<T> = {
 export type User = {
     id: number;
     name: string;
+    avatar_url: string | null;
     /** Students may have no email. */
     email: string | null;
     role: UserRole;
@@ -40,6 +41,7 @@ export type Batch = {
     id: number;
     name: string;
     creator_name: string;
+    creator_avatar_url: string | null;
     students_count?: number;
     subjects_count?: number;
 };
@@ -89,6 +91,7 @@ export type Subject = {
     batch_id: number;
     batch_name: string;
     teacher_name: string;
+    teacher_avatar_url: string | null;
     lectures_count?: number;
     assignments_count?: number;
 };
@@ -147,6 +150,7 @@ export type StudentAssignment = {
 export type RosterEntry = {
     id: number;
     name: string;
+    avatar_url: string | null;
     university_id: string;
     submission: Submission | null;
 };

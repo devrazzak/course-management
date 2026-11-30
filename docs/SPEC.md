@@ -33,8 +33,10 @@ All tables also have Laravel `created_at` / `updated_at`.
 | email | varchar(100) null | unique; required for admins and teachers, optional for students |
 | password | varchar(255) | hashed |
 | role | enum `admin`, `teacher`, `student` | `UserRole` |
+| phone | varchar(20) null | optional, set from the profile |
 | university_id | varchar(20) null | unique; student ID or teacher ID; also a login identifier |
 | designation | varchar(50) null | teachers only |
+| avatar_path | varchar(255) null | profile picture, private disk |
 | batch_id | FK batches null | students only |
 | status | enum `pending`, `active`, `rejected`, `disabled` | `UserStatus` |
 | must_change_password | boolean, default false | true while the default password is in use |
@@ -116,6 +118,8 @@ Foreign keys use `restrictOnDelete()`; records with history are archived or disa
 - Admin approves (→ `active`) or rejects (→ `rejected`, with a required reason saved in `reject_reason`) pending teachers. The reason is not shown at login.
 - The admin can delete a teacher or student who has no submissions, no subjects and created no batches. Any other user can only be disabled. Admin accounts are never deleted.
 
+- Every user has a Profile page (name, email, phone, profile picture) and a separate Change password page, both in the user menu. Hovering the picture on the profile offers an upload, and the chosen file is saved at once. The picture can be added and replaced; it shows wherever a person's initials circle shows: header, profile, own dashboard, subject, batch and assignment banners and cards, submission cards and the approval list. Pictures of teachers and the admin are visible to every signed in user; the picture of a student only to the student, the admin and teachers who have a subject in their batch or got a submission from them.
+
 ### CSV student import
 - Admin selects a batch and uploads a CSV with header `name,university_id` or `name,university_id,email`. With the email column, the value is still optional in every row.
 - Each row is validated alone: missing name or university ID, invalid email, or an existing email / university ID → the row is skipped with a reason. Valid rows are created.
@@ -160,6 +164,7 @@ These match the Input Controls section of the report. Maximum lengths not listed
 - University ID: letters, digits and hyphen only, so it can never look like an email at login.
 - Email: required for admins and teachers, optional for students; valid and unique when given.
 - Designation is required for teachers.
+- Phone: optional, up to 20 characters: digits, spaces and hyphens with an optional leading `+`.
 - Exam of a lecture or assignment: required, Mid Term or Final.
 - Year: from 2000 to next year. Lecture number: 1–999.
 - Total marks: whole number 1–999 (`marks` is `decimal(5,2)`), and not below marks already given for the assignment.
@@ -174,10 +179,11 @@ These match the Input Controls section of the report. Maximum lengths not listed
 | Assignment attachment | pdf, doc, docx | 10 MB |
 | Submission | pdf, doc, docx, zip | 10 MB |
 | Student CSV | csv, txt | 2 MB |
+| Profile picture | jpg, jpeg, png, webp | 2 MB |
 
 PHP must allow these sizes on every server: `upload_max_filesize` at least 25M and `post_max_size` at least 30M (the PHP defaults are 2M and 8M).
 
-Stored on the private `local` disk under `lectures/{subject_id}/`, `assignments/{assignment_id}/`, `submissions/{assignment_id}/`.
+Stored on the private `local` disk under `lectures/{subject_id}/`, `assignments/{assignment_id}/`, `submissions/{assignment_id}/` and `avatars/{user_id}/`.
 
 ### Reports
 The admin sees a card per batch for one semester, and one page per batch with its subjects; both can be exported as CSV. Archived subjects are included.

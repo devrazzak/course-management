@@ -1,5 +1,5 @@
-import { Head } from '@inertiajs/react';
-import { Avatar, AvatarFallback, Card, cn } from '@rax-ds/ui';
+import { Head, usePage } from '@inertiajs/react';
+import { Avatar, AvatarFallback, AvatarImage, Card, cn } from '@rax-ds/ui';
 
 import { initials } from '@/lib/initials';
 
@@ -19,6 +19,9 @@ const boxColors = [
 ];
 
 export function ProfileBanner({ name, detail, mark, info }: ProfileBannerProps) {
+    // The banner is always about the signed in user
+    const avatarUrl = usePage().props.auth.user?.avatar_url;
+
     return (
         <Card className="gap-0 py-0">
             <Head title="Dashboard" />
@@ -32,6 +35,7 @@ export function ProfileBanner({ name, detail, mark, info }: ProfileBannerProps) 
             </div>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-4 px-6 pb-6">
                 <Avatar aria-hidden="true" className="-mt-11 size-26 border-4 border-card after:hidden">
+                    {avatarUrl && <AvatarImage src={avatarUrl} alt="" className="object-cover" />}
                     <AvatarFallback className="bg-primary text-4xl font-semibold text-primary-foreground">
                         {initials(name)}
                     </AvatarFallback>

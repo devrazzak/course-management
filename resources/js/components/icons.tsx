@@ -26,6 +26,14 @@ export function DownloadIcon() {
     );
 }
 
+export function CameraIcon() {
+    return (
+        <Icon>
+            <path d="M4 8h3l2-3h6l2 3h3v11H4zM12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
+        </Icon>
+    );
+}
+
 export function UploadIcon() {
     return (
         <Icon>

@@ -47,6 +47,7 @@ export default function SubjectsShow({
                 code={subject.code}
                 title={subject.title}
                 person={subject.teacher_name}
+                personAvatarUrl={subject.teacher_avatar_url}
                 detail={`${subject.batch_name} · ${subject.semester}`}
                 stats={[
                     { label: 'Lectures', value: lectures.length },

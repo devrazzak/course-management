@@ -25,6 +25,7 @@ function PendingTeacher({ teacher }: { teacher: User }) {
         <li className="flex flex-wrap items-center justify-between gap-3 py-3 last:pb-0">
             <PersonLine
                 name={teacher.name}
+                avatarUrl={teacher.avatar_url}
                 detail={`${teacher.designation} · ${teacher.university_id} · ${teacher.email}`}
             />
             {teacher.can.review && (

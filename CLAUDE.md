@@ -53,7 +53,7 @@ Request flow: **Route → Middleware → Form Request → Controller → Service
 - `EnsurePasswordIsChanged` middleware sends users with `must_change_password = true` to the change-password page.
 - Route names follow the URL: `teacher.subjects.index`, `student.assignments.show`.
 - Flash messages: `redirect()->with('success', '...')` / `->with('error', '...')`, shared to React by `HandleInertiaRequests`.
-- Shared props from `HandleInertiaRequests`: `auth.user` (id, name, role, university_id) and `flash`.
+- Shared props from `HandleInertiaRequests`: `auth.user` (id, name, role, university_id, avatar_url) and `flash`.
 - Configurable values (pagination size, upload limits) live in `config/course.php`, not hardcoded.
 - Files go to the private `local` disk and are downloaded only through controller routes that check the policy. Never use the public disk for lectures or submissions.
 - Pagination: `->paginate(config('course.pagination.per_page'))->withQueryString()`.

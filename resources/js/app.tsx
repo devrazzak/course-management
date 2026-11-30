@@ -4,11 +4,14 @@ import type { ComponentType } from 'react';
 import AppLayout from '@/layouts/app-layout';
 import AuthLayout from '@/layouts/auth-layout';
 import { appName } from '@/lib/app-name';
+import { hidePointerFocusRing } from '@/lib/pointer-focus';
 
 type PageModule = { default: ComponentType };
 
 // Lazy glob: each page becomes its own chunk and loads only when visited
 const pages = import.meta.glob<PageModule>('./pages/**/*.tsx');
+
+hidePointerFocusRing();
 
 createInertiaApp({
     title: title => (title ? `${title} | ${appName}` : appName),

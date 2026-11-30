@@ -23,6 +23,7 @@ export default function SubjectsShow({ subject, exams, lectures, assignments }: 
                 code={subject.code}
                 title={subject.title}
                 person={subject.teacher_name}
+                personAvatarUrl={subject.teacher_avatar_url}
                 detail={`${subject.batch_name} · ${subject.semester}`}
                 parents={[{ label: 'Subjects', href: index.url() }]}
                 stats={[

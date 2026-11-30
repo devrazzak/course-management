@@ -23,6 +23,7 @@ class RosterResource extends JsonResource
         return [
             'id' => $this->id,
             'name' => $this->name,
+            'avatar_url' => $this->avatar_url,
             'university_id' => $this->university_id,
             'submission' => $submission ? SubmissionResource::make($submission) : null,
         ];

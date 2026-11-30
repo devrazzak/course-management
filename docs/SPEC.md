@@ -1,0 +1,180 @@
+# Specification
+
+This document is the source of truth for the domain. The university report (use case, ER, HIPO, data dictionary) is built from the same decisions, so keep the code and this file in sync.
+
+## Roles
+
+| Role | How the account is created | Can log in when |
+| --- | --- | --- |
+| Admin | Seeder, from `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `.env` | Always (status active) |
+| Teacher | Admin creates it (active at once), or the teacher registers (pending until an admin approves) | Status is `active` |
+| Student | Admin creates it one by one or imports a CSV for a batch. **Students cannot self-register.** | Status is `active` |
+
+## Hierarchy
+
+```
+Batch (e.g. Batch-67)          shared by everyone, name is unique
+├── Students                   users.batch_id
+└── Subject                    belongs to one batch, one teacher, one semester (term + year)
+    ├── Lectures               files, ordered by lecture_no
+    └── Assignments
+        └── Submissions        one per student per assignment
+```
+
+## Database
+
+All tables also have Laravel `created_at` / `updated_at`.
+
+### users
+| Column | Type | Notes |
+| --- | --- | --- |
+| id | bigint PK | |
+| name | varchar(100) | |
+| email | varchar(100) | unique |
+| password | varchar(255) | hashed |
+| role | enum `admin`, `teacher`, `student` | `UserRole` |
+| university_id | varchar(20) null | unique; student ID or teacher ID; also a login identifier |
+| designation | varchar(50) null | teachers only |
+| batch_id | FK batches null | students only |
+| status | enum `pending`, `active`, `rejected`, `disabled` | `UserStatus` |
+| must_change_password | boolean, default false | true while the default password is in use |
+
+### batches
+| Column | Type | Notes |
+| --- | --- | --- |
+| id | bigint PK | |
+| name | varchar(30) | unique, e.g. `Batch-67` |
+| created_by | FK users | teacher or admin who created it |
+
+### subjects
+| Column | Type | Notes |
+| --- | --- | --- |
+| id | bigint PK | |
+| batch_id | FK batches | |
+| teacher_id | FK users | |
+| code | varchar(20) | e.g. `CSE-4205` |
+| title | varchar(100) | |
+| term | enum `spring`, `summer`, `fall` | `Term` |
+| year | smallint | |
+| is_archived | boolean, default false | |
+
+Unique: `(batch_id, code, term, year)`.
+
+### lectures
+| Column | Type | Notes |
+| --- | --- | --- |
+| id | bigint PK | |
+| subject_id | FK subjects | |
+| lecture_no | smallint | |
+| title | varchar(150) | |
+| description | text null | |
+| file_path | varchar(255) | private disk |
+
+Unique: `(subject_id, lecture_no)`.
+
+### assignments
+| Column | Type | Notes |
+| --- | --- | --- |
+| id | bigint PK | |
+| subject_id | FK subjects | teacher is known through the subject (no teacher_id here, 3NF) |
+| title | varchar(150) | |
+| description | text null | |
+| attachment_path | varchar(255) null | question file, private disk |
+| due_at | datetime | |
+| total_marks | smallint | |
+| allow_late | boolean, default false | |
+
+### submissions
+| Column | Type | Notes |
+| --- | --- | --- |
+| id | bigint PK | |
+| assignment_id | FK assignments | |
+| student_id | FK users | |
+| file_path | varchar(255) | private disk |
+| submitted_at | datetime | last upload time |
+| marks | decimal(5,2) null | |
+| feedback | text null | |
+| graded_at | datetime null | |
+
+Unique: `(assignment_id, student_id)`.
+**There is no `is_late` column.** Late = `submitted_at > assignment.due_at`, computed in the model, so extending a deadline fixes old submissions automatically.
+
+Foreign keys use `restrictOnDelete()`; records with history are archived or disabled, not deleted.
+
+## Business rules
+
+### Accounts and login
+- Login field accepts **email or university ID** plus password.
+- Only `active` users can log in. `pending` → "waiting for admin approval"; `rejected` / `disabled` → "account is not active".
+- Accounts created by the admin (single or CSV) get the **university ID as the default password** and `must_change_password = true`. Admin password reset does the same.
+- While `must_change_password` is true, every page redirects to the change-password page. Saving a new password sets it to false.
+- Teacher self-registration: name, email, university ID, designation, password → status `pending`, `must_change_password = false`.
+- Admin approves (→ `active`) or rejects (→ `rejected`) pending teachers.
+- Users are never deleted, only disabled.
+
+### CSV student import
+- Admin selects a batch and uploads a CSV with header `name,university_id,email`.
+- Each row is validated alone: missing fields, invalid email, or an existing email / university ID → the row is skipped with a reason. Valid rows are created.
+- The result shows how many were added and which rows were skipped and why.
+
+### Batches
+- Teachers and the admin can create batches. A teacher sees batches they created or that contain one of their subjects.
+- A batch with students or subjects cannot be deleted.
+
+### Subjects
+- A teacher creates a subject inside a batch with code, title, term and year.
+- Pages list subjects by semester; the default is the latest semester that has subjects.
+- Archived subjects are hidden from students and listed separately for the teacher.
+
+### Lectures
+- Teacher uploads files with a lecture number and title. Lectures can be edited or deleted (the file is deleted too).
+- Students of the subject's batch can view and download them.
+
+### Assignments and submissions
+- Teacher creates an assignment with title, instructions, optional attachment, deadline, total marks and the late rule.
+- **Extend deadline**: the teacher sets a new `due_at`; it must be later than the current one. Only `due_at` changes.
+- An assignment is "closed" when `now > due_at` and `allow_late` is false. There is no closed column.
+- An assignment with submissions cannot be deleted.
+- A student can submit when: the subject belongs to their batch, the subject is not archived, the submission is not graded, and either `now <= due_at` or `allow_late` is true.
+- Submitting again replaces the file (old file deleted) and updates `submitted_at`.
+- Status shown to the student: Pending (no submission), Submitted, Late, Graded.
+
+### Grading
+- Marks between 0 and `total_marks`, up to 2 decimals; feedback optional; sets `graded_at`.
+- Graded submissions cannot be replaced by the student.
+
+### Uploads (limits in `config/course.php`)
+| File | Types | Max |
+| --- | --- | --- |
+| Lecture | pdf, ppt, pptx, doc, docx | 20 MB |
+| Assignment attachment | pdf, doc, docx | 10 MB |
+| Submission | pdf, doc, docx, zip | 10 MB |
+| Student CSV | csv, txt | 2 MB |
+
+Stored on the private `local` disk under `lectures/{subject_id}/`, `assignments/{assignment_id}/`, `submissions/{assignment_id}/`.
+
+## Authorization matrix
+
+| Action | Admin | Teacher | Student |
+| --- | --- | --- | --- |
+| Manage users, approve teachers, import students | ✅ | – | – |
+| Create batches | ✅ | ✅ | – |
+| Manage a subject, its lectures and assignments | – | Own subjects only | – |
+| View or grade submissions | – | Own subjects only | – |
+| View subjects, lectures, assignments | – | – | Own batch, not archived |
+| Submit, view own marks | – | – | Own batch, own submission |
+
+Cross-batch or cross-teacher access must return 403 and must be covered by tests.
+
+## Feature numbering (matches the report)
+
+- **P1 Account**: P1.1 teacher registration, P1.2 login with email or ID / logout, P1.3 change default password at first login, P1.4 profile and password
+- **P2 Batch and subject**: P2.1 create/select batch, P2.2 view batch students, P2.3 create subject, P2.4 edit/archive subject, P2.5 view subjects by semester
+- **P3 Lecture**: P3.1 upload, P3.2 edit/delete, P3.3 view, P3.4 download
+- **P4 Assignment and submission**: P4.1 create, P4.2 edit, P4.3 view with status, P4.4 submit/replace, P4.5 deadline check, P4.6 view submissions, P4.7 extend deadline
+- **P5 Grading**: P5.1 marks, P5.2 feedback, P5.3 view marks, P5.4 dashboard summary
+- **P6 Admin**: P6.1 approve/reject teachers, P6.2 add teacher/student, P6.3 CSV import, P6.4 manage users, P6.5 change student batch, P6.6 manage batches, P6.7 reports (optional)
+
+## Time zone
+
+The app runs in `Asia/Dhaka` (set `APP_TIMEZONE` / `config/app.php`). All users are in Bangladesh, so deadlines are entered and shown in that zone.

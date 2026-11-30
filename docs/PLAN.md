@@ -1,0 +1,22 @@
+# Build plan
+
+Work on the next unchecked step only. After each step: run the checks from `CLAUDE.md`, tick the box, summarize, and wait for "ok".
+
+- [x] 1. Create the Laravel project
+- [x] 2. Install Inertia, React, TypeScript and Rax DS; root template, `app.tsx`, welcome page
+- [ ] 3. Verify: `pnpm typecheck` passes and the welcome page shows the Rax DS button; switch `.env` to MySQL and set `APP_NAME="Course Management"`, `APP_TIMEZONE=Asia/Dhaka`
+- [ ] 4. Code quality: Prettier (+ import sort and Tailwind plugins), ESLint (TS, React, hooks), Pint, `.editorconfig`, scripts `format`, `lint`
+- [ ] 5. `config/course.php`, enums, migrations, models (relationships, casts, `is_late`), factories, seeder (admin from `.env`, demo teacher, batch, students, subject)
+- [ ] 6. Auth: login (email or ID), logout, change default password, teacher registration; `EnsureUserHasRole`, `EnsurePasswordIsChanged`; shared props (`auth.user`, `flash`); auth pages and layout; tests
+- [ ] 7. App layout with role-based sidebar, flash toasts, page header; typed route helper (Laravel Wayfinder) so React never hardcodes URLs
+- [ ] 8. Admin users: list with search/filter, add teacher, add student, approve/reject, enable/disable, reset password, change batch; tests
+- [ ] 9. Admin CSV student import with per-row results; tests
+- [ ] 10. Batches (teacher and admin): list, create, view students
+- [ ] 11. Teacher subjects: list by semester, create, edit, archive; `SubjectPolicy`; tests
+- [ ] 12. Teacher lectures: upload, edit, delete, private download; tests
+- [ ] 13. Teacher assignments: create, edit, delete without submissions, extend deadline; tests
+- [ ] 14. Student: subjects by semester, lectures, assignments with status, submit/replace; deadline rules; tests
+- [ ] 15. Teacher submissions: list submitted/missing/late, download, grade with feedback; tests
+- [ ] 16. Dashboards for admin, teacher and student
+- [ ] 17. (Optional) Reports and export
+- [ ] 18. Final pass: demo seed data, README setup guide, screenshots for the report

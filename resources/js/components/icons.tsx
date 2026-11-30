@@ -57,3 +57,20 @@ export function MoreIcon() {
         </Icon>
     );
 }
+
+export function EyeIcon() {
+    return (
+        <Icon>
+            <path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.500 6.500-10 6.500S2 12 2 12z" />
+            <circle cx="12" cy="12" r="3" />
+        </Icon>
+    );
+}
+
+export function EyeOffIcon() {
+    return (
+        <Icon>
+            <path d="M3 3l18 18M10 5.700A10 10 0 0 1 12 5.500c6.500 0 10 6.500 10 6.500a17 17 0 0 1-3.200 3.900M6.500 7.500A16 16 0 0 0 2 12s3.500 6.500 10 6.500a10 10 0 0 0 4.500-1" />
+        </Icon>
+    );
+}

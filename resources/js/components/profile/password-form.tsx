@@ -2,7 +2,7 @@ import { useForm } from '@inertiajs/react';
 import { Button, Card, CardContent, CardHeader, CardTitle, FieldGroup } from '@rax-ds/ui';
 import type { FormEvent } from 'react';
 
-import { TextField } from '@/components/form/text-field';
+import { PasswordField } from '@/components/form/password-field';
 import { update } from '@/routes/profile/password';
 
 export function PasswordForm() {
@@ -21,29 +21,25 @@ export function PasswordForm() {
             <CardContent className="pt-5">
                 <form onSubmit={submit}>
                     <FieldGroup>
-                        <TextField
+                        <PasswordField
                             id="current_password"
                             label="Current password"
-                            type="password"
                             autoComplete="current-password"
                             value={form.data.current_password}
                             onValueChange={value => form.setData('current_password', value)}
                             error={form.errors.current_password}
                         />
-                        <TextField
+                        <PasswordField
                             id="password"
                             label="New password"
-                            type="password"
                             autoComplete="new-password"
-                            hint="8 to 72 characters, not your university ID."
                             value={form.data.password}
                             onValueChange={value => form.setData('password', value)}
                             error={form.errors.password}
                         />
-                        <TextField
+                        <PasswordField
                             id="password_confirmation"
                             label="Confirm new password"
-                            type="password"
                             autoComplete="new-password"
                             value={form.data.password_confirmation}
                             onValueChange={value => form.setData('password_confirmation', value)}

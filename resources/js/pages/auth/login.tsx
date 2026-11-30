@@ -2,6 +2,7 @@ import { Head, Link, useForm } from '@inertiajs/react';
 import { Button, FieldGroup, Heading, Text } from '@rax-ds/ui';
 import type { FormEvent } from 'react';
 
+import { PasswordField } from '@/components/form/password-field';
 import { TextField } from '@/components/form/text-field';
 import { register } from '@/routes';
 import { store } from '@/routes/login';
@@ -17,7 +18,7 @@ export default function Login() {
     return (
         <>
             <Head title="Log in" />
-            <Heading as="h2" size="xl">
+            <Heading as="h1" size="2xl">
                 Log in
             </Heading>
 
@@ -25,17 +26,16 @@ export default function Login() {
                 <FieldGroup>
                     <TextField
                         id="login"
-                        label="Email or university ID"
+                        label="Student ID, Teacher ID or email"
                         autoComplete="username"
                         autoFocus
                         value={form.data.login}
                         onValueChange={value => form.setData('login', value)}
                         error={form.errors.login}
                     />
-                    <TextField
+                    <PasswordField
                         id="password"
                         label="Password"
-                        type="password"
                         autoComplete="current-password"
                         value={form.data.password}
                         onValueChange={value => form.setData('password', value)}

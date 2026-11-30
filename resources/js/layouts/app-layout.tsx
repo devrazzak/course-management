@@ -5,6 +5,7 @@ import { FlashToast } from '@/components/flash-toast';
 import { MobileNav } from '@/layouts/mobile-nav';
 import { SidebarNav } from '@/layouts/sidebar-nav';
 import { UserMenu } from '@/layouts/user-menu';
+import { appName } from '@/lib/app-name';
 import { home } from '@/routes';
 
 export default function AppLayout({ children }: { children: ReactNode }) {
@@ -21,7 +22,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
 
             <aside className="sticky top-0 hidden h-screen flex-col gap-6 bg-(--rax-color-blue-950) p-4 lg:flex">
                 <Link href={home()} className="px-3 py-2 text-lg font-semibold text-white">
-                    Course Management
+                    {appName}
                 </Link>
                 <SidebarNav role={user.role} />
             </aside>

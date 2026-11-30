@@ -20,4 +20,12 @@ class RegisterTeacherRequest extends FormRequest
             'password' => [...PasswordRules::base(), 'different:university_id'],
         ];
     }
+
+    /**
+     * @return array<string, string>
+     */
+    public function attributes(): array
+    {
+        return ['university_id' => 'teacher ID'];
+    }
 }

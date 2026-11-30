@@ -2,7 +2,7 @@ import { Head, Link, useForm } from '@inertiajs/react';
 import { Button, FieldGroup, Heading, Text } from '@rax-ds/ui';
 import type { FormEvent } from 'react';
 
-import { TextField } from '@/components/form/text-field';
+import { PasswordField } from '@/components/form/password-field';
 import { logout } from '@/routes';
 import { update } from '@/routes/change-password';
 
@@ -18,7 +18,7 @@ export default function ChangePassword() {
         <>
             <Head title="Change password" />
             <div className="flex flex-col gap-1">
-                <Heading as="h2" size="xl">
+                <Heading as="h1" size="2xl">
                     Choose a new password
                 </Heading>
                 <Text size="sm" color="muted">
@@ -28,20 +28,17 @@ export default function ChangePassword() {
 
             <form onSubmit={submit}>
                 <FieldGroup>
-                    <TextField
+                    <PasswordField
                         id="password"
                         label="New password"
-                        type="password"
                         autoComplete="new-password"
-                        hint="8 to 72 characters, not your university ID."
                         value={form.data.password}
                         onValueChange={value => form.setData('password', value)}
                         error={form.errors.password}
                     />
-                    <TextField
+                    <PasswordField
                         id="password_confirmation"
                         label="Confirm new password"
-                        type="password"
                         autoComplete="new-password"
                         value={form.data.password_confirmation}
                         onValueChange={value => form.setData('password_confirmation', value)}

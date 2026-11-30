@@ -1,4 +1,6 @@
-# Course Management System
+# BU Classroom
+
+Course and Assignment Management System.
 
 Teachers share lectures and assignments with a batch of students, students submit their work, and teachers grade it. Built with Laravel 13, Inertia 3, React 19, TypeScript and Rax DS.
 

@@ -3,10 +3,9 @@ import type { ComponentType } from 'react';
 
 import AppLayout from '@/layouts/app-layout';
 import AuthLayout from '@/layouts/auth-layout';
+import { appName } from '@/lib/app-name';
 
 type PageModule = { default: ComponentType };
-
-const appName = import.meta.env.VITE_APP_NAME || 'Course Management';
 
 // Lazy glob: each page becomes its own chunk and loads only when visited
 const pages = import.meta.glob<PageModule>('./pages/**/*.tsx');

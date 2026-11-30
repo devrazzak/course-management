@@ -2,6 +2,7 @@ import { Button, Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerT
 import { useState } from 'react';
 
 import { SidebarNav } from '@/layouts/sidebar-nav';
+import { appName } from '@/lib/app-name';
 import type { UserRole } from '@/types/models';
 
 export function MobileNav({ role }: { role: UserRole }) {
@@ -16,7 +17,7 @@ export function MobileNav({ role }: { role: UserRole }) {
             </DrawerTrigger>
             <DrawerContent side="left" size="sm" className="bg-(--rax-color-blue-950) text-white">
                 <DrawerHeader>
-                    <DrawerTitle className="text-white">Course Management</DrawerTitle>
+                    <DrawerTitle className="text-white">{appName}</DrawerTitle>
                     <DrawerDescription className="sr-only">Main navigation</DrawerDescription>
                 </DrawerHeader>
                 <div className="px-4">

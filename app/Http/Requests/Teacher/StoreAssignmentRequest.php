@@ -2,8 +2,10 @@
 
 namespace App\Http\Requests\Teacher;
 
+use App\Enums\Exam;
 use App\Rules\UploadRules;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreAssignmentRequest extends FormRequest
 {
@@ -19,6 +21,7 @@ class StoreAssignmentRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'exam' => ['required', Rule::enum(Exam::class)],
             'title' => ['required', 'string', 'max:150'],
             'description' => ['nullable', 'string', 'max:5000'],
             'attachment' => ['nullable', ...UploadRules::for('assignment')],

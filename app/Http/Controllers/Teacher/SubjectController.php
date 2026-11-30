@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Teacher;
 
+use App\Enums\Exam;
 use App\Enums\Term;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ListSubjectsRequest;
@@ -61,6 +62,7 @@ class SubjectController extends Controller
             'lectures' => LectureResource::collection($lectureService->listForSubject($subject)),
             'assignments' => AssignmentResource::collection($assignmentService->listForSubject($subject)),
             'terms' => Term::options(),
+            'exams' => Exam::options(),
             'nextLectureNumber' => $lectureService->nextNumber($subject),
             'limits' => [
                 'lecture' => UploadRules::limits('lecture'),

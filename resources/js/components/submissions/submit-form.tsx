@@ -11,6 +11,11 @@ type SubmitFormProps = { assignmentId: number; limits: UploadLimits; isReplacing
 export function SubmitForm({ assignmentId, limits, isReplacing }: SubmitFormProps) {
     const form = useForm<{ file: File | null }>({ file: null });
 
+    const changeFile = (file: File | null) => {
+        form.setData('file', file);
+        form.clearErrors();
+    };
+
     const submit = (event: FormEvent) => {
         event.preventDefault();
         form.submit(store(assignmentId), { preserveScroll: true });
@@ -21,15 +26,15 @@ export function SubmitForm({ assignmentId, limits, isReplacing }: SubmitFormProp
             <FieldGroup>
                 <FileField
                     id="file"
-                    label={isReplacing ? 'New file' : 'Your file'}
+                    label={isReplacing ? 'Replace your file' : 'Your file'}
                     hint={isReplacing ? 'The earlier file is replaced.' : undefined}
                     limits={limits}
-                    onFileChange={file => form.setData('file', file)}
+                    onFileChange={changeFile}
                     error={form.errors.file}
                     progress={form.progress?.percentage}
                 />
-                <Button type="submit" size="sm" className="self-start" loading={form.processing}>
-                    {isReplacing ? 'Replace submission' : 'Submit'}
+                <Button type="submit" size="sm" loading={form.processing}>
+                    {isReplacing ? 'Replace file' : 'Submit'}
                 </Button>
             </FieldGroup>
         </form>

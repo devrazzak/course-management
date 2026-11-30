@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\Exam;
 use App\Models\Lecture;
 use App\Models\Subject;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -15,6 +16,7 @@ class LectureFactory extends Factory
     {
         return [
             'subject_id' => Subject::factory(),
+            'exam' => Exam::Midterm,
             'lecture_no' => fake()->unique()->numberBetween(1, 999),
             'title' => fake()->sentence(3),
             'description' => fake()->sentence(),

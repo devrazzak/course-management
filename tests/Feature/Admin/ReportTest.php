@@ -24,8 +24,8 @@ class ReportTest extends TestCase
 
     public function test_the_report_counts_the_activity_of_every_subject(): void
     {
-        $subject = Subject::factory()->create(['code' => 'A-1']);
-        Subject::factory()->archived()->create(['code' => 'B-1']);
+        Subject::factory()->archived()->create();
+        $subject = Subject::factory()->create();
         Subject::factory()->create(['term' => Term::Spring, 'year' => 2020]);
         Lecture::factory()->for($subject)->count(2)->create();
         $assignment = Assignment::factory()->for($subject)->create();

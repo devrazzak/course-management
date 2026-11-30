@@ -1,24 +1,21 @@
-import { StudentAssignmentCards } from '@/components/assignments/student-assignment-cards';
+import { StudentAssignmentGroups } from '@/components/assignments/student-assignment-groups';
 import { BannerHeader } from '@/components/banner-header';
+import { ExamSections } from '@/components/exam-sections';
 import { LectureCards } from '@/components/lectures/lecture-cards';
 import { PageTabs } from '@/components/page-tabs';
-import { SectionHeader } from '@/components/section-header';
 import { isToSubmit } from '@/lib/assignment';
 import { download } from '@/routes/student/lectures';
-import { index, show } from '@/routes/student/subjects';
-import type { Lecture, StudentAssignment, Subject } from '@/types/models';
+import { index } from '@/routes/student/subjects';
+import type { Lecture, Option, StudentAssignment, Subject } from '@/types/models';
 
 type SubjectsShowProps = {
     subject: Subject;
+    exams: Option[];
     lectures: Lecture[];
     assignments: StudentAssignment[];
 };
 
-export default function SubjectsShow({ subject, lectures, assignments }: SubjectsShowProps) {
-    // The server sends the latest deadline first; the nearest one matters most here
-    const toSubmit = assignments.filter(isToSubmit).reverse();
-    const others = assignments.filter(assignment => !isToSubmit(assignment));
-
+export default function SubjectsShow({ subject, exams, lectures, assignments }: SubjectsShowProps) {
     return (
         <>
             <BannerHeader
@@ -29,14 +26,9 @@ export default function SubjectsShow({ subject, lectures, assignments }: Subject
                 detail={`${subject.batch_name} · ${subject.semester}`}
                 parents={[{ label: 'Subjects', href: index.url() }]}
                 stats={[
-                    {
-                        label: 'To submit',
-                        value: toSubmit.length,
-                        href: show.url(subject.id, { query: { tab: 'assignments' } }),
-                    },
-                    { label: 'Graded', value: assignments.filter(({ status }) => status === 'graded').length },
-                    { label: 'Assignments', value: assignments.length },
                     { label: 'Lectures', value: lectures.length },
+                    { label: 'Assignments', value: assignments.length },
+                    { label: 'Submitted and closed', value: assignments.filter(item => !isToSubmit(item)).length },
                 ]}
             />
             <PageTabs
@@ -46,27 +38,18 @@ export default function SubjectsShow({ subject, lectures, assignments }: Subject
                         value: 'lectures',
                         label: 'Lectures',
                         content: (
-                            <LectureCards
-                                lectures={lectures}
-                                downloadUrl={id => download.url(id)}
-                                empty="No lectures yet."
-                            />
+                            <ExamSections exams={exams} items={lectures} empty="No lectures yet.">
+                                {items => <LectureCards lectures={items} downloadUrl={id => download.url(id)} />}
+                            </ExamSections>
                         ),
                     },
                     {
                         value: 'assignments',
                         label: 'Assignments',
                         content: (
-                            <>
-                                <SectionHeader title="To submit" />
-                                <StudentAssignmentCards assignments={toSubmit} empty="Nothing to submit right now." />
-                                {others.length > 0 && (
-                                    <>
-                                        <SectionHeader title="Submitted and closed" />
-                                        <StudentAssignmentCards assignments={others} empty="" />
-                                    </>
-                                )}
-                            </>
+                            <ExamSections exams={exams} items={assignments} empty="No assignments yet.">
+                                {items => <StudentAssignmentGroups assignments={items} />}
+                            </ExamSections>
                         ),
                     },
                 ]}

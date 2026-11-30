@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\Exam;
 use App\Support\DownloadName;
 use Database\Factories\LectureFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -10,7 +11,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['subject_id', 'lecture_no', 'title', 'description', 'file_path'])]
+#[Fillable(['subject_id', 'exam', 'lecture_no', 'title', 'description', 'file_path'])]
 class Lecture extends Model
 {
     /** @use HasFactory<LectureFactory> */
@@ -29,5 +30,13 @@ class Lecture extends Model
             "{$this->subject->code} lecture {$this->lecture_no} {$this->title}",
             $this->file_path,
         ));
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return ['exam' => Exam::class];
     }
 }

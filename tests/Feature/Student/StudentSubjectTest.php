@@ -50,18 +50,21 @@ class StudentSubjectTest extends TestCase
     {
         Lecture::factory()->for($this->subject)->count(2)->create();
         $due = fn (int $days): array => ['due_at' => now()->addDays($days)];
-        Assignment::factory()->for($this->subject)->create($due(4));
-        $submitted = Assignment::factory()->for($this->subject)->create($due(3));
-        $graded = Assignment::factory()->for($this->subject)->create($due(2));
         $late = Assignment::factory()->for($this->subject)->allowLate()->create($due(-1));
+        $graded = Assignment::factory()->for($this->subject)->create($due(2));
+        $submitted = Assignment::factory()->for($this->subject)->create($due(3));
+        Assignment::factory()->for($this->subject)->create($due(4));
         Submission::factory()->for($submitted)->for($this->student, 'student')->create();
         Submission::factory()->for($graded)->for($this->student, 'student')->graded()->create(['marks' => 15.5]);
         Submission::factory()->for($late)->for($this->student, 'student')->create();
         Submission::factory()->for($submitted)->graded()->create();
 
         $this->get(route('student.subjects.show', $this->subject))->assertInertia(fn ($page) => $page
+            ->has('exams', 2)
             ->has('lectures', 2)
+            ->where('lectures.0.exam', 'midterm')
             ->has('assignments', 4)
+            ->where('assignments.0.exam', 'midterm')
             ->where('assignments.0.status', 'pending')
             ->where('assignments.1.status', 'submitted')
             ->where('assignments.1.marks', null)

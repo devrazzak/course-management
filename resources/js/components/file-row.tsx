@@ -1,0 +1,26 @@
+import { Button } from '@rax-ds/ui';
+
+import { DocumentIcon, DownloadIcon } from '@/components/icons';
+
+type FileRowProps = { name: string; detail?: string; href: string };
+
+/** A file that can be downloaded. */
+export function FileRow({ name, detail, href }: FileRowProps) {
+    return (
+        <div className="flex items-center gap-3 rounded-lg border border-border p-3 text-sm">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-info-subtle text-info-subtle-foreground">
+                <DocumentIcon />
+            </span>
+            <div className="min-w-0 flex-1">
+                <p className="truncate font-medium">{name}</p>
+                {detail && <p className="text-muted-foreground">{detail}</p>}
+            </div>
+            <Button asChild variant="surface" size="xs">
+                <a href={href} aria-label={`Download ${name}`}>
+                    <DownloadIcon />
+                    Download
+                </a>
+            </Button>
+        </div>
+    );
+}

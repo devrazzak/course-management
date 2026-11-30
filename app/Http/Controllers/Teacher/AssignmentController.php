@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Teacher;
 
+use App\Enums\Exam;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Teacher\StoreAssignmentRequest;
 use App\Http\Requests\Teacher\UpdateAssignmentRequest;
@@ -58,6 +59,7 @@ class AssignmentController extends Controller
             'assignment' => AssignmentResource::make($assignment),
             'roster' => RosterResource::collection($submissionService->roster($assignment)),
             'canDelete' => $request->user()->can('delete', $assignment),
+            'exams' => Exam::options(),
             'limits' => UploadRules::limits('assignment'),
         ]);
     }

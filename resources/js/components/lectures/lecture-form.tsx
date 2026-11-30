@@ -5,12 +5,13 @@ import { LectureFields, type LectureFormData } from '@/components/lectures/lectu
 import { dialogVisit } from '@/lib/visit';
 import { update } from '@/routes/teacher/lectures';
 import { store } from '@/routes/teacher/subjects/lectures';
-import type { Lecture, UploadLimits } from '@/types/models';
+import type { Lecture, Option, UploadLimits } from '@/types/models';
 
-type UploadLectureFormProps = { subjectId: number; nextNumber: number; limits: UploadLimits };
+type UploadLectureFormProps = { subjectId: number; exams: Option[]; nextNumber: number; limits: UploadLimits };
 
-export function UploadLectureForm({ subjectId, nextNumber, limits }: UploadLectureFormProps) {
+export function UploadLectureForm({ subjectId, exams, nextNumber, limits }: UploadLectureFormProps) {
     const form = useForm<LectureFormData>({
+        exam: '',
         lecture_no: String(nextNumber),
         title: '',
         description: '',
@@ -27,6 +28,7 @@ export function UploadLectureForm({ subjectId, nextNumber, limits }: UploadLectu
                 values={form.data}
                 onChange={changes => form.setData(data => ({ ...data, ...changes }))}
                 errors={form.errors}
+                exams={exams}
                 limits={limits}
                 progress={form.progress?.percentage}
             />
@@ -34,8 +36,17 @@ export function UploadLectureForm({ subjectId, nextNumber, limits }: UploadLectu
     );
 }
 
-export function EditLectureForm({ lecture, limits }: { lecture: Lecture; limits: UploadLimits }) {
+export function EditLectureForm({
+    lecture,
+    exams,
+    limits,
+}: {
+    lecture: Lecture;
+    exams: Option[];
+    limits: UploadLimits;
+}) {
     const form = useForm<LectureFormData>({
+        exam: lecture.exam,
         lecture_no: String(lecture.lecture_no),
         title: lecture.title,
         description: lecture.description ?? '',
@@ -54,6 +65,7 @@ export function EditLectureForm({ lecture, limits }: { lecture: Lecture; limits:
                 values={form.data}
                 onChange={changes => form.setData(data => ({ ...data, ...changes }))}
                 errors={form.errors}
+                exams={exams}
                 limits={limits}
                 fileHint="Leave empty to keep the current file."
                 progress={form.progress?.percentage}

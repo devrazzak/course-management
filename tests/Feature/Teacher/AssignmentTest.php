@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Teacher;
 
+use App\Enums\Exam;
 use App\Models\Assignment;
 use App\Models\Subject;
 use App\Models\Submission;
@@ -36,6 +37,7 @@ class AssignmentTest extends TestCase
 
         $assignment = $this->subject->assignments()->sole();
         $this->assertSame('2026-12-05T23:59:00+06:00', $assignment->due_at->toIso8601String());
+        $this->assertSame(Exam::Final, $assignment->exam);
         $this->assertSame(30, $assignment->total_marks);
         $this->assertFalse($assignment->allow_late);
         $this->assertStringStartsWith("assignments/{$assignment->id}/", $assignment->attachment_path);
@@ -64,7 +66,7 @@ class AssignmentTest extends TestCase
             'due_at' => '2026-11-30T09:59',
             'total_marks' => 0,
             'attachment' => UploadedFile::fake()->create('question.zip', 10),
-        ])->assertSessionHasErrors(['title', 'due_at', 'total_marks', 'allow_late', 'attachment']);
+        ])->assertSessionHasErrors(['exam', 'title', 'due_at', 'total_marks', 'allow_late', 'attachment']);
     }
 
     public function test_editing_never_changes_the_deadline(): void
@@ -160,7 +162,7 @@ class AssignmentTest extends TestCase
     /** @return array<string, mixed> */
     private function payload(): array
     {
-        return ['title' => 'First task', 'total_marks' => 30, 'allow_late' => false];
+        return ['exam' => 'final', 'title' => 'First task', 'total_marks' => 30, 'allow_late' => false];
     }
 
     private function assignmentsTab(): string

@@ -1,10 +1,12 @@
 import { CheckboxField } from '@/components/form/checkbox-field';
 import { FileField } from '@/components/form/file-field';
+import { SelectField } from '@/components/form/select-field';
 import { TextField } from '@/components/form/text-field';
 import { TextareaField } from '@/components/form/textarea-field';
-import type { UploadLimits } from '@/types/models';
+import type { Option, UploadLimits } from '@/types/models';
 
 export type AssignmentFormData = {
+    exam: string;
     title: string;
     description: string;
     attachment: File | null;
@@ -16,6 +18,7 @@ type AssignmentFieldsProps = {
     values: AssignmentFormData;
     onChange: (changes: Partial<AssignmentFormData>) => void;
     errors: Partial<Record<keyof AssignmentFormData, string>>;
+    exams: Option[];
     limits: UploadLimits;
     attachmentHint?: string;
     progress?: number;
@@ -25,12 +28,22 @@ export function AssignmentFields({
     values,
     onChange,
     errors,
+    exams,
     limits,
     attachmentHint,
     progress,
 }: AssignmentFieldsProps) {
     return (
         <>
+            <SelectField
+                id="exam"
+                label="Exam"
+                placeholder="Midterm or Final"
+                options={exams}
+                value={values.exam}
+                onValueChange={exam => onChange({ exam })}
+                error={errors.exam}
+            />
             <TextField
                 id="title"
                 label="Title"

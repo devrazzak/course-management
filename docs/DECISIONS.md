@@ -49,3 +49,6 @@ Choices made where `docs/SPEC.md` was silent. One line each: decision, then reas
 - The color of a subject or batch card comes from its id, so it stays the same on every page without a new column.
 - Every create and edit form is a dialog on the page of its list or record (profile, login and student submission stay on their pages); the old form URLs redirect there, and a new assignment returns to the assignments tab.
 - A CSV import returns to the users page and shows its result in a dialog.
+- Lecture numbers stay unique in the whole subject, not per exam; rows from before the exam column count as Midterm.
+- "Newest first" sorts by id, the order of creation: editing a record or extending a deadline does not move it.
+- Every file field is a drop box built in the app, as Rax DS has none; a dropped file of a wrong type is rejected by the server rule, not in the browser.

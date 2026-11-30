@@ -32,7 +32,7 @@ export default function StudentDashboard({ stats, pending, recentMarks, subjects
             {pending.length > 0 && (
                 <section className="flex flex-col gap-4">
                     <SectionHeader title="Pending assignments" />
-                    <StudentAssignmentCards assignments={pending} empty="" />
+                    <StudentAssignmentCards assignments={pending} />
                 </section>
             )}
             <SubjectSection

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\Exam;
 use App\Support\DownloadName;
 use Database\Factories\AssignmentFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -13,7 +14,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['subject_id', 'title', 'description', 'attachment_path', 'due_at', 'total_marks', 'allow_late'])]
+#[Fillable(['subject_id', 'exam', 'title', 'description', 'attachment_path', 'due_at', 'total_marks', 'allow_late'])]
 class Assignment extends Model
 {
     /** @use HasFactory<AssignmentFactory> */
@@ -64,6 +65,7 @@ class Assignment extends Model
     protected function casts(): array
     {
         return [
+            'exam' => Exam::class,
             'due_at' => 'datetime',
             'allow_late' => 'boolean',
         ];

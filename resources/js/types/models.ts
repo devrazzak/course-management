@@ -1,6 +1,8 @@
 export type UserRole = 'admin' | 'teacher' | 'student';
 export type UserStatus = 'pending' | 'active' | 'rejected' | 'disabled';
 
+export type Exam = 'midterm' | 'final';
+
 export type Option = { value: string; label: string };
 
 export type UploadLimits = { extensions: string[]; max_mb: number };
@@ -66,6 +68,7 @@ export type Subject = {
 
 export type Lecture = {
     id: number;
+    exam: Exam;
     lecture_no: number;
     title: string;
     description: string | null;
@@ -74,6 +77,7 @@ export type Lecture = {
 
 export type Assignment = {
     id: number;
+    exam: Exam;
     title: string;
     description: string | null;
     has_attachment: boolean;
@@ -102,6 +106,7 @@ export type Submission = {
 /** An assignment in the list of one student. */
 export type StudentAssignment = {
     id: number;
+    exam: Exam;
     title: string;
     due_at: string;
     total_marks: number;

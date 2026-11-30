@@ -19,7 +19,7 @@ class AssignmentService
      */
     public function listForSubject(Subject $subject): Collection
     {
-        return $subject->assignments()->withCount('submissions')->orderByDesc('due_at')->get();
+        return $subject->assignments()->withCount('submissions')->latest('id')->get();
     }
 
     /**
@@ -31,12 +31,12 @@ class AssignmentService
     {
         return $subject->assignments()
             ->with(['submissions' => fn (HasMany $query) => $query->whereBelongsTo($student, 'student')])
-            ->orderByDesc('due_at')
+            ->latest('id')
             ->get();
     }
 
     /**
-     * @param  array{title: string, description: ?string, due_at: string, total_marks: int, allow_late: bool}  $data
+     * @param  array{exam: string, title: string, description: ?string, due_at: string, total_marks: int, allow_late: bool}  $data
      */
     public function create(Subject $subject, array $data, ?UploadedFile $attachment): Assignment
     {
@@ -53,7 +53,7 @@ class AssignmentService
     }
 
     /**
-     * @param  array{title: string, description: ?string, total_marks: int, allow_late: bool}  $data
+     * @param  array{exam: string, title: string, description: ?string, total_marks: int, allow_late: bool}  $data
      */
     public function update(Assignment $assignment, array $data, ?UploadedFile $attachment): void
     {

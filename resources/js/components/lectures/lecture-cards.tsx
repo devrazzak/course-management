@@ -11,7 +11,7 @@ type LectureCardsProps = {
     lectures: Lecture[];
     downloadUrl: (lectureId: number) => string;
     menu?: (lecture: Lecture) => ReactNode;
-    empty: string;
+    empty?: string;
 };
 
 export function LectureCards({ lectures, downloadUrl, menu, empty }: LectureCardsProps) {

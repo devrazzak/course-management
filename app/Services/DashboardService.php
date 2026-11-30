@@ -30,7 +30,7 @@ class DashboardService
                 'batches' => Batch::query()->count(),
                 'subjects' => Subject::query()->active()->count(),
             ],
-            'pendingTeachers' => $pendingTeachers->with('batch')->oldest()->limit($this->listSize())->get(),
+            'pendingTeachers' => $pendingTeachers->with('batch')->latest('id')->limit($this->listSize())->get(),
         ];
     }
 
@@ -55,7 +55,7 @@ class DashboardService
                 ->whereHas('submissions', fn (Builder $query) => $query->whereNull('graded_at'))
                 ->with('subject')
                 ->withCount(['submissions as ungraded_count' => fn (Builder $query) => $query->whereNull('graded_at')])
-                ->oldest('due_at')
+                ->latest('id')
                 ->limit($this->listSize())
                 ->get(),
             'subjects' => $this->latestSubjects($teacher->subjects()->active()),
@@ -87,7 +87,7 @@ class DashboardService
                     'subject',
                     'submissions' => fn (HasMany $query) => $query->whereBelongsTo($student, 'student'),
                 ])
-                ->oldest('due_at')
+                ->latest('id')
                 ->limit($this->listSize())
                 ->get(),
             'recentMarks' => $graded
@@ -108,7 +108,7 @@ class DashboardService
         return $subjects
             ->withDetails()
             ->latestSemesterFirst()
-            ->orderBy('code')
+            ->latest('id')
             ->limit(config('course.dashboard.subject_cards'))
             ->get();
     }

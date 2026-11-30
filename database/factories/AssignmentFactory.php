@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\Exam;
 use App\Models\Assignment;
 use App\Models\Subject;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -15,6 +16,7 @@ class AssignmentFactory extends Factory
     {
         return [
             'subject_id' => Subject::factory(),
+            'exam' => Exam::Midterm,
             'title' => fake()->sentence(3),
             'description' => fake()->paragraph(),
             'due_at' => now()->addWeek(),

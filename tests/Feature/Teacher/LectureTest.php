@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Teacher;
 
+use App\Enums\Exam;
 use App\Models\Lecture;
 use App\Models\Subject;
 use App\Models\User;
@@ -29,14 +30,17 @@ class LectureTest extends TestCase
         $this->actingAs($this->teacher);
     }
 
-    public function test_the_subject_page_lists_lectures_by_number(): void
+    public function test_the_subject_page_lists_the_newest_lecture_first(): void
     {
-        Lecture::factory()->for($this->subject)->create(['lecture_no' => 2]);
         Lecture::factory()->for($this->subject)->create(['lecture_no' => 1]);
+        Lecture::factory()->for($this->subject)->create(['lecture_no' => 2]);
 
         $this->get(route('teacher.subjects.show', $this->subject))->assertInertia(fn ($page) => $page
             ->has('lectures', 2)
-            ->where('lectures.0.lecture_no', 1)
+            ->where('lectures.0.lecture_no', 2)
+            ->where('lectures.0.exam', 'midterm')
+            ->where('exams.0.value', 'final')
+            ->where('exams.1.value', 'midterm')
             ->missing('lectures.0.file_path'));
     }
 
@@ -65,6 +69,7 @@ class LectureTest extends TestCase
 
         $lecture = $this->subject->lectures()->sole();
         $this->assertSame('Introduction', $lecture->title);
+        $this->assertSame(Exam::Midterm, $lecture->exam);
         $this->assertMatchesRegularExpression("#^lectures/{$this->subject->id}/[\w-]+\.pptx$#", $lecture->file_path);
         Storage::disk('local')->assertExists($lecture->file_path);
     }
@@ -93,6 +98,14 @@ class LectureTest extends TestCase
         return ['type' => ['lecture.exe', 10], 'size' => ['lecture.pdf', 20 * 1024 + 1]];
     }
 
+    public function test_the_exam_is_midterm_or_final(): void
+    {
+        $url = route('teacher.subjects.lectures.store', $this->subject);
+
+        $this->post($url, [...$this->payload(), 'exam' => ''])->assertSessionHasErrors('exam');
+        $this->post($url, [...$this->payload(), 'exam' => 'quiz'])->assertSessionHasErrors('exam');
+    }
+
     public function test_the_description_has_at_most_2000_characters(): void
     {
         $url = route('teacher.subjects.lectures.store', $this->subject);
@@ -107,11 +120,12 @@ class LectureTest extends TestCase
     {
         $lecture = $this->uploadedLecture();
 
-        $this->put(route('teacher.lectures.update', $lecture), ['lecture_no' => 1, 'title' => 'New title'])
+        $this->put(route('teacher.lectures.update', $lecture), ['exam' => 'final', 'lecture_no' => 1, 'title' => 'New title'])
             ->assertSessionHasNoErrors();
 
         Storage::disk('local')->assertExists($lecture->file_path);
         $this->assertSame('New title', $lecture->refresh()->title);
+        $this->assertSame(Exam::Final, $lecture->exam);
     }
 
     public function test_editing_with_a_file_replaces_and_deletes_the_old_file(): void
@@ -170,6 +184,7 @@ class LectureTest extends TestCase
     private function payload(): array
     {
         return [
+            'exam' => 'midterm',
             'lecture_no' => 1,
             'title' => 'Introduction',
             'file' => UploadedFile::fake()->create('Slides.PPTX', 100),

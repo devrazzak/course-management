@@ -6,7 +6,7 @@ import { formatDateTime } from '@/lib/date';
 import { show } from '@/routes/teacher/assignments';
 import type { Assignment } from '@/types/models';
 
-export function AssignmentCards({ assignments, empty }: { assignments: Assignment[]; empty: string }) {
+export function AssignmentCards({ assignments, empty }: { assignments: Assignment[]; empty?: string }) {
     return (
         <CardList items={assignments} empty={empty}>
             {assignment => {

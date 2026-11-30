@@ -34,7 +34,7 @@ class DashboardTest extends TestCase
                     'subjects' => 1,
                 ])
                 ->has('pendingTeachers', 2)
-                ->where('pendingTeachers.0.id', $pending->first()->id)
+                ->where('pendingTeachers.0.id', $pending->last()->id)
                 ->where('pendingTeachers.0.can.review', true));
     }
 
@@ -65,8 +65,8 @@ class DashboardTest extends TestCase
     {
         $student = User::factory()->student()->create();
         $subject = Subject::factory()->for($student->batch)->create();
-        $later = Assignment::factory()->for($subject)->create(['due_at' => now()->addDays(5)]);
-        $soon = Assignment::factory()->for($subject)->create(['due_at' => now()->addDay()]);
+        $older = Assignment::factory()->for($subject)->create(['due_at' => now()->addDay()]);
+        $newer = Assignment::factory()->for($subject)->create(['due_at' => now()->addDays(5)]);
         Assignment::factory()->for($subject)->overdue()->create();
         Assignment::factory()->create();
         Assignment::factory()->for(Subject::factory()->for($student->batch)->archived())->create();
@@ -74,13 +74,13 @@ class DashboardTest extends TestCase
         foreach ($graded as $assignment) {
             Submission::factory()->for($assignment)->for($student, 'student')->graded()->create(['marks' => 18]);
         }
-        Submission::factory()->for($later)->graded()->create();
+        Submission::factory()->for($newer)->graded()->create();
 
         $this->actingAs($student)->get(route('student.dashboard'))
             ->assertInertia(fn ($page) => $page
                 ->where('stats', ['subjects' => 1, 'pending_assignments' => 2, 'graded_submissions' => 2])
-                ->where('pending.0.id', $soon->id)
-                ->where('pending.1.id', $later->id)
+                ->where('pending.0.id', $newer->id)
+                ->where('pending.1.id', $older->id)
                 ->where('pending.0.subject_code', $subject->code)
                 ->has('recentMarks', 2)
                 ->where('recentMarks.0.marks', 18)

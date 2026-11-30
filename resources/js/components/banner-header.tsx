@@ -13,6 +13,8 @@ type BannerHeaderProps = {
     id: number;
     code: string;
     title: string;
+    /** Last part of the breadcrumb; the code when left out. */
+    current?: string;
     person: string;
     detail: string;
     parents: ParentPage[];
@@ -20,11 +22,21 @@ type BannerHeaderProps = {
     actions?: ReactNode;
 };
 
-export function BannerHeader({ id, code, title, person, detail, parents, stats, actions }: BannerHeaderProps) {
+export function BannerHeader({
+    id,
+    code,
+    title,
+    current = code,
+    person,
+    detail,
+    parents,
+    stats,
+    actions,
+}: BannerHeaderProps) {
     return (
         <div className="flex flex-col gap-3">
             <Head title={code === title ? title : `${code}: ${title}`} />
-            <PageBreadcrumb parents={parents} current={code} />
+            <PageBreadcrumb parents={parents} current={current} />
 
             <section className={cn('relative overflow-hidden rounded-xl text-white', bannerClass(id))}>
                 <span

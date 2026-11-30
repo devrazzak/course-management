@@ -6,10 +6,13 @@ import { TextField } from '@/components/form/text-field';
 import { dialogVisit } from '@/lib/visit';
 import { update } from '@/routes/teacher/assignments';
 import { store } from '@/routes/teacher/subjects/assignments';
-import type { Assignment, UploadLimits } from '@/types/models';
+import type { Assignment, Option, UploadLimits } from '@/types/models';
 
-export function CreateAssignmentForm({ subjectId, limits }: { subjectId: number; limits: UploadLimits }) {
+type CreateAssignmentFormProps = { subjectId: number; exams: Option[]; limits: UploadLimits };
+
+export function CreateAssignmentForm({ subjectId, exams, limits }: CreateAssignmentFormProps) {
     const form = useForm<AssignmentFormData & { due_at: string }>({
+        exam: '',
         title: '',
         description: '',
         attachment: null,
@@ -28,6 +31,7 @@ export function CreateAssignmentForm({ subjectId, limits }: { subjectId: number;
                 values={form.data}
                 onChange={changes => form.setData(data => ({ ...data, ...changes }))}
                 errors={form.errors}
+                exams={exams}
                 limits={limits}
                 progress={form.progress?.percentage}
             />
@@ -44,8 +48,11 @@ export function CreateAssignmentForm({ subjectId, limits }: { subjectId: number;
     );
 }
 
-export function EditAssignmentForm({ assignment, limits }: { assignment: Assignment; limits: UploadLimits }) {
+type EditAssignmentFormProps = { assignment: Assignment; exams: Option[]; limits: UploadLimits };
+
+export function EditAssignmentForm({ assignment, exams, limits }: EditAssignmentFormProps) {
     const form = useForm<AssignmentFormData>({
+        exam: assignment.exam,
         title: assignment.title,
         description: assignment.description ?? '',
         attachment: null,
@@ -65,6 +72,7 @@ export function EditAssignmentForm({ assignment, limits }: { assignment: Assignm
                 values={form.data}
                 onChange={changes => form.setData(data => ({ ...data, ...changes }))}
                 errors={form.errors}
+                exams={exams}
                 limits={limits}
                 attachmentHint={assignment.has_attachment ? 'Leave empty to keep the current file.' : undefined}
                 progress={form.progress?.percentage}

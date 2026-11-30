@@ -1,5 +1,4 @@
-import { Button } from '@rax-ds/ui';
-
+import { FileRow } from '@/components/file-row';
 import { formatDateTime } from '@/lib/date';
 import { download } from '@/routes/student/submissions';
 import type { Submission } from '@/types/models';
@@ -7,32 +6,25 @@ import type { Submission } from '@/types/models';
 type OwnSubmissionProps = { submission: Submission; totalMarks: number };
 
 export function OwnSubmission({ submission, totalMarks }: OwnSubmissionProps) {
+    const { marks, feedback, is_late, submitted_at } = submission;
+
     return (
         <div className="flex flex-col gap-4">
-            <dl className="grid gap-4 text-sm sm:grid-cols-3">
-                <div>
-                    <dt className="text-muted-foreground">Submitted</dt>
-                    <dd className="font-medium">
-                        {formatDateTime(submission.submitted_at)}
-                        {submission.is_late && ' (late)'}
-                    </dd>
-                </div>
-                <div>
-                    <dt className="text-muted-foreground">Marks</dt>
-                    <dd className="font-medium">
-                        {submission.marks === null ? 'Not graded yet' : `${submission.marks} / ${totalMarks}`}
-                    </dd>
-                </div>
-            </dl>
-            {submission.feedback && (
-                <div className="text-sm">
-                    <p className="text-muted-foreground">Feedback</p>
-                    <p className="whitespace-pre-line">{submission.feedback}</p>
+            <FileRow
+                name="Your file"
+                detail={`${formatDateTime(submitted_at)}${is_late ? ' (late)' : ''}`}
+                href={download.url(submission.id)}
+            />
+            {marks === null ? (
+                <p className="rounded-lg bg-info-subtle p-3 text-sm text-info-subtle-foreground">Waiting for marks</p>
+            ) : (
+                <div className="flex flex-col gap-2 rounded-lg bg-secondary p-4 text-sm text-secondary-foreground">
+                    <p>
+                        <span className="text-3xl font-semibold tabular-nums">{marks}</span> / {totalMarks} marks
+                    </p>
+                    {feedback && <p className="whitespace-pre-line">{feedback}</p>}
                 </div>
             )}
-            <Button asChild variant="surface" size="xs" className="self-start">
-                <a href={download.url(submission.id)}>Download your file</a>
-            </Button>
         </div>
     );
 }

@@ -3,6 +3,7 @@ import { Alert, AlertTitle, Button } from '@rax-ds/ui';
 import { AssignmentCards } from '@/components/assignments/assignment-cards';
 import { CreateAssignmentForm } from '@/components/assignments/assignment-form';
 import { BannerHeader } from '@/components/banner-header';
+import { ExamSections } from '@/components/exam-sections';
 import { FormDialog } from '@/components/form/form-dialog';
 import { LectureCards } from '@/components/lectures/lecture-cards';
 import { UploadLectureForm } from '@/components/lectures/lecture-form';
@@ -20,6 +21,7 @@ type SubjectsShowProps = {
     assignments: Assignment[];
     nextLectureNumber: number;
     terms: Option[];
+    exams: Option[];
     limits: { lecture: UploadLimits; assignment: UploadLimits };
 };
 
@@ -29,6 +31,7 @@ export default function SubjectsShow({
     assignments,
     nextLectureNumber,
     terms,
+    exams,
     limits,
 }: SubjectsShowProps) {
     return (
@@ -82,18 +85,24 @@ export default function SubjectsShow({
                             >
                                 <UploadLectureForm
                                     subjectId={subject.id}
+                                    exams={exams}
                                     nextNumber={nextLectureNumber}
                                     limits={limits.lecture}
                                 />
                             </FormDialog>
                         ),
                         content: (
-                            <LectureCards
-                                lectures={lectures}
-                                downloadUrl={id => download.url(id)}
-                                menu={lecture => <LectureMenu lecture={lecture} limits={limits.lecture} />}
-                                empty="No lectures yet. Upload the first one."
-                            />
+                            <ExamSections exams={exams} items={lectures} empty="No lectures yet. Upload the first one.">
+                                {items => (
+                                    <LectureCards
+                                        lectures={items}
+                                        downloadUrl={id => download.url(id)}
+                                        menu={lecture => (
+                                            <LectureMenu lecture={lecture} exams={exams} limits={limits.lecture} />
+                                        )}
+                                    />
+                                )}
+                            </ExamSections>
                         ),
                     },
                     {
@@ -105,14 +114,17 @@ export default function SubjectsShow({
                                 description="Students of the batch can see it at once."
                                 trigger={<Button size="sm">Create assignment</Button>}
                             >
-                                <CreateAssignmentForm subjectId={subject.id} limits={limits.assignment} />
+                                <CreateAssignmentForm subjectId={subject.id} exams={exams} limits={limits.assignment} />
                             </FormDialog>
                         ),
                         content: (
-                            <AssignmentCards
-                                assignments={assignments}
+                            <ExamSections
+                                exams={exams}
+                                items={assignments}
                                 empty="No assignments yet. Create the first one."
-                            />
+                            >
+                                {items => <AssignmentCards assignments={items} />}
+                            </ExamSections>
                         ),
                     },
                 ]}

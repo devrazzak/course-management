@@ -5,12 +5,12 @@ import { EmptyState } from '@/components/empty-state';
 type CardListProps<T> = {
     items: T[];
     /** Shown instead of the cards when there are no items. */
-    empty: string;
+    empty?: string;
     children: (item: T) => ReactNode;
 };
 
 export function CardList<T extends { id: number }>({ items, empty, children }: CardListProps<T>) {
-    if (items.length === 0) {
+    if (items.length === 0 && empty) {
         return <EmptyState>{empty}</EmptyState>;
     }
 

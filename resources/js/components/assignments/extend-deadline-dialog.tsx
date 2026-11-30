@@ -28,7 +28,9 @@ export function ExtendDeadlineDialog({ assignment }: { assignment: Assignment })
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
-                <Button size="sm">Extend deadline</Button>
+                <Button variant="surface" size="sm">
+                    Extend deadline
+                </Button>
             </DialogTrigger>
             <DialogContent size="sm">
                 <form onSubmit={submit} className="flex flex-col gap-5">

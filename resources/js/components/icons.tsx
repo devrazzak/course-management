@@ -26,6 +26,14 @@ export function DownloadIcon() {
     );
 }
 
+export function UploadIcon() {
+    return (
+        <Icon>
+            <path d="M12 16V5m-5 5 5-5 5 5M5 20h14" />
+        </Icon>
+    );
+}
+
 export function DocumentIcon() {
     return (
         <Icon>

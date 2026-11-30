@@ -55,7 +55,7 @@ class SubjectService
             ->where('is_archived', true)
             ->withDetails()
             ->latestSemesterFirst()
-            ->orderBy('code')
+            ->latest('id')
             ->get();
     }
 
@@ -69,7 +69,7 @@ class SubjectService
             ->active()
             ->withDetails()
             ->latestSemesterFirst()
-            ->orderBy('code')
+            ->latest('id')
             ->get();
     }
 
@@ -119,7 +119,7 @@ class SubjectService
                 ->where('term', $semester?->term)
                 ->where('year', $semester?->year)
                 ->withDetails()
-                ->orderBy('code')
+                ->latest('id')
                 ->get(),
         ];
     }

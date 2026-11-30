@@ -16,7 +16,7 @@ class LectureService
      */
     public function listForSubject(Subject $subject): Collection
     {
-        return $subject->lectures()->orderBy('lecture_no')->get();
+        return $subject->lectures()->latest('id')->get();
     }
 
     public function nextNumber(Subject $subject): int
@@ -25,7 +25,7 @@ class LectureService
     }
 
     /**
-     * @param  array{lecture_no: int, title: string, description: ?string}  $data
+     * @param  array{exam: string, lecture_no: int, title: string, description: ?string}  $data
      */
     public function create(Subject $subject, array $data, UploadedFile $file): Lecture
     {
@@ -36,7 +36,7 @@ class LectureService
     }
 
     /**
-     * @param  array{lecture_no: int, title: string, description: ?string}  $data
+     * @param  array{exam: string, lecture_no: int, title: string, description: ?string}  $data
      */
     public function update(Lecture $lecture, array $data, ?UploadedFile $file): void
     {

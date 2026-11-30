@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Student;
 
+use App\Enums\Exam;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ListSubjectsRequest;
 use App\Http\Resources\LectureResource;
@@ -41,6 +42,7 @@ class SubjectController extends Controller
 
         return Inertia::render('student/subjects/show', [
             'subject' => SubjectResource::make($subject->load(['batch', 'teacher'])),
+            'exams' => Exam::options(),
             'lectures' => LectureResource::collection($lectureService->listForSubject($subject)),
             'assignments' => StudentAssignmentResource::collection(
                 $assignmentService->listForStudent($subject, $request->user()),

@@ -28,7 +28,7 @@ export default function TeacherDashboard({ stats, toGrade, subjects }: TeacherDa
             {toGrade.length > 0 && (
                 <section className="flex flex-col gap-4">
                     <SectionHeader title="Waiting for grading" />
-                    <AssignmentCards assignments={toGrade} empty="" />
+                    <AssignmentCards assignments={toGrade} />
                 </section>
             )}
             <SubjectSection

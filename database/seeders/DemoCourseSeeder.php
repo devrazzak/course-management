@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\Exam;
 use App\Enums\Term;
 use App\Models\Assignment;
 use App\Models\Batch;
@@ -29,7 +30,7 @@ class DemoCourseSeeder extends Seeder
 
         $this->gradedAssignment($software, $batch);
         $this->lateAssignment($software, $batch);
-        $this->assignment($software, 'ER diagram of the course system', now()->addDays(7), 15);
+        $this->assignment($software, 'ER diagram of the course system', now()->addDays(7), 15, exam: Exam::Final);
         $this->assignment($networks, 'Subnetting exercise', now()->addDays(3), 10);
     }
 
@@ -59,6 +60,7 @@ class DemoCourseSeeder extends Seeder
             $number = $index + 1;
 
             $subject->lectures()->create([
+                'exam' => $number <= 2 ? Exam::Midterm : Exam::Final,
                 'lecture_no' => $number,
                 'title' => $title,
                 'file_path' => DemoFile::create("lectures/{$subject->id}/demo-{$number}.pdf", "{$subject->code}: {$title}"),
@@ -72,8 +74,10 @@ class DemoCourseSeeder extends Seeder
         CarbonInterface $dueAt,
         int $totalMarks,
         bool $allowLate = false,
+        Exam $exam = Exam::Midterm,
     ): Assignment {
         $assignment = $subject->assignments()->create([
+            'exam' => $exam,
             'title' => $title,
             'description' => "Answer every question in your own words.\nSubmit one PDF file.",
             'due_at' => $dueAt->setTime(23, 59),

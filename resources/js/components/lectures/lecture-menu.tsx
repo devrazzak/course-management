@@ -6,9 +6,9 @@ import { FormDialog } from '@/components/form/form-dialog';
 import { MoreIcon } from '@/components/icons';
 import { EditLectureForm } from '@/components/lectures/lecture-form';
 import { destroy } from '@/routes/teacher/lectures';
-import type { Lecture, UploadLimits } from '@/types/models';
+import type { Lecture, Option, UploadLimits } from '@/types/models';
 
-export function LectureMenu({ lecture, limits }: { lecture: Lecture; limits: UploadLimits }) {
+export function LectureMenu({ lecture, exams, limits }: { lecture: Lecture; exams: Option[]; limits: UploadLimits }) {
     const [editing, setEditing] = useState(false);
     const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
 
@@ -43,7 +43,7 @@ export function LectureMenu({ lecture, limits }: { lecture: Lecture; limits: Upl
                 open={editing}
                 onOpenChange={setEditing}
             >
-                <EditLectureForm lecture={lecture} limits={limits} />
+                <EditLectureForm lecture={lecture} exams={exams} limits={limits} />
             </FormDialog>
             <ConfirmDialog confirmation={confirmation} onClose={() => setConfirmation(null)} />
         </>

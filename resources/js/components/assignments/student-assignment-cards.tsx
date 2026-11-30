@@ -14,7 +14,7 @@ const statuses: Record<SubmissionStatus, { label: string; tone: ContentTone }> =
     graded: { label: 'Graded', tone: 'secondary' },
 };
 
-type StudentAssignmentCardsProps = { assignments: StudentAssignment[]; empty: string };
+type StudentAssignmentCardsProps = { assignments: StudentAssignment[]; empty?: string };
 
 export function StudentAssignmentCards({ assignments, empty }: StudentAssignmentCardsProps) {
     return (

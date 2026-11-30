@@ -18,6 +18,7 @@ class LectureResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'exam' => $this->exam,
             'lecture_no' => $this->lecture_no,
             'title' => $this->title,
             'description' => $this->description,

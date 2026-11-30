@@ -21,6 +21,8 @@ export type User = {
     batch_id: number | null;
     batch_name: string | null;
     status: UserStatus;
+    /** Only set for a rejected teacher. */
+    reject_reason: string | null;
     can: {
         review: boolean;
         enable: boolean;

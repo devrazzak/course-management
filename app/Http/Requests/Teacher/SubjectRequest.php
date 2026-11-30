@@ -24,7 +24,7 @@ abstract class SubjectRequest extends FormRequest
             'code' => ['required', 'string', 'max:20', $isUnique],
             'title' => ['required', 'string', 'max:100'],
             'term' => ['required', Rule::enum(Term::class)],
-            'year' => ['required', 'integer', 'between:2000,2100'],
+            'year' => ['required', 'integer', 'between:2000,'.(now()->year + 1)],
         ];
     }
 

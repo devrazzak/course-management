@@ -24,6 +24,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
     'batch_id',
     'status',
     'must_change_password',
+    'reject_reason',
 ])]
 #[Hidden(['password'])]
 class User extends Authenticatable

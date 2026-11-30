@@ -56,10 +56,17 @@ class CreateAccountTest extends TestCase
             ->assertSessionHasErrors(['email', 'university_id', 'batch_id']);
     }
 
-    public function test_a_university_id_cannot_look_like_an_email(): void
+    public function test_a_university_id_has_only_letters_digits_and_hyphens(): void
     {
-        $this->post(route('admin.teachers.store'), [...self::ACCOUNT, 'university_id' => 'a@b.test'])
-            ->assertSessionHasErrors('university_id');
+        $data = [...self::ACCOUNT, 'designation' => 'Professor'];
+
+        foreach (['a@b.test', 'T_100', 'T 100', 'T.100'] as $universityId) {
+            $this->post(route('admin.teachers.store'), [...$data, 'university_id' => $universityId])
+                ->assertSessionHasErrors('university_id');
+        }
+
+        $this->post(route('admin.teachers.store'), [...$data, 'university_id' => 'CSE-T-100'])
+            ->assertSessionHasNoErrors();
     }
 
     private function assertHasDefaultAccount(UserRole $role): User

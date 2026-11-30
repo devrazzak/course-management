@@ -17,7 +17,7 @@ class AccountRules
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:100', Rule::unique(User::class)],
             // Without "@" an ID can never be mistaken for an email at login
-            'university_id' => ['required', 'string', 'max:20', 'alpha_dash:ascii', Rule::unique(User::class)],
+            'university_id' => ['required', 'string', 'max:20', 'regex:/^[A-Za-z0-9-]+$/D', Rule::unique(User::class)],
         ];
     }
 }

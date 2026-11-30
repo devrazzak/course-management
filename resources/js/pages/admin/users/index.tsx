@@ -26,7 +26,7 @@ export default function UsersIndex({ users, filters, roles, statuses, batches }:
         { header: 'University ID', cell: user => user.university_id ?? '–' },
         { header: 'Role', cell: user => <span className="capitalize">{user.role}</span> },
         { header: 'Batch / designation', cell: user => user.batch_name ?? user.designation ?? '–' },
-        { header: 'Status', cell: user => <UserStatusBadge status={user.status} /> },
+        { header: 'Status', cell: user => <UserStatus user={user} /> },
         { header: 'Actions', align: 'right', cell: user => <UserRowActions user={user} batches={batches} /> },
     ];
 
@@ -58,6 +58,15 @@ export default function UsersIndex({ users, filters, roles, statuses, batches }:
             />
             <Pagination links={users.links} meta={users.meta} />
         </>
+    );
+}
+
+function UserStatus({ user }: { user: User }) {
+    return (
+        <div className="flex max-w-60 flex-col gap-1 whitespace-normal">
+            <UserStatusBadge status={user.status} />
+            {user.reject_reason && <span className="text-muted-foreground">{user.reject_reason}</span>}
+        </div>
     );
 }
 

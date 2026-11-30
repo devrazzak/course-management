@@ -84,6 +84,18 @@ class SubjectTest extends TestCase
             ->assertSessionHasNoErrors();
     }
 
+    public function test_the_year_is_from_2000_to_next_year(): void
+    {
+        $this->travelTo('2026-11-30 10:00:00');
+        $data = [...$this->payload(), 'batch_id' => Batch::factory()->create()->id];
+
+        foreach ([1999, 2028] as $year) {
+            $this->post(route('teacher.subjects.store'), [...$data, 'year' => $year])->assertSessionHasErrors('year');
+        }
+
+        $this->post(route('teacher.subjects.store'), [...$data, 'year' => 2027])->assertSessionHasNoErrors();
+    }
+
     public function test_a_subject_can_be_edited_but_keeps_its_batch(): void
     {
         $subject = $this->subject($this->payload());

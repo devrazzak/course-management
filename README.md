@@ -37,8 +37,8 @@ Open http://localhost:8000. For development, run `pnpm dev` next to `php artisan
 The app allows files up to 20 MB, but PHP allows only 2 MB by default. Set these values in `php.ini` (`php --ini` shows where it is) and restart the server:
 
 ```ini
-upload_max_filesize = 20M
-post_max_size = 25M
+upload_max_filesize = 25M
+post_max_size = 30M
 ```
 
 ## Demo accounts

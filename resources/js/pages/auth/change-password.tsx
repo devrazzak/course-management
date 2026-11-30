@@ -33,7 +33,7 @@ export default function ChangePassword() {
                         label="New password"
                         type="password"
                         autoComplete="new-password"
-                        hint="At least 8 characters."
+                        hint="8 to 72 characters, not your university ID."
                         value={form.data.password}
                         onValueChange={value => form.setData('password', value)}
                         error={form.errors.password}

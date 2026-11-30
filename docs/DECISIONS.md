@@ -14,8 +14,6 @@ Choices made where `docs/SPEC.md` was silent. One line each: decision, then reas
 - Wayfinder was installed in step 6 (plan: step 7) so the auth pages never had hardcoded URLs; only named routes are generated, one way to build a URL is enough.
 - A user disabled while logged in is logged out on the next request (`EnsureUserIsActive`): otherwise disabling would only work after the session ends.
 - Login is limited to 10 tries per minute for each login and IP, because default passwords are guessable.
-- University IDs allow only letters, digits, dash and underscore, so an ID can never look like somebody's email at login.
-- New passwords need at least 8 characters; at first login the new password cannot be the university ID again.
 - The change-password page works only while the default password is in use; later changes go through the profile, which asks for the current password.
 - `serve` is off for the local disk: files are reachable only through controller routes.
 - Flash toasts are a fixed Rax DS `Alert`: Rax DS has no toast component, and this avoids another package.
@@ -34,9 +32,7 @@ Choices made where `docs/SPEC.md` was silent. One line each: decision, then reas
 - An unknown semester in the URL falls back to the latest semester instead of an error.
 - Files are stored under random names and downloaded with a readable name built from the record, because the schema has no original file name.
 - Every lecture has exactly one file, as the schema has one `file_path`; several files can be uploaded as several lectures.
-- The deadline is not on the assignment edit form: the spec only allows extending it, which is its own action.
-- A new assignment needs a deadline in the future; an extended one only has to be later than the current one, as the spec says.
-- Total marks are 1 to 999 (marks are decimal(5,2)) and cannot be lowered below marks already given.
+- An extended deadline only has to be later than the current one, not in the future, as the spec says.
 - A question file can be replaced but not removed, to keep the form simple.
 - A closed or graded assignment answers a submission with a field error (the student can read why); only wrong batch, archived subject or wrong role is 403.
 - A student keeps no access to a subject after it is archived or after moving to another batch, including their own submission there (the spec allows "own batch, not archived" only).
@@ -45,3 +41,5 @@ Choices made where `docs/SPEC.md` was silent. One line each: decision, then reas
 - Dashboards show counts and one or two short lists (pending teachers; work to grade; pending assignments and recent marks), the simplest reading of P5.4.
 - The report (P6.7) shows activity counts per subject and no marks, because the admin may not view submissions; teachers have no report, as the spec lists reports under Admin only.
 - Form Requests on a record also check its policy, so a 403 comes before validation; the controller check stays, as `CLAUDE.md` requires it.
+- The admin sees the reject reason under the status in the user list: a stored reason nobody can read would be useless.
+- The 72 limit counts characters, as the spec says; a password with non-English letters can pass 72 bytes earlier, and bcrypt then ignores the rest.

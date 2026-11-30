@@ -57,4 +57,29 @@ class ProfileTest extends TestCase
             ->assertSessionHasNoErrors();
         $this->assertTrue(Hash::check('new-password', $user->refresh()->password));
     }
+
+    public function test_the_university_id_cannot_become_the_password(): void
+    {
+        $user = User::factory()->student()->create();
+
+        $this->actingAs($user)->put(route('profile.password.update'), [
+            'current_password' => 'password',
+            'password' => $user->university_id,
+            'password_confirmation' => $user->university_id,
+        ])->assertSessionHasErrors('password');
+    }
+
+    public function test_a_new_password_has_8_to_72_characters(): void
+    {
+        $this->actingAs(User::factory()->admin()->create());
+        $change = fn (int $length) => $this->put(route('profile.password.update'), [
+            'current_password' => 'password',
+            'password' => str_repeat('a', $length),
+            'password_confirmation' => str_repeat('a', $length),
+        ]);
+
+        $change(7)->assertSessionHasErrors('password');
+        $change(73)->assertSessionHasErrors('password');
+        $change(72)->assertSessionHasNoErrors();
+    }
 }

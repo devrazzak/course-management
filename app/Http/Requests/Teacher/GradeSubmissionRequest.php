@@ -21,7 +21,7 @@ class GradeSubmissionRequest extends FormRequest
 
         return [
             'marks' => ['required', 'numeric', 'decimal:0,2', "between:0,{$totalMarks}"],
-            'feedback' => ['nullable', 'string', 'max:5000'],
+            'feedback' => ['nullable', 'string', 'max:2000'],
         ];
     }
 }

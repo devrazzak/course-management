@@ -47,6 +47,11 @@ class UserService
         $user->update(['status' => $status]);
     }
 
+    public function reject(User $teacher, string $reason): void
+    {
+        $teacher->update(['status' => UserStatus::Rejected, 'reject_reason' => $reason]);
+    }
+
     public function resetPassword(User $user): void
     {
         $user->update(['password' => $user->university_id, 'must_change_password' => true]);

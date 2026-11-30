@@ -26,6 +26,7 @@ class UserResource extends JsonResource
             'batch_id' => $this->batch_id,
             'batch_name' => $this->batch?->name,
             'status' => $this->status,
+            'reject_reason' => $this->reject_reason,
             'can' => [
                 'review' => $request->user()->can('review', $this->resource),
                 'enable' => $request->user()->can('enable', $this->resource),

@@ -83,6 +83,16 @@ class LectureTest extends TestCase
         return ['type' => ['lecture.exe', 10], 'size' => ['lecture.pdf', 20 * 1024 + 1]];
     }
 
+    public function test_the_description_has_at_most_2000_characters(): void
+    {
+        $url = route('teacher.subjects.lectures.store', $this->subject);
+
+        $this->post($url, [...$this->payload(), 'description' => str_repeat('a', 2001)])
+            ->assertSessionHasErrors('description');
+        $this->post($url, [...$this->payload(), 'description' => str_repeat('a', 2000)])
+            ->assertSessionHasNoErrors();
+    }
+
     public function test_editing_without_a_file_keeps_the_old_file(): void
     {
         $lecture = $this->uploadedLecture();

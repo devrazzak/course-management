@@ -114,6 +114,16 @@ class GradeSubmissionTest extends TestCase
         ];
     }
 
+    public function test_feedback_has_at_most_2000_characters(): void
+    {
+        $submission = $this->submissionOf($this->student('S-1'));
+
+        $this->patch(route('teacher.submissions.grade', $submission), [
+            'marks' => '10',
+            'feedback' => str_repeat('a', 2001),
+        ])->assertSessionHasErrors('feedback');
+    }
+
     public function test_marks_can_be_corrected(): void
     {
         $submission = $this->submissionOf($this->student('S-1'), ['marks' => 5, 'graded_at' => now()]);

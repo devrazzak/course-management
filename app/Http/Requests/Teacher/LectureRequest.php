@@ -18,7 +18,7 @@ abstract class LectureRequest extends FormRequest
         return [
             'lecture_no' => ['required', 'integer', 'between:1,999', $isUnique],
             'title' => ['required', 'string', 'max:150'],
-            'description' => ['nullable', 'string', 'max:5000'],
+            'description' => ['nullable', 'string', 'max:2000'],
         ];
     }
 

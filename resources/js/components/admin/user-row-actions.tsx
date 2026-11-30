@@ -2,13 +2,15 @@ import { Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMe
 import { useState } from 'react';
 
 import { ChangeBatchDialog } from '@/components/admin/change-batch-dialog';
+import { RejectTeacherDialog } from '@/components/admin/reject-teacher-dialog';
 import { ConfirmDialog, type Confirmation } from '@/components/confirm-dialog';
-import { approve, disable, enable, reject, resetPassword } from '@/routes/admin/users';
+import { approve, disable, enable, resetPassword } from '@/routes/admin/users';
 import type { Option, User } from '@/types/models';
 
 export function UserRowActions({ user, batches }: { user: User; batches: Option[] }) {
     const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
     const [changingBatch, setChangingBatch] = useState(false);
+    const [rejecting, setRejecting] = useState(false);
 
     const confirmations: (Confirmation & { allowed: boolean })[] = [
         {
@@ -17,14 +19,6 @@ export function UserRowActions({ user, batches }: { user: User; batches: Option[
             description: 'The teacher will be able to log in.',
             confirmLabel: 'Approve',
             action: approve(user.id),
-        },
-        {
-            allowed: user.can.review,
-            title: `Reject ${user.name}?`,
-            description: 'The teacher will not be able to log in.',
-            confirmLabel: 'Reject',
-            action: reject(user.id),
-            destructive: true,
         },
         {
             allowed: user.can.reset_password,
@@ -76,10 +70,16 @@ export function UserRowActions({ user, batches }: { user: User; batches: Option[
                             {item.confirmLabel}
                         </DropdownMenuItem>
                     ))}
+                    {user.can.review && (
+                        <DropdownMenuItem variant="destructive" onSelect={() => setRejecting(true)}>
+                            Reject
+                        </DropdownMenuItem>
+                    )}
                 </DropdownMenuContent>
             </DropdownMenu>
 
             <ConfirmDialog confirmation={confirmation} onClose={() => setConfirmation(null)} />
+            <RejectTeacherDialog teacher={user} open={rejecting} onClose={() => setRejecting(false)} />
             <ChangeBatchDialog
                 student={user}
                 batches={batches}

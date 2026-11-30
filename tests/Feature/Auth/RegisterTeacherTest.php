@@ -42,6 +42,19 @@ class RegisterTeacherTest extends TestCase
             ->assertSessionHasErrors(['email', 'university_id']);
     }
 
+    public function test_the_password_rules_apply(): void
+    {
+        $register = fn (string $password) => $this->post(route('register.store'), [
+            ...$this->payload(),
+            'university_id' => 'T-2001-LONG',
+            'password' => $password,
+            'password_confirmation' => $password,
+        ]);
+
+        $register('T-2001-LONG')->assertSessionHasErrors('password');
+        $register(str_repeat('a', 73))->assertSessionHasErrors('password');
+    }
+
     /** @return array<string, string> */
     private function payload(): array
     {

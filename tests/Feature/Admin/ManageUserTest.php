@@ -39,7 +39,6 @@ class ManageUserTest extends TestCase
     {
         return [
             'approve' => ['approve', UserStatus::Pending, UserStatus::Active],
-            'reject' => ['reject', UserStatus::Pending, UserStatus::Rejected],
             'disable' => ['disable', UserStatus::Active, UserStatus::Disabled],
             'enable' => ['enable', UserStatus::Disabled, UserStatus::Active],
         ];
@@ -64,6 +63,41 @@ class ManageUserTest extends TestCase
             'enable a pending teacher' => ['enable', UserStatus::Pending],
             'disable a pending teacher' => ['disable', UserStatus::Pending],
         ];
+    }
+
+    public function test_rejecting_a_teacher_saves_the_reason(): void
+    {
+        $teacher = User::factory()->teacher()->status(UserStatus::Pending)->create();
+
+        $this->patch(route('admin.users.reject', $teacher), ['reject_reason' => 'Unknown ID.'])
+            ->assertSessionHas('success');
+
+        $teacher->refresh();
+        $this->assertSame(UserStatus::Rejected, $teacher->status);
+        $this->assertSame('Unknown ID.', $teacher->reject_reason);
+        $this->get(route('admin.users.index', ['status' => 'rejected']))
+            ->assertInertia(fn ($page) => $page->where('users.data.0.reject_reason', 'Unknown ID.'));
+    }
+
+    public function test_rejecting_needs_a_reason_of_at_most_255_characters(): void
+    {
+        $teacher = User::factory()->teacher()->status(UserStatus::Pending)->create();
+
+        foreach (['', str_repeat('a', 256)] as $reason) {
+            $this->patch(route('admin.users.reject', $teacher), ['reject_reason' => $reason])
+                ->assertSessionHasErrors('reject_reason');
+        }
+
+        $this->assertSame(UserStatus::Pending, $teacher->refresh()->status);
+    }
+
+    public function test_the_reject_reason_is_not_shown_at_login(): void
+    {
+        $teacher = User::factory()->teacher()->status(UserStatus::Rejected)->create(['reject_reason' => 'Secret']);
+        auth()->logout();
+
+        $this->post(route('login.store'), ['login' => $teacher->email, 'password' => 'password'])
+            ->assertSessionHasErrors(['login' => 'Your account is not active.']);
     }
 
     public function test_the_password_is_reset_to_the_university_id(): void

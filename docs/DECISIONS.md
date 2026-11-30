@@ -18,3 +18,6 @@ Choices made where `docs/SPEC.md` was silent. One line each: decision, then reas
 - New passwords need at least 8 characters; at first login the new password cannot be the university ID again.
 - The change-password page works only while the default password is in use; later changes go through the profile, which asks for the current password.
 - `serve` is off for the local disk: files are reachable only through controller routes.
+- Flash toasts are a fixed Rax DS `Alert`: Rax DS has no toast component, and this avoids another package.
+- The profile page (P1.4, in no plan step) was built with step 7; a user edits their name and email, while university ID, designation and batch stay with the admin.
+- 403, 404 and 503 (and 500 outside debug) render one Inertia error page instead of the Laravel default.

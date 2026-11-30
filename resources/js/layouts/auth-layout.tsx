@@ -1,20 +1,18 @@
 import { Card, CardContent, Heading } from '@rax-ds/ui';
 import type { ReactNode } from 'react';
 
-import { FlashAlert } from '@/components/flash-alert';
+import { FlashToast } from '@/components/flash-toast';
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
     return (
         <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-muted px-4 py-10">
+            <FlashToast />
             <Heading as="h1" size="2xl">
                 Course Management
             </Heading>
 
             <Card padding="lg" className="w-full max-w-md">
-                <CardContent className="flex flex-col gap-5">
-                    <FlashAlert />
-                    {children}
-                </CardContent>
+                <CardContent className="flex flex-col gap-5">{children}</CardContent>
             </Card>
         </main>
     );

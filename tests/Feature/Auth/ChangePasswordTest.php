@@ -32,6 +32,9 @@ class ChangePasswordTest extends TestCase
             ])
             ->assertRedirect(route('home'));
 
+        $this->followRedirects($this->get(route('home')))
+            ->assertInertia(fn ($page) => $page->where('flash.success', 'Password changed.'));
+
         $user->refresh();
         $this->assertFalse($user->must_change_password);
         $this->assertTrue(Hash::check('new-password', $user->password));

@@ -8,7 +8,7 @@ Work on the next unchecked step only. After each step: run the checks from `CLAU
 - [x] 4. Code quality: Prettier (+ import sort and Tailwind plugins), ESLint (TS, React, hooks), Pint, `.editorconfig`, scripts `format`, `lint`
 - [x] 5. `config/course.php`, enums, migrations, models (relationships, casts, `is_late`), factories, seeder (admin from `.env`, demo teacher, batch, students, subject)
 - [x] 6. Auth: login (email or ID), logout, change default password, teacher registration; `EnsureUserHasRole`, `EnsurePasswordIsChanged`; shared props (`auth.user`, `flash`); auth pages and layout; tests
-- [ ] 7. App layout with role-based sidebar, flash toasts, page header; typed route helper (Laravel Wayfinder) so React never hardcodes URLs
+- [x] 7. App layout with role-based sidebar, flash toasts, page header; typed route helper (Laravel Wayfinder) so React never hardcodes URLs
 - [ ] 8. Admin users: list with search/filter, add teacher, add student, approve/reject, enable/disable, reset password, change batch; tests
 - [ ] 9. Admin CSV student import with per-row results; tests
 - [ ] 10. Batches (teacher and admin): list, create, view students

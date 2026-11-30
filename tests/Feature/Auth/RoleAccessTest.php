@@ -41,4 +41,14 @@ class RoleAccessTest extends TestCase
                 'university_id' => $user->university_id,
             ]));
     }
+
+    public function test_errors_show_the_error_page(): void
+    {
+        $this->actingAs(User::factory()->student()->create());
+
+        $this->get(route('admin.dashboard'))
+            ->assertForbidden()
+            ->assertInertia(fn ($page) => $page->component('error')->where('status', 403));
+        $this->get('/missing-page')->assertNotFound();
+    }
 }

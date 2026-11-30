@@ -1,6 +1,7 @@
 import { createInertiaApp } from '@inertiajs/react';
 import type { ComponentType } from 'react';
 
+import AppLayout from '@/layouts/app-layout';
 import AuthLayout from '@/layouts/auth-layout';
 
 type PageModule = { default: ComponentType };
@@ -22,7 +23,13 @@ createInertiaApp({
 
         return (await page()).default;
     },
-    layout: name => (name.startsWith('auth/') ? AuthLayout : null),
+    layout: name => {
+        if (name === 'error') {
+            return null;
+        }
+
+        return name.startsWith('auth/') ? AuthLayout : AppLayout;
+    },
     progress: {
         color: 'var(--rax-color-primary)',
     },

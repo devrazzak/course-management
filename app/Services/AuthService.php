@@ -47,6 +47,14 @@ class AuthService
         ]);
     }
 
+    /**
+     * @param  array{name: string, email: string}  $data
+     */
+    public function updateProfile(User $user, array $data): void
+    {
+        $user->update($data);
+    }
+
     public function changePassword(User $user, string $password): void
     {
         $user->update(['password' => $password, 'must_change_password' => false]);

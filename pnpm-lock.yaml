@@ -33,6 +33,9 @@ importers:
       '@inertiajs/core':
         specifier: ^3.11.0
         version: 3.11.0
+      '@laravel/vite-plugin-wayfinder':
+        specifier: ^0.1.11
+        version: 0.1.11
       '@tailwindcss/vite':
         specifier: ^4.0.0
         version: 4.3.5(vite@8.4.0(jiti@2.7.0))
@@ -304,6 +307,9 @@ packages:
     engines: {node: '>=22.13.0'}
     os: [darwin, linux]
     hasBin: true
+
+  '@laravel/vite-plugin-wayfinder@0.1.11':
+    resolution: {integrity: sha512-KU7g7+2aVs3OzvdD9RtZaIwh2Bydk/bCzjFDz8G+G6QfloTJpmgF9jTJrrlyqGspi8DhgNYGzSReMwHQKY2OCg==}
 
   '@oxc-project/types@0.160.0':
     resolution: {integrity: sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==}
@@ -3154,6 +3160,8 @@ snapshots:
       - react-devtools-core
       - utf-8-validate
     optional: true
+
+  '@laravel/vite-plugin-wayfinder@0.1.11': {}
 
   '@oxc-project/types@0.160.0': {}
 

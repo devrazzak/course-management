@@ -1,6 +1,8 @@
 import { createInertiaApp } from '@inertiajs/react';
 import type { ComponentType } from 'react';
 
+import AuthLayout from '@/layouts/auth-layout';
+
 type PageModule = { default: ComponentType };
 
 const appName = import.meta.env.VITE_APP_NAME || 'Course Management';
@@ -20,6 +22,7 @@ createInertiaApp({
 
         return (await page()).default;
     },
+    layout: name => (name.startsWith('auth/') ? AuthLayout : null),
     progress: {
         color: 'var(--rax-color-primary)',
     },

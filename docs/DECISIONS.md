@@ -5,9 +5,16 @@ Choices made where `docs/SPEC.md` was silent. One line each: decision, then reas
 - `@inertiajs/core` is a dev dependency: pnpm does not hoist it, and TypeScript needs it to type the shared page props.
 - TypeScript runs side by side: `tsc` is version 7 and the `typescript` package is the version 6 API, because typescript-eslint cannot load TypeScript 7 (no JS API).
 - ESLint stays on version 9: `eslint-plugin-react` does not support version 10 yet.
-- ESLint and Prettier ignore Wayfinder output (`actions`, `routes`, `wayfinder`) because it is generated code.
+- ESLint and Prettier ignore Wayfinder output (`routes`, `wayfinder`) because it is generated code.
 - `SubmissionStatus` is an enum next to the three named in `CLAUDE.md`: the four student statuses need one typed home.
 - The users table has no `remember_token`, `email_verified_at` or password reset table: the spec has no remember-me, email verification or email reset.
 - Admin credentials are read through `config('course.admin')`, so the seeder still works when the config is cached.
 - `Model::shouldBeStrict()` is on outside production: lazy loading throws, so tests catch N+1 queries.
 - The default Laravel example tests were removed or replaced: they tested nothing of this project.
+- Wayfinder was installed in step 6 (plan: step 7) so the auth pages never had hardcoded URLs; only named routes are generated, one way to build a URL is enough.
+- A user disabled while logged in is logged out on the next request (`EnsureUserIsActive`): otherwise disabling would only work after the session ends.
+- Login is limited to 10 tries per minute for each login and IP, because default passwords are guessable.
+- University IDs allow only letters, digits, dash and underscore, so an ID can never look like somebody's email at login.
+- New passwords need at least 8 characters; at first login the new password cannot be the university ID again.
+- The change-password page works only while the default password is in use; later changes go through the profile, which asks for the current password.
+- `serve` is off for the local disk: files are reachable only through controller routes.

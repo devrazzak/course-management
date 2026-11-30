@@ -27,3 +27,6 @@ Homestead.yaml
 Thumbs.db
 
 /.claude/settings.local.json
+
+/resources/js/routes
+/resources/js/wayfinder

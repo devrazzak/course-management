@@ -12,7 +12,6 @@ export default defineConfig([
         'node_modules',
         'public',
         'bootstrap/cache',
-        'resources/js/actions',
         'resources/js/routes',
         'resources/js/wayfinder',
     ]),

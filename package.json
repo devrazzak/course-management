@@ -14,10 +14,10 @@
         "@eslint/js": "^9.39.5",
         "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
         "@inertiajs/core": "^3.11.0",
+        "@laravel/vite-plugin-wayfinder": "^0.1.11",
         "@tailwindcss/vite": "^4.0.0",
         "@types/react": "^19.3.3",
         "@types/react-dom": "^19.3.0",
-        "typescript-native": "npm:typescript@^7.0.2",
         "@vitejs/plugin-react": "^6.3.0",
         "concurrently": "^10.0.3",
         "eslint": "^9.39.5",
@@ -31,6 +31,7 @@
         "tailwindcss": "^4.0.0",
         "typescript": "npm:@typescript/typescript6@^6.0.2",
         "typescript-eslint": "^8.74.0",
+        "typescript-native": "npm:typescript@^7.0.2",
         "vite": "^8.0.0"
     },
     "optionalDependencies": {

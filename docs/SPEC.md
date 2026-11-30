@@ -114,7 +114,7 @@ Foreign keys use `restrictOnDelete()`; records with history are archived or disa
 - Email is required for admins and teachers and optional for students, who may also remove it from the profile. An empty email is saved as null, because the unique index allows many nulls but only one empty string.
 - Teacher self-registration: name, email, university ID, designation, password → status `pending`, `must_change_password = false`.
 - Admin approves (→ `active`) or rejects (→ `rejected`, with a required reason saved in `reject_reason`) pending teachers. The reason is not shown at login.
-- Users are never deleted, only disabled.
+- The admin can delete a teacher or student who has no submissions, no subjects and created no batches. Any other user can only be disabled. Admin accounts are never deleted.
 
 ### CSV student import
 - Admin selects a batch and uploads a CSV with header `name,university_id` or `name,university_id,email`. With the email column, the value is still optional in every row.
@@ -140,6 +140,7 @@ Foreign keys use `restrictOnDelete()`; records with history are archived or disa
 
 ### Assignments and submissions
 - Teacher creates an assignment for the Mid Term or the Final, with title, instructions, optional attachment, deadline, total marks and the late rule.
+- The teacher can replace the question file or remove it, also after students have submitted.
 - **Extend deadline**: the teacher sets a new `due_at`; it must be later than the current one. Only `due_at` changes. The normal edit form has no deadline field, so this is the only way to change it.
 - An assignment is "closed" when `now > due_at` and `allow_late` is false. There is no closed column.
 - A teacher can delete an own assignment that has no submissions; its question file is deleted too. An assignment with submissions cannot be deleted.

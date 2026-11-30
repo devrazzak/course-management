@@ -75,6 +75,14 @@ class AssignmentService
         $assignment->update(['due_at' => $dueAt]);
     }
 
+    public function removeAttachment(Assignment $assignment): void
+    {
+        $path = $assignment->attachment_path;
+
+        $assignment->update(['attachment_path' => null]);
+        $this->fileService->delete($path);
+    }
+
     public function delete(Assignment $assignment): void
     {
         $assignment->delete();

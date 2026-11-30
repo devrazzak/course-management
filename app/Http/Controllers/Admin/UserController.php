@@ -11,6 +11,7 @@ use App\Models\User;
 use App\Rules\UploadRules;
 use App\Services\BatchService;
 use App\Services\UserService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -30,5 +31,14 @@ class UserController extends Controller
             'csvLimits' => UploadRules::limits('student_csv'),
             'importResult' => $request->session()->get('import_result'),
         ]);
+    }
+
+    public function destroy(User $user, UserService $userService): RedirectResponse
+    {
+        Gate::authorize('delete', $user);
+
+        $userService->delete($user);
+
+        return back()->with('success', "{$user->name} was deleted.");
     }
 }

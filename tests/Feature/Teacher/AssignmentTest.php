@@ -99,6 +99,18 @@ class AssignmentTest extends TestCase
         Storage::disk('local')->assertExists($assignment->refresh()->attachment_path);
     }
 
+    public function test_the_attachment_can_be_removed(): void
+    {
+        $assignment = $this->assignment(['attachment_path' => $this->storedFile()]);
+        $path = $assignment->attachment_path;
+
+        $this->delete(route('teacher.assignments.remove-attachment', $assignment))->assertSessionHas('success');
+
+        $this->assertNull($assignment->refresh()->attachment_path);
+        Storage::disk('local')->assertMissing($path);
+        $this->delete(route('teacher.assignments.remove-attachment', $assignment))->assertNotFound();
+    }
+
     public function test_the_total_marks_cannot_go_below_given_marks(): void
     {
         $assignment = $this->assignment();
@@ -146,6 +158,7 @@ class AssignmentTest extends TestCase
             ->assertForbidden();
         $this->delete(route('teacher.assignments.destroy', $assignment))->assertForbidden();
         $this->get(route('teacher.assignments.attachment', $assignment))->assertForbidden();
+        $this->delete(route('teacher.assignments.remove-attachment', $assignment))->assertForbidden();
     }
 
     /** @param array<string, mixed> $attributes */

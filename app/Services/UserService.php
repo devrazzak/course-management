@@ -18,6 +18,7 @@ class UserService
     {
         return User::query()
             ->with('batch')
+            ->withHistory()
             ->when($filters['search'] ?? null, fn (Builder $query, string $search) => $query->search($search))
             ->when($filters['role'] ?? null, fn (Builder $query, string $role) => $query->where('role', $role))
             ->when($filters['status'] ?? null, fn (Builder $query, string $status) => $query->where('status', $status))
@@ -55,6 +56,11 @@ class UserService
     public function resetPassword(User $user): void
     {
         $user->update(['password' => $user->university_id, 'must_change_password' => true]);
+    }
+
+    public function delete(User $user): void
+    {
+        $user->delete();
     }
 
     public function changeBatch(User $student, int $batchId): void

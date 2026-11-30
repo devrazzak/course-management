@@ -47,7 +47,7 @@ export default function UsersIndex({
         <>
             <PageHeader
                 title="Users"
-                description="Accounts are never deleted, only disabled."
+                description="Accounts with history are disabled, not deleted."
                 actions={
                     <>
                         <FormDialog

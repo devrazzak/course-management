@@ -46,6 +46,12 @@ class UserPolicy
         return $user->hasRole(UserRole::Admin) && $target->hasRole(UserRole::Student);
     }
 
+    /** A user with history is disabled instead. */
+    public function delete(User $user, User $target): bool
+    {
+        return $this->managesAccount($user, $target) && ! $target->hasHistory();
+    }
+
     /** Admin accounts are only managed through the seeder. */
     private function managesAccount(User $user, User $target): bool
     {

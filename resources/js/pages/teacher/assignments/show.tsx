@@ -5,6 +5,7 @@ import { EditAssignmentForm } from '@/components/assignments/assignment-form';
 import { AssignmentInstructions } from '@/components/assignments/assignment-instructions';
 import { DeleteAssignmentButton } from '@/components/assignments/delete-assignment-button';
 import { ExtendDeadlineDialog } from '@/components/assignments/extend-deadline-dialog';
+import { RemoveAttachmentButton } from '@/components/assignments/remove-attachment-button';
 import { FormDialog } from '@/components/form/form-dialog';
 import { SubmissionRoster } from '@/components/submissions/submission-roster';
 import { attachment } from '@/routes/teacher/assignments';
@@ -56,7 +57,11 @@ export default function AssignmentsShow({
                     </>
                 }
             />
-            <AssignmentInstructions assignment={assignment} attachmentUrl={attachment.url(assignment.id)} />
+            <AssignmentInstructions
+                assignment={assignment}
+                attachmentUrl={attachment.url(assignment.id)}
+                fileAction={<RemoveAttachmentButton assignmentId={assignment.id} />}
+            />
             <SubmissionRoster roster={roster} totalMarks={assignment.total_marks} />
         </>
     );

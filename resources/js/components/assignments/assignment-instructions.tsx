@@ -1,11 +1,12 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@rax-ds/ui';
+import type { ReactNode } from 'react';
 
 import { FileRow } from '@/components/file-row';
 import type { Assignment } from '@/types/models';
 
-type AssignmentInstructionsProps = { assignment: Assignment; attachmentUrl: string };
+type AssignmentInstructionsProps = { assignment: Assignment; attachmentUrl: string; fileAction?: ReactNode };
 
-export function AssignmentInstructions({ assignment, attachmentUrl }: AssignmentInstructionsProps) {
+export function AssignmentInstructions({ assignment, attachmentUrl, fileAction }: AssignmentInstructionsProps) {
     return (
         <Card padding="lg" className="gap-4">
             <CardHeader>
@@ -15,7 +16,7 @@ export function AssignmentInstructions({ assignment, attachmentUrl }: Assignment
                 <p className={assignment.description ? 'whitespace-pre-line' : 'text-muted-foreground'}>
                     {assignment.description ?? 'No written instructions.'}
                 </p>
-                {assignment.has_attachment && <FileRow name="Question file" href={attachmentUrl} />}
+                {assignment.has_attachment && <FileRow name="Question file" href={attachmentUrl} action={fileAction} />}
             </CardContent>
         </Card>
     );

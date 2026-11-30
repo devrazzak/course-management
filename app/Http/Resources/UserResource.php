@@ -32,6 +32,7 @@ class UserResource extends JsonResource
                 'enable' => $request->user()->can('enable', $this->resource),
                 'disable' => $request->user()->can('disable', $this->resource),
                 'reset_password' => $request->user()->can('resetPassword', $this->resource),
+                'delete' => $request->user()->can('delete', $this->resource),
                 'change_batch' => $request->user()->can('changeBatch', $this->resource),
             ],
         ];

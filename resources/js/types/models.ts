@@ -31,6 +31,7 @@ export type User = {
         enable: boolean;
         disable: boolean;
         reset_password: boolean;
+        delete: boolean;
         change_batch: boolean;
     };
 };

@@ -32,6 +32,8 @@ Route::patch('assignments/{assignment}/deadline', [AssignmentDeadlineController:
     ->name('assignments.deadline.update');
 Route::get('assignments/{assignment}/attachment', [AssignmentController::class, 'attachment'])
     ->name('assignments.attachment');
+Route::delete('assignments/{assignment}/attachment', [AssignmentController::class, 'removeAttachment'])
+    ->name('assignments.remove-attachment');
 
 Route::get('submissions/{submission}/download', [SubmissionController::class, 'download'])
     ->name('submissions.download');

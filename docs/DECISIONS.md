@@ -33,7 +33,7 @@ Choices made where `docs/SPEC.md` was silent. One line each: decision, then reas
 - Files are stored under random names and downloaded with a readable name built from the record, because the schema has no original file name.
 - Every lecture has exactly one file, as the schema has one `file_path`; several files can be uploaded as several lectures.
 - An extended deadline only has to be later than the current one, not in the future, as the spec says.
-- A question file can be replaced but not removed, to keep the form simple.
+- The question file is removed from the assignment page, not in the edit form, so a removal is always confirmed.
 - A closed or graded assignment answers a submission with a field error (the student can read why); only wrong batch, archived subject or wrong role is 403.
 - A student keeps no access to a subject after it is archived or after moving to another batch, including their own submission there (the spec allows "own batch, not archived" only).
 - The submission list shows active students of the batch plus anyone who submitted, so work of a moved or disabled student is never lost.

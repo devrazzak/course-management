@@ -1,17 +1,18 @@
 import { Button } from '@rax-ds/ui';
+import type { ReactNode } from 'react';
 
 import { DocumentIcon, DownloadIcon } from '@/components/icons';
 
-type FileRowProps = { name: string; detail?: string; href: string };
+type FileRowProps = { name: string; detail?: string; href: string; action?: ReactNode };
 
 /** A file that can be downloaded. */
-export function FileRow({ name, detail, href }: FileRowProps) {
+export function FileRow({ name, detail, href, action }: FileRowProps) {
     return (
-        <div className="flex items-center gap-3 rounded-lg border border-border p-3 text-sm">
+        <div className="flex flex-wrap items-center gap-3 rounded-lg border border-border p-3 text-sm">
             <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-info-subtle text-info-subtle-foreground">
                 <DocumentIcon />
             </span>
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 flex-1 basis-32">
                 <p className="truncate font-medium">{name}</p>
                 {detail && <p className="text-muted-foreground">{detail}</p>}
             </div>
@@ -21,6 +22,7 @@ export function FileRow({ name, detail, href }: FileRowProps) {
                     Download
                 </a>
             </Button>
+            {action}
         </div>
     );
 }

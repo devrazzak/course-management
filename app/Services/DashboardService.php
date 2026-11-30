@@ -32,7 +32,7 @@ class DashboardService
                 'batches' => Batch::query()->count(),
                 'subjects' => Subject::query()->active()->count(),
             ],
-            'pendingTeachers' => $pendingTeachers->with('batch')->latest('id')->limit($this->listSize())->get(),
+            'pendingTeachers' => $pendingTeachers->with('batch')->withHistory()->latest('id')->limit($this->listSize())->get(),
         ];
     }
 

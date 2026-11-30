@@ -1,10 +1,11 @@
 import { Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@rax-ds/ui';
 import { useState } from 'react';
 
+import { BlockedDeleteItem } from '@/components/admin/blocked-delete-item';
 import { ChangeBatchDialog } from '@/components/admin/change-batch-dialog';
 import { RejectTeacherDialog } from '@/components/admin/reject-teacher-dialog';
 import { ConfirmDialog, type Confirmation } from '@/components/confirm-dialog';
-import { approve, disable, enable, resetPassword } from '@/routes/admin/users';
+import { approve, destroy, disable, enable, resetPassword } from '@/routes/admin/users';
 import type { Option, User } from '@/types/models';
 
 export function UserRowActions({ user, batches }: { user: User; batches: Option[] }) {
@@ -42,6 +43,14 @@ export function UserRowActions({ user, batches }: { user: User; batches: Option[
             action: disable(user.id),
             destructive: true,
         },
+        {
+            allowed: user.can.delete,
+            title: `Delete ${user.name}?`,
+            description: 'The account has no submissions, subjects or batches. This cannot be undone.',
+            confirmLabel: 'Delete',
+            action: destroy(user.id),
+            destructive: true,
+        },
     ];
     const allowed = confirmations.filter(item => item.allowed);
 
@@ -74,6 +83,9 @@ export function UserRowActions({ user, batches }: { user: User; batches: Option[
                         <DropdownMenuItem variant="destructive" onSelect={() => setRejecting(true)}>
                             Reject
                         </DropdownMenuItem>
+                    )}
+                    {!user.can.delete && (
+                        <BlockedDeleteItem reason="A user with submissions, subjects or batches can only be disabled" />
                     )}
                 </DropdownMenuContent>
             </DropdownMenu>

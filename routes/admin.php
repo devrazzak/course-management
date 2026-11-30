@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('dashboard', DashboardController::class)->name('dashboard');
 
-Route::get('users', [UserController::class, 'index'])->name('users.index');
+Route::resource('users', UserController::class)->only(['index', 'destroy']);
 
 Route::controller(UserStatusController::class)->prefix('users/{user}')->name('users.')->group(function (): void {
     Route::patch('approve', 'approve')->name('approve');

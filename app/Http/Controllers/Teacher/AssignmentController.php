@@ -104,6 +104,16 @@ class AssignmentController extends Controller
         return Storage::disk('local')->download($assignment->attachment_path, $assignment->attachment_name);
     }
 
+    public function removeAttachment(Assignment $assignment): RedirectResponse
+    {
+        Gate::authorize('manage', $assignment);
+        abort_if($assignment->attachment_path === null, HttpResponse::HTTP_NOT_FOUND);
+
+        $this->assignmentService->removeAttachment($assignment);
+
+        return back()->with('success', 'Question file removed.');
+    }
+
     private function redirectToList(int $subjectId): RedirectResponse
     {
         return redirect()->route('teacher.subjects.show', ['subject' => $subjectId, 'tab' => 'assignments']);

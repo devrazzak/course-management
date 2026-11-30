@@ -15,6 +15,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class DashboardService
 {
+    public function __construct(private readonly SubjectService $subjectService) {}
+
     /**
      * @return array{stats: array<string, int>, pendingTeachers: Collection<int, User>}
      */
@@ -35,7 +37,9 @@ class DashboardService
     }
 
     /**
-     * @return array{stats: array<string, int>, toGrade: Collection<int, Assignment>, subjects: Collection<int, Subject>}
+     * The subjects are those of the current semester, the latest one that has subjects.
+     *
+     * @return array{toGrade: Collection<int, Assignment>, subjects: Collection<int, Subject>}
      */
     public function forTeacher(User $teacher): array
     {
@@ -43,14 +47,6 @@ class DashboardService
             ->whereHas('subject', fn (Builder $query) => $query->whereBelongsTo($teacher, 'teacher'));
 
         return [
-            'stats' => [
-                'subjects' => $teacher->subjects()->active()->count(),
-                'open_assignments' => $assignments->clone()->open()->count(),
-                'ungraded_submissions' => Submission::query()
-                    ->whereNull('graded_at')
-                    ->whereIn('assignment_id', $assignments->clone()->select('id'))
-                    ->count(),
-            ],
             'toGrade' => $assignments
                 ->whereHas('submissions', fn (Builder $query) => $query->whereNull('graded_at'))
                 ->with('subject')
@@ -58,12 +54,14 @@ class DashboardService
                 ->latest('id')
                 ->limit($this->listSize())
                 ->get(),
-            'subjects' => $this->latestSubjects($teacher->subjects()->active()),
+            'subjects' => $this->subjectService->listForTeacher($teacher, null)['subjects'],
         ];
     }
 
     /**
-     * @return array{pending: Collection<int, Assignment>, recentMarks: Collection<int, Submission>, subjects: Collection<int, Subject>}
+     * The subjects are those of the current semester, the latest one that has subjects.
+     *
+     * @return array{pending: Collection<int, Assignment>, recentSubmissions: Collection<int, Submission>, subjects: Collection<int, Subject>}
      */
     public function forStudent(User $student): array
     {
@@ -72,9 +70,6 @@ class DashboardService
             ->whereHas('subject', $isStudied)
             ->whereDoesntHave('submissions', fn (Builder $query) => $query->whereBelongsTo($student, 'student'))
             ->open();
-        $graded = $student->submissions()
-            ->whereNotNull('graded_at')
-            ->whereHas('assignment.subject', $isStudied);
 
         return [
             'pending' => $pending
@@ -85,27 +80,14 @@ class DashboardService
                 ->latest('id')
                 ->limit($this->listSize())
                 ->get(),
-            'recentMarks' => $graded
+            'recentSubmissions' => $student->submissions()
+                ->whereHas('assignment.subject', $isStudied)
                 ->with('assignment.subject')
-                ->latest('graded_at')
-                ->limit($this->listSize())
+                ->latest('submitted_at')
+                ->limit(config('course.dashboard.recent_submissions'))
                 ->get(),
-            'subjects' => $this->latestSubjects(Subject::query()->studiedBy($student)),
+            'subjects' => $this->subjectService->listForStudent($student, null)['subjects'],
         ];
-    }
-
-    /**
-     * @param  Builder<Subject>|HasMany<Subject, User>  $subjects
-     * @return Collection<int, Subject>
-     */
-    private function latestSubjects(Builder|HasMany $subjects): Collection
-    {
-        return $subjects
-            ->withDetails()
-            ->latestSemesterFirst()
-            ->latest('id')
-            ->limit(config('course.dashboard.subject_cards'))
-            ->get();
     }
 
     private function activeUsers(UserRole $role): int

@@ -1,22 +1,33 @@
 import { StudentAssignmentCards } from '@/components/assignments/student-assignment-cards';
-import { StudentBanner } from '@/components/dashboard/student-banner';
+import { ProfileBanner } from '@/components/dashboard/profile-banner';
 import { SubjectSection } from '@/components/dashboard/subject-section';
 import { SectionHeader } from '@/components/section-header';
-import { MarkCards } from '@/components/submissions/mark-cards';
+import { RecentSubmissionCards } from '@/components/submissions/recent-submission-cards';
+import { codeNumber } from '@/lib/code-number';
 import { index, show } from '@/routes/student/subjects';
-import type { GradedSubmission, StudentAssignment, StudentProfile, Subject } from '@/types/models';
+import type { RecentSubmission, StudentAssignment, StudentProfile, Subject } from '@/types/models';
 
 type StudentDashboardProps = {
     student: StudentProfile;
     pending: StudentAssignment[];
-    recentMarks: GradedSubmission[];
+    recentSubmissions: RecentSubmission[];
     subjects: Subject[];
 };
 
-export default function StudentDashboard({ student, pending, recentMarks, subjects }: StudentDashboardProps) {
+export default function StudentDashboard({ student, pending, recentSubmissions, subjects }: StudentDashboardProps) {
+    const batchNumber = codeNumber(student.batch_name);
+
     return (
         <>
-            <StudentBanner student={student} />
+            <ProfileBanner
+                name={student.name}
+                detail={student.email}
+                mark={batchNumber}
+                info={[
+                    { label: 'Student ID', value: student.university_id },
+                    { label: 'Batch', value: batchNumber },
+                ]}
+            />
             {pending.length > 0 && (
                 <section className="flex flex-col gap-4">
                     <SectionHeader title="Assignments to submit" />
@@ -31,7 +42,7 @@ export default function StudentDashboard({ student, pending, recentMarks, subjec
             />
             <section className="flex flex-col gap-4">
                 <SectionHeader title="Recently Submitted Assignments" />
-                <MarkCards submissions={recentMarks} />
+                <RecentSubmissionCards submissions={recentSubmissions} />
             </section>
         </>
     );

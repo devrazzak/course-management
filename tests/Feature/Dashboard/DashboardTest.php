@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Dashboard;
 
+use App\Enums\Term;
 use App\Enums\UserStatus;
 use App\Models\Assignment;
 use App\Models\Subject;
@@ -38,7 +39,7 @@ class DashboardTest extends TestCase
                 ->where('pendingTeachers.0.can.review', true));
     }
 
-    public function test_a_teacher_sees_only_their_own_numbers(): void
+    public function test_a_teacher_sees_their_profile_and_only_their_own_work(): void
     {
         $subject = Subject::factory()->create();
         $open = Assignment::factory()->for($subject)->create();
@@ -51,7 +52,12 @@ class DashboardTest extends TestCase
 
         $this->actingAs($subject->teacher)->get(route('teacher.dashboard'))
             ->assertInertia(fn ($page) => $page
-                ->where('stats', ['subjects' => 1, 'open_assignments' => 1, 'ungraded_submissions' => 3])
+                ->where('teacher', [
+                    'name' => $subject->teacher->name,
+                    'email' => $subject->teacher->email,
+                    'university_id' => $subject->teacher->university_id,
+                    'designation' => $subject->teacher->designation,
+                ])
                 ->has('toGrade', 2)
                 ->where('toGrade.0.id', $closed->id)
                 ->where('toGrade.0.ungraded_count', 1)
@@ -61,7 +67,7 @@ class DashboardTest extends TestCase
                 ->where('subjects.0.id', $subject->id));
     }
 
-    public function test_a_student_sees_pending_assignments_and_marks_of_their_batch(): void
+    public function test_a_student_sees_pending_assignments_and_submissions_of_their_batch(): void
     {
         $student = User::factory()->student()->create();
         $subject = Subject::factory()->for($student->batch)->create();
@@ -88,9 +94,45 @@ class DashboardTest extends TestCase
                 ->where('pending.0.id', $newer->id)
                 ->where('pending.1.id', $older->id)
                 ->where('pending.0.subject_code', $subject->code)
-                ->has('recentMarks', 2)
-                ->where('recentMarks.0.marks', 18)
+                ->has('recentSubmissions', 2)
                 ->has('subjects', 1)
                 ->where('subjects.0.id', $subject->id));
+    }
+
+    public function test_a_student_sees_their_six_latest_submissions_with_or_without_marks(): void
+    {
+        $student = User::factory()->student()->create();
+        $subject = Subject::factory()->for($student->batch)->create();
+        $submit = fn (int $daysAgo): Submission => Submission::factory()
+            ->for(Assignment::factory()->for($subject))
+            ->for($student, 'student')
+            ->create(['submitted_at' => now()->subDays($daysAgo)]);
+        $graded = $submit(1);
+        $graded->update(['marks' => 18, 'graded_at' => now()]);
+        $latest = $submit(0);
+        foreach (range(2, 6) as $daysAgo) {
+            $submit($daysAgo);
+        }
+
+        $this->actingAs($student)->get(route('student.dashboard'))
+            ->assertInertia(fn ($page) => $page
+                ->has('recentSubmissions', 6)
+                ->where('recentSubmissions.0.id', $latest->id)
+                ->where('recentSubmissions.0.marks', null)
+                ->where('recentSubmissions.1.id', $graded->id)
+                ->where('recentSubmissions.1.marks', 18));
+    }
+
+    public function test_dashboards_show_only_the_subjects_of_the_current_semester(): void
+    {
+        $student = User::factory()->student()->create();
+        $current = Subject::factory()->for($student->batch)->create(['term' => Term::Fall, 'year' => 2026]);
+        Subject::factory()->for($student->batch)->for($current->teacher, 'teacher')
+            ->create(['term' => Term::Fall, 'year' => 2025]);
+
+        foreach (['student' => $student, 'teacher' => $current->teacher] as $role => $user) {
+            $this->actingAs($user)->get(route("{$role}.dashboard"))
+                ->assertInertia(fn ($page) => $page->has('subjects', 1)->where('subjects.0.id', $current->id));
+        }
     }
 }

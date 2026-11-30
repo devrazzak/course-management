@@ -38,7 +38,7 @@ Choices made where `docs/SPEC.md` was silent. One line each: decision, then reas
 - A student keeps no access to a subject after it is archived or after moving to another batch, including their own submission there (the spec allows "own batch, not archived" only).
 - The submission list shows active students of the batch plus anyone who submitted, so work of a moved or disabled student is never lost.
 - A teacher may change marks after grading: the spec only stops the student from replacing the file.
-- Dashboards show counts and short lists (pending teachers; work to grade and subjects; pending assignments, subjects and recent marks), the simplest reading of P5.4.
+- Dashboards show counts and short lists (pending teachers; work to grade and subjects; pending assignments, subjects and the six latest submissions), the simplest reading of P5.4.
 - The report (P6.7) shows activity counts per subject and no marks, because the admin may not view submissions; teachers have no report, as the spec lists reports under Admin only.
 - Form Requests on a record also check its policy, so a 403 comes before validation; the controller check stays, as `CLAUDE.md` requires it.
 - The admin sees the reject reason under the status in the user list: a stored reason nobody can read would be useless.
@@ -52,4 +52,5 @@ Choices made where `docs/SPEC.md` was silent. One line each: decision, then reas
 - Lecture numbers stay unique in the whole subject, not per exam; rows from before the exam column count as Mid Term.
 - "Newest first" sorts by id, the order of creation: editing a record or extending a deadline does not move it.
 - Every file field is a drop box built in the app, as Rax DS has none; a dropped file of a wrong type is rejected by the server rule, not in the browser.
-- The student dashboard shows who the student is instead of counts; pending assignments, subjects and marks follow below.
+- The student and teacher dashboards show who the user is instead of counts, with the university ID named Student ID or Teacher ID; the lists follow below.
+- The subjects on a dashboard are those of the latest semester that has subjects, the same default as on the subjects page.

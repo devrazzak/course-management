@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Student;
 
 use App\Http\Controllers\Controller;
-use App\Http\Resources\GradedSubmissionResource;
+use App\Http\Resources\RecentSubmissionResource;
 use App\Http\Resources\StudentAssignmentResource;
 use App\Http\Resources\StudentProfileResource;
 use App\Http\Resources\SubjectResource;
@@ -21,7 +21,7 @@ class DashboardController extends Controller
         return Inertia::render('student/dashboard', [
             'student' => StudentProfileResource::make($request->user()->load('batch')),
             'pending' => StudentAssignmentResource::collection($summary['pending']),
-            'recentMarks' => GradedSubmissionResource::collection($summary['recentMarks']),
+            'recentSubmissions' => RecentSubmissionResource::collection($summary['recentSubmissions']),
             'subjects' => SubjectResource::collection($summary['subjects']),
         ]);
     }

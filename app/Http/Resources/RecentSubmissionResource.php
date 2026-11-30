@@ -9,7 +9,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 /**
  * @mixin Submission
  */
-class GradedSubmissionResource extends JsonResource
+class RecentSubmissionResource extends JsonResource
 {
     /**
      * @return array<string, mixed>
@@ -21,9 +21,10 @@ class GradedSubmissionResource extends JsonResource
             'assignment_id' => $this->assignment_id,
             'assignment_title' => $this->assignment->title,
             'subject_code' => $this->assignment->subject->code,
-            'marks' => (float) $this->marks,
+            'submitted_at' => $this->submitted_at->toIso8601String(),
+            'is_late' => $this->is_late,
+            'marks' => $this->marks === null ? null : (float) $this->marks,
             'total_marks' => $this->assignment->total_marks,
-            'graded_at' => $this->graded_at->toIso8601String(),
         ];
     }
 }

@@ -1,33 +1,25 @@
 import { AssignmentCards } from '@/components/assignments/assignment-cards';
-import { DashboardBanner } from '@/components/dashboard/dashboard-banner';
+import { ProfileBanner } from '@/components/dashboard/profile-banner';
 import { SubjectSection } from '@/components/dashboard/subject-section';
 import { SectionHeader } from '@/components/section-header';
-import { plural } from '@/lib/plural';
+import { codeNumber } from '@/lib/code-number';
 import { index, show } from '@/routes/teacher/subjects';
-import type { Assignment, Subject } from '@/types/models';
+import type { Assignment, Subject, TeacherProfile } from '@/types/models';
 
 type TeacherDashboardProps = {
-    stats: { subjects: number; open_assignments: number; ungraded_submissions: number };
+    teacher: TeacherProfile;
     toGrade: Assignment[];
     subjects: Subject[];
 };
 
-export default function TeacherDashboard({ stats, toGrade, subjects }: TeacherDashboardProps) {
-    const { ungraded_submissions: ungraded } = stats;
-
+export default function TeacherDashboard({ teacher, toGrade, subjects }: TeacherDashboardProps) {
     return (
         <>
-            <DashboardBanner
-                headline={
-                    ungraded > 0
-                        ? `You have ${plural(ungraded, 'submission')} to grade`
-                        : 'You have no submissions to grade'
-                }
-                stats={[
-                    { label: 'Your active subjects', value: stats.subjects, href: index.url() },
-                    { label: 'Assignments open for submission', value: stats.open_assignments },
-                    { label: 'Submissions to grade', value: ungraded },
-                ]}
+            <ProfileBanner
+                name={teacher.name}
+                detail={`${teacher.designation} · ${teacher.email}`}
+                mark={codeNumber(teacher.university_id)}
+                info={[{ label: 'Teacher ID', value: teacher.university_id }]}
             />
             {toGrade.length > 0 && (
                 <section className="flex flex-col gap-4">

@@ -13,7 +13,7 @@ return [
 
     'dashboard' => [
         'list_size' => 5,
-        'subject_cards' => 6,
+        'recent_submissions' => 6,
     ],
 
     // Sizes are in kilobytes, the unit of Laravel's `max` file rule

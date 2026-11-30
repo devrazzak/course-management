@@ -61,6 +61,14 @@ export type StudentProfile = {
     batch_name: string;
 };
 
+/** A teacher on their own dashboard. */
+export type TeacherProfile = {
+    name: string;
+    email: string;
+    university_id: string;
+    designation: string;
+};
+
 export type Subject = {
     id: number;
     code: string;
@@ -133,14 +141,15 @@ export type RosterEntry = {
     submission: Submission | null;
 };
 
-export type GradedSubmission = {
+export type RecentSubmission = {
     id: number;
     assignment_id: number;
     assignment_title: string;
     subject_code: string;
-    marks: number;
+    submitted_at: string;
+    is_late: boolean;
+    marks: number | null;
     total_marks: number;
-    graded_at: string;
 };
 
 export type SubjectReport = {

@@ -1,36 +1,50 @@
+import { Head } from '@inertiajs/react';
+
 import { StudentAssignmentCards } from '@/components/assignments/student-assignment-cards';
-import { ProfileBanner } from '@/components/dashboard/profile-banner';
+import { StatTiles } from '@/components/dashboard/stat-tiles';
 import { SubjectSection } from '@/components/dashboard/subject-section';
+import { SubjectIcon, TaskIcon, UploadIcon } from '@/components/icons';
 import { SectionHeader } from '@/components/section-header';
 import { RecentSubmissionCards } from '@/components/submissions/recent-submission-cards';
-import { codeNumber } from '@/lib/code-number';
 import { index, show } from '@/routes/student/subjects';
-import type { RecentSubmission, StudentAssignment, StudentProfile, Subject } from '@/types/models';
+import type { RecentSubmission, StudentAssignment, Subject } from '@/types/models';
 
 type StudentDashboardProps = {
-    student: StudentProfile;
+    stats: { to_submit: number; submitted: number; subjects: number };
     pending: StudentAssignment[];
     recentSubmissions: RecentSubmission[];
     subjects: Subject[];
 };
 
-export default function StudentDashboard({ student, pending, recentSubmissions, subjects }: StudentDashboardProps) {
-    const batchNumber = codeNumber(student.batch_name);
-
+export default function StudentDashboard({ stats, pending, recentSubmissions, subjects }: StudentDashboardProps) {
     return (
         <>
-            <ProfileBanner
-                name={student.name}
-                detail={student.email}
-                mark={batchNumber}
-                info={[
-                    { label: 'Student ID', value: student.university_id },
-                    { label: 'Batch', value: batchNumber },
+            <Head title="Dashboard" />
+            <StatTiles
+                stats={[
+                    {
+                        label: 'Assignments you need to submit',
+                        value: stats.to_submit,
+                        icon: <TaskIcon />,
+                        tone: 'destructive',
+                    },
+                    {
+                        label: 'Assignments you have submitted',
+                        value: stats.submitted,
+                        icon: <UploadIcon />,
+                        tone: 'info',
+                    },
+                    {
+                        label: 'Your subjects this semester',
+                        value: stats.subjects,
+                        icon: <SubjectIcon />,
+                        tone: 'info',
+                    },
                 ]}
             />
             {pending.length > 0 && (
                 <section className="flex flex-col gap-4">
-                    <SectionHeader title="Assignments to submit" />
+                    <SectionHeader title="Assignments you need to submit" />
                     <StudentAssignmentCards assignments={pending} />
                 </section>
             )}

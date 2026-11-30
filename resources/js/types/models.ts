@@ -63,23 +63,6 @@ export type TeacherLoad = {
     subjects_count: number;
 };
 
-/** A student on their own dashboard. */
-export type StudentProfile = {
-    name: string;
-    /** Students may have no email. */
-    email: string | null;
-    university_id: string;
-    batch_name: string;
-};
-
-/** A teacher on their own dashboard. */
-export type TeacherProfile = {
-    name: string;
-    email: string;
-    university_id: string;
-    designation: string;
-};
-
 export type Subject = {
     id: number;
     code: string;

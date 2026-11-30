@@ -52,7 +52,7 @@ Choices made where `docs/SPEC.md` was silent. One line each: decision, then reas
 - Lecture numbers stay unique in the whole subject, not per exam; rows from before the exam column count as Mid Term.
 - "Newest first" sorts by id, the order of creation: editing a record or extending a deadline does not move it.
 - Every file field is a drop box built in the app, as Rax DS has none; a dropped file of a wrong type is rejected by the server rule, not in the browser.
-- The student and teacher dashboards show who the user is instead of counts, with the university ID named Student ID or Teacher ID; the lists follow below.
+- The student and teacher dashboards start with three counts, like the admin dashboard, then the lists. Who the user is shows in the header menu and on the profile.
 - The subjects on a dashboard are those of the latest semester that has subjects, the same default as on the subjects page.
 - The admin dashboard shows counts (active teachers and students, batches, disabled accounts), teachers with their active subjects and batches; the approval list appears only while a teacher is waiting.
 - The admin shares the teacher routes and pages for subjects, lectures, assignments and grading (`routes/teaching.php`) instead of having a second copy of them; the policies let the admin manage every subject.

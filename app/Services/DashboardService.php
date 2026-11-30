@@ -53,16 +53,27 @@ class DashboardService
     /**
      * The subjects are those of the current semester, the latest one that has subjects.
      *
-     * @return array{toGrade: Collection<int, Assignment>, subjects: Collection<int, Subject>}
+     * @return array{stats: array<string, int>, toGrade: Collection<int, Assignment>, subjects: Collection<int, Subject>}
      */
     public function forTeacher(User $teacher): array
     {
         $assignments = Assignment::query()
             ->whereHas('subject', fn (Builder $query) => $query->whereBelongsTo($teacher, 'teacher'));
 
+        $toGrade = (clone $assignments)
+            ->whereHas('submissions', fn (Builder $query) => $query->whereNull('graded_at'));
+        $ungraded = Submission::query()
+            ->whereNull('graded_at')
+            ->whereHas('assignment', fn (Builder $query) => $query->whereIn('id', $assignments->clone()->select('id')));
+
         return [
-            'toGrade' => $assignments
-                ->whereHas('submissions', fn (Builder $query) => $query->whereNull('graded_at'))
+            'stats' => [
+                // A teacher teaches over many semesters, so all of them count
+                'subjects' => $teacher->subjects()->count(),
+                'assignments_to_mark' => $toGrade->clone()->count(),
+                'submissions_to_mark' => $ungraded->count(),
+            ],
+            'toGrade' => $toGrade
                 ->with('subject')
                 ->withCount(['submissions as ungraded_count' => fn (Builder $query) => $query->whereNull('graded_at')])
                 ->latest('id')
@@ -75,7 +86,7 @@ class DashboardService
     /**
      * The subjects are those of the current semester, the latest one that has subjects.
      *
-     * @return array{pending: Collection<int, Assignment>, recentSubmissions: Collection<int, Submission>, subjects: Collection<int, Subject>}
+     * @return array{stats: array<string, int>, pending: Collection<int, Assignment>, recentSubmissions: Collection<int, Submission>, subjects: Collection<int, Subject>}
      */
     public function forStudent(User $student): array
     {
@@ -85,7 +96,14 @@ class DashboardService
             ->whereDoesntHave('submissions', fn (Builder $query) => $query->whereBelongsTo($student, 'student'))
             ->open();
 
+        $subjects = $this->subjectService->listForStudent($student, null)['subjects'];
+
         return [
+            'stats' => [
+                'to_submit' => $pending->clone()->count(),
+                'submitted' => $student->submissions()->whereHas('assignment.subject', $isStudied)->count(),
+                'subjects' => $subjects->count(),
+            ],
             'pending' => $pending
                 ->with([
                     'subject',
@@ -100,7 +118,7 @@ class DashboardService
                 ->latest('submitted_at')
                 ->limit(config('course.dashboard.recent_submissions'))
                 ->get(),
-            'subjects' => $this->subjectService->listForStudent($student, null)['subjects'],
+            'subjects' => $subjects,
         ];
     }
 

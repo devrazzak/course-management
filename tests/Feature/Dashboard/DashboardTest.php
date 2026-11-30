@@ -46,7 +46,7 @@ class DashboardTest extends TestCase
                 ->where('pendingTeachers.0.can.review', true));
     }
 
-    public function test_a_teacher_sees_their_profile_and_only_their_own_work(): void
+    public function test_a_teacher_sees_counts_and_only_their_own_work(): void
     {
         $subject = Subject::factory()->create();
         $open = Assignment::factory()->for($subject)->create();
@@ -59,12 +59,7 @@ class DashboardTest extends TestCase
 
         $this->actingAs($subject->teacher)->get(route('teacher.dashboard'))
             ->assertInertia(fn ($page) => $page
-                ->where('teacher', [
-                    'name' => $subject->teacher->name,
-                    'email' => $subject->teacher->email,
-                    'university_id' => $subject->teacher->university_id,
-                    'designation' => $subject->teacher->designation,
-                ])
+                ->where('stats', ['subjects' => 2, 'assignments_to_mark' => 2, 'submissions_to_mark' => 3])
                 ->has('toGrade', 2)
                 ->where('toGrade.0.id', $closed->id)
                 ->where('toGrade.0.ungraded_count', 1)
@@ -91,12 +86,7 @@ class DashboardTest extends TestCase
 
         $this->actingAs($student)->get(route('student.dashboard'))
             ->assertInertia(fn ($page) => $page
-                ->where('student', [
-                    'name' => $student->name,
-                    'email' => $student->email,
-                    'university_id' => $student->university_id,
-                    'batch_name' => $student->batch->name,
-                ])
+                ->where('stats', ['to_submit' => 2, 'submitted' => 2, 'subjects' => 1])
                 ->has('pending', 2)
                 ->where('pending.0.id', $newer->id)
                 ->where('pending.1.id', $older->id)

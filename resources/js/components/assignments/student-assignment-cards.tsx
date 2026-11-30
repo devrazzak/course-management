@@ -8,10 +8,10 @@ import { show } from '@/routes/student/assignments';
 import type { StudentAssignment, SubmissionStatus } from '@/types/models';
 
 const statuses: Record<SubmissionStatus, { label: string; tone: ContentTone }> = {
-    pending: { label: 'Pending', tone: 'muted' },
+    pending: { label: 'Not submitted', tone: 'muted' },
     submitted: { label: 'Submitted', tone: 'info' },
-    late: { label: 'Late', tone: 'info' },
-    graded: { label: 'Graded', tone: 'secondary' },
+    late: { label: 'Submitted late', tone: 'info' },
+    graded: { label: 'Marks given', tone: 'secondary' },
 };
 
 type StudentAssignmentCardsProps = { assignments: StudentAssignment[]; empty?: string };
@@ -46,12 +46,12 @@ function result(assignment: StudentAssignment) {
     }
 
     if (status === 'pending') {
-        return 'Closed';
+        return 'Submission closed';
     }
 
     return marks === null ? 'Waiting for marks' : `${marks} / ${total_marks} marks`;
 }
 
 function detail({ subject_code, due_at, total_marks }: StudentAssignment) {
-    return `Due ${formatDateTime(due_at)}\n${[subject_code, `${total_marks} marks`].filter(Boolean).join(' · ')}`;
+    return `Deadline: ${formatDateTime(due_at)}\n${[subject_code, `Total marks: ${total_marks}`].filter(Boolean).join(' · ')}`;
 }

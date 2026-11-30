@@ -1,25 +1,44 @@
+import { Head } from '@inertiajs/react';
+
 import { AssignmentCards } from '@/components/assignments/assignment-cards';
-import { ProfileBanner } from '@/components/dashboard/profile-banner';
+import { StatTiles } from '@/components/dashboard/stat-tiles';
 import { SubjectSection } from '@/components/dashboard/subject-section';
+import { SubjectIcon, TaskIcon, UploadIcon } from '@/components/icons';
 import { SectionHeader } from '@/components/section-header';
-import { codeNumber } from '@/lib/code-number';
 import { index, show } from '@/routes/teacher/subjects';
-import type { Assignment, Subject, TeacherProfile } from '@/types/models';
+import type { Assignment, Subject } from '@/types/models';
 
 type TeacherDashboardProps = {
-    teacher: TeacherProfile;
+    stats: { subjects: number; assignments_to_mark: number; submissions_to_mark: number };
     toGrade: Assignment[];
     subjects: Subject[];
 };
 
-export default function TeacherDashboard({ teacher, toGrade, subjects }: TeacherDashboardProps) {
+export default function TeacherDashboard({ stats, toGrade, subjects }: TeacherDashboardProps) {
     return (
         <>
-            <ProfileBanner
-                name={teacher.name}
-                detail={`${teacher.designation} · ${teacher.email}`}
-                mark={codeNumber(teacher.university_id)}
-                info={[{ label: 'Teacher ID', value: teacher.university_id }]}
+            <Head title="Dashboard" />
+            <StatTiles
+                stats={[
+                    {
+                        label: 'Your total subjects',
+                        value: stats.subjects,
+                        icon: <SubjectIcon />,
+                        tone: 'info',
+                    },
+                    {
+                        label: 'Assignments waiting for marks',
+                        value: stats.assignments_to_mark,
+                        icon: <TaskIcon />,
+                        tone: 'destructive',
+                    },
+                    {
+                        label: 'Student submissions to mark',
+                        value: stats.submissions_to_mark,
+                        icon: <UploadIcon />,
+                        tone: 'info',
+                    },
+                ]}
             />
             {toGrade.length > 0 && (
                 <section className="flex flex-col gap-4">

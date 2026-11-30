@@ -151,7 +151,7 @@ Foreign keys use `restrictOnDelete()`; records with history are archived or disa
 - A teacher can delete an own assignment that has no submissions; its question file is deleted too. An assignment with submissions cannot be deleted.
 - A student can submit when: the subject belongs to their batch, the subject is not archived, the submission is not graded, and either `now <= due_at` or `allow_late` is true.
 - Submitting again replaces the file (old file deleted) and updates `submitted_at`.
-- Status shown to the student: Pending (no submission), Submitted, Late, Graded.
+- Status shown to the student: Pending (no submission), Submitted, Late, Graded. The assignment cards word them as Not submitted, Submitted, Submitted late and Marks given.
 
 ### Grading
 - Marks between 0 and `total_marks`, up to 2 decimals; feedback optional; sets `graded_at`.

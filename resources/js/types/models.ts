@@ -29,3 +29,19 @@ export type User = {
         change_batch: boolean;
     };
 };
+
+export type Batch = {
+    id: number;
+    name: string;
+    creator_name: string;
+    students_count?: number;
+    subjects_count?: number;
+};
+
+export type Student = {
+    id: number;
+    name: string;
+    email: string;
+    university_id: string;
+    status: UserStatus;
+};

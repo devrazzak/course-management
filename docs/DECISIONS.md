@@ -27,3 +27,6 @@ Choices made where `docs/SPEC.md` was silent. One line each: decision, then reas
 - Uploads are checked by file extension and size, not by guessed content: Office files are often detected as `zip`, so a content check rejects good files; every file is private and only ever sent as a download.
 - The CSV must be UTF-8 and its header must match exactly (letter case is ignored); empty lines are skipped without a message.
 - The import runs in one request without a queue: a batch is small, and the project needs no queue worker.
+- Empty batches can be deleted by the admin or by the teacher who created them; renaming is not offered because the spec does not mention it.
+- A teacher may choose any batch when creating a subject: batches are shared, and otherwise two teachers could never teach the same batch.
+- Batch pages of the admin and the teacher are separate controllers and pages that share React components, as the controllers must be split by role.

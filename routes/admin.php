@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\BatchController;
 use App\Http\Controllers\Admin\StudentBatchController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\StudentImportController;
@@ -28,3 +29,5 @@ Route::resource('students', StudentController::class)->only(['create', 'store'])
 
 Route::get('students/import', [StudentImportController::class, 'create'])->name('students.import.create');
 Route::post('students/import', [StudentImportController::class, 'store'])->name('students.import.store');
+
+Route::resource('batches', BatchController::class)->only(['index', 'store', 'show', 'destroy']);

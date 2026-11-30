@@ -11,7 +11,7 @@ Work on the next unchecked step only. After each step: run the checks from `CLAU
 - [x] 7. App layout with role-based sidebar, flash toasts, page header; typed route helper (Laravel Wayfinder) so React never hardcodes URLs
 - [x] 8. Admin users: list with search/filter, add teacher, add student, approve/reject, enable/disable, reset password, change batch; tests
 - [x] 9. Admin CSV student import with per-row results; tests
-- [ ] 10. Batches (teacher and admin): list, create, view students
+- [x] 10. Batches (teacher and admin): list, create, view students
 - [ ] 11. Teacher subjects: list by semester, create, edit, archive; `SubjectPolicy`; tests
 - [ ] 12. Teacher lectures: upload, edit, delete, private download; tests
 - [ ] 13. Teacher assignments: create, edit, delete without submissions, extend deadline; tests

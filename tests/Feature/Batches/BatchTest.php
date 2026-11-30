@@ -1,0 +1,130 @@
+<?php
+
+namespace Tests\Feature\Batches;
+
+use App\Models\Batch;
+use App\Models\Subject;
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\TestCase;
+
+class BatchTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_the_admin_sees_every_batch(): void
+    {
+        Batch::factory()->count(2)->create();
+
+        $this->actingAs(User::factory()->admin()->create())
+            ->get(route('admin.batches.index'))
+            ->assertInertia(fn ($page) => $page->component('admin/batches/index')->has('batches.data', 2));
+    }
+
+    public function test_a_teacher_sees_batches_they_created_or_teach_in(): void
+    {
+        $teacher = User::factory()->teacher()->create();
+        $taught = Batch::factory()->create();
+        Subject::factory()->for($taught)->for($teacher, 'teacher')->create();
+        $created = Batch::factory()->for($teacher, 'creator')->create();
+        Batch::factory()->create();
+
+        $this->actingAs($teacher)
+            ->get(route('teacher.batches.index'))
+            ->assertInertia(fn ($page) => $page
+                ->component('teacher/batches/index')
+                ->has('batches.data', 2)
+                ->where('batches.data.0.id', $created->id)
+                ->where('batches.data.1.id', $taught->id)
+                ->where('batches.data.1.subjects_count', 1));
+    }
+
+    public function test_a_teacher_cannot_open_a_batch_of_another_teacher(): void
+    {
+        $this->actingAs(User::factory()->teacher()->create())
+            ->get(route('teacher.batches.show', Batch::factory()->create()))
+            ->assertForbidden();
+    }
+
+    #[DataProvider('staff')]
+    public function test_staff_can_create_a_batch(string $role): void
+    {
+        $user = User::factory()->{$role}()->create();
+
+        $this->actingAs($user)->post(route("{$role}.batches.store"), ['name' => 'Batch-70']);
+
+        $this->assertDatabaseHas('batches', ['name' => 'Batch-70', 'created_by' => $user->id]);
+    }
+
+    #[DataProvider('staff')]
+    public function test_batch_names_are_unique(string $role): void
+    {
+        $batch = Batch::factory()->create();
+
+        $this->actingAs(User::factory()->{$role}()->create())
+            ->post(route("{$role}.batches.store"), ['name' => $batch->name])
+            ->assertSessionHasErrors('name');
+    }
+
+    #[DataProvider('staff')]
+    public function test_the_batch_page_lists_its_students(string $role): void
+    {
+        $user = User::factory()->{$role}()->create();
+        $batch = Batch::factory()->for($user, 'creator')->create();
+        $student = User::factory()->for($batch)->create();
+        User::factory()->student()->create();
+
+        $this->actingAs($user)->get(route("{$role}.batches.show", $batch))
+            ->assertInertia(fn ($page) => $page
+                ->component("{$role}/batches/show")
+                ->has('students.data', 1)
+                ->where('students.data.0.university_id', $student->university_id)
+                ->where('canDelete', false));
+    }
+
+    #[DataProvider('staff')]
+    public function test_an_empty_batch_can_be_deleted_by_its_creator(string $role): void
+    {
+        $user = User::factory()->{$role}()->create();
+        $batch = Batch::factory()->for($user, 'creator')->create();
+
+        $this->actingAs($user)->delete(route("{$role}.batches.destroy", $batch))
+            ->assertRedirect(route("{$role}.batches.index"));
+
+        $this->assertModelMissing($batch);
+    }
+
+    public function test_a_batch_with_students_or_subjects_cannot_be_deleted(): void
+    {
+        $withStudent = User::factory()->student()->create()->batch;
+        $withSubject = Subject::factory()->create()->batch;
+        $this->actingAs(User::factory()->admin()->create());
+
+        $this->delete(route('admin.batches.destroy', $withStudent))->assertForbidden();
+        $this->delete(route('admin.batches.destroy', $withSubject))->assertForbidden();
+    }
+
+    public function test_a_teacher_cannot_delete_a_batch_created_by_someone_else(): void
+    {
+        $this->actingAs(User::factory()->teacher()->create())
+            ->delete(route('teacher.batches.destroy', Batch::factory()->create()))
+            ->assertForbidden();
+    }
+
+    public function test_students_cannot_reach_batches(): void
+    {
+        $student = User::factory()->student()->create();
+        $this->actingAs($student);
+
+        $this->get(route('teacher.batches.show', $student->batch_id))->assertForbidden();
+        $this->post(route('teacher.batches.store'), ['name' => 'X'])->assertForbidden();
+        $this->get(route('admin.batches.index'))->assertForbidden();
+    }
+
+    /** @return array<string, array{string}> */
+    public static function staff(): array
+    {
+        return ['admin' => ['admin'], 'teacher' => ['teacher']];
+    }
+}

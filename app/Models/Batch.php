@@ -5,6 +5,8 @@ namespace App\Models;
 use App\Enums\UserRole;
 use Database\Factories\BatchFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -32,5 +34,18 @@ class Batch extends Model
     public function subjects(): HasMany
     {
         return $this->hasMany(Subject::class);
+    }
+
+    /**
+     * Batches the teacher created or teaches in.
+     *
+     * @param  Builder<self>  $query
+     */
+    #[Scope]
+    protected function visibleToTeacher(Builder $query, User $teacher): void
+    {
+        $query->where(fn (Builder $query) => $query
+            ->where('created_by', $teacher->id)
+            ->orWhereHas('subjects', fn (Builder $query) => $query->where('teacher_id', $teacher->id)));
     }
 }

@@ -1,0 +1,47 @@
+<?php
+
+namespace App\Models;
+
+use Database\Factories\AssignmentFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+#[Fillable(['subject_id', 'title', 'description', 'attachment_path', 'due_at', 'total_marks', 'allow_late'])]
+class Assignment extends Model
+{
+    /** @use HasFactory<AssignmentFactory> */
+    use HasFactory;
+
+    /** @return BelongsTo<Subject, $this> */
+    public function subject(): BelongsTo
+    {
+        return $this->belongsTo(Subject::class);
+    }
+
+    /** @return HasMany<Submission, $this> */
+    public function submissions(): HasMany
+    {
+        return $this->hasMany(Submission::class);
+    }
+
+    /** @return Attribute<bool, never> */
+    protected function isClosed(): Attribute
+    {
+        return Attribute::get(fn (): bool => ! $this->allow_late && $this->due_at->isPast());
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'due_at' => 'datetime',
+            'allow_late' => 'boolean',
+        ];
+    }
+}

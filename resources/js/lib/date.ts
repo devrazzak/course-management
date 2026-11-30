@@ -16,3 +16,10 @@ export function formatDateTime(iso: string) {
 export function toDateTimeInput(iso: string) {
     return iso.slice(0, 16);
 }
+
+/** Day and short month, such as 27 and Nov, for a date tile. */
+export function dateParts(iso: string) {
+    const [day, month] = dateFormat.format(new Date(iso)).split(' ');
+
+    return { day, month };
+}

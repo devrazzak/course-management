@@ -29,6 +29,7 @@ export function UserFilters({ filters, roles, statuses }: UserFiltersProps) {
             <form onSubmit={submit} className="flex min-w-64 flex-1 gap-2">
                 <Input
                     size="sm"
+                    className="bg-card"
                     type="search"
                     name="search"
                     aria-label="Search users"

@@ -16,18 +16,18 @@ export default function AppLayout({ children }: { children: ReactNode }) {
     }
 
     return (
-        <div className="min-h-screen lg:grid lg:grid-cols-[15rem_1fr]">
+        <div className="min-h-screen bg-muted lg:grid lg:grid-cols-[15rem_1fr]">
             <FlashToast />
 
-            <aside className="sticky top-0 hidden h-screen flex-col gap-6 border-r border-border p-4 lg:flex">
-                <Link href={home()} className="px-3 py-2 text-lg font-semibold">
+            <aside className="sticky top-0 hidden h-screen flex-col gap-6 bg-(--rax-color-blue-950) p-4 lg:flex">
+                <Link href={home()} className="px-3 py-2 text-lg font-semibold text-white">
                     Course Management
                 </Link>
                 <SidebarNav role={user.role} />
             </aside>
 
             <div className="min-w-0">
-                <header className="flex h-16 items-center gap-3 border-b border-border px-4 lg:px-8">
+                <header className="flex h-16 items-center gap-3 border-b border-border bg-card px-4 lg:px-8">
                     <MobileNav role={user.role} />
                     <UserMenu user={user} />
                 </header>

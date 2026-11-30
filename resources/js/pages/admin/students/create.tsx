@@ -25,7 +25,7 @@ export default function StudentsCreate({ batches }: { batches: Option[] }) {
                 description="The account is active at once. The default password is the university ID."
                 parents={[{ label: 'Users', href: index.url() }]}
             />
-            <form onSubmit={submit} className="max-w-xl">
+            <form onSubmit={submit} className="max-w-2xl rounded-xl border border-border bg-card p-6">
                 <FieldGroup>
                     <TextField
                         id="name"

@@ -30,7 +30,7 @@ export default function SubjectsCreate({ batches, terms }: { batches: Option[]; 
                 description="Every student of the batch will see the subject."
                 parents={[{ label: 'Subjects', href: index.url() }]}
             />
-            <form onSubmit={submit} className="max-w-xl">
+            <form onSubmit={submit} className="max-w-2xl rounded-xl border border-border bg-card p-6">
                 <FieldGroup>
                     <SelectField
                         id="batch_id"

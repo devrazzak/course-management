@@ -31,7 +31,7 @@ export default function SubjectsEdit({ subject, terms }: { subject: Subject; ter
                     { label: subject.code, href: show.url(subject.id) },
                 ]}
             />
-            <form onSubmit={submit} className="max-w-xl">
+            <form onSubmit={submit} className="max-w-2xl rounded-xl border border-border bg-card p-6">
                 <FieldGroup>
                     <SubjectFields
                         values={form.data}

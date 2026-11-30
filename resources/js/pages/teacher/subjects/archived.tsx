@@ -11,13 +11,7 @@ export default function ArchivedSubjects({ subjects }: { subjects: Subject[] }) 
                 description="Students do not see these subjects. Open one to restore it."
                 parents={[{ label: 'Subjects', href: index.url() }]}
             />
-            <SubjectGrid
-                subjects={subjects}
-                showUrl={id => show.url(id)}
-                owner={subject => subject.batch_name}
-                showSemester
-                empty="No archived subjects."
-            />
+            <SubjectGrid subjects={subjects} showUrl={id => show.url(id)} showSemester empty="No archived subjects." />
         </>
     );
 }

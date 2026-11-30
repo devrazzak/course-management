@@ -38,7 +38,7 @@ export default function AssignmentsEdit({ subject, assignment, limits }: Assignm
                     { label: assignment.title, href: show.url(assignment.id) },
                 ]}
             />
-            <form onSubmit={submit} className="max-w-xl">
+            <form onSubmit={submit} className="max-w-2xl rounded-xl border border-border bg-card p-6">
                 <FieldGroup>
                     <AssignmentFields
                         values={form.data}

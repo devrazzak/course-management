@@ -17,7 +17,7 @@ export function FilterSelect({ label, allLabel, options, value, onChange }: Filt
     return (
         <OptionSelect
             size="sm"
-            className="w-44"
+            className="w-44 bg-card"
             aria-label={label}
             options={[{ value: ALL, label: allLabel }, ...options]}
             value={value ?? ALL}

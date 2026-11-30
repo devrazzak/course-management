@@ -31,7 +31,7 @@ export default function StudentsImport({ batches, limits, result }: StudentsImpo
                 description="Valid rows are added. Rows with a problem are skipped and listed."
                 parents={[{ label: 'Users', href: index.url() }]}
             />
-            <form onSubmit={submit} className="max-w-xl">
+            <form onSubmit={submit} className="max-w-2xl rounded-xl border border-border bg-card p-6">
                 <FieldGroup>
                     <SelectField
                         id="batch_id"

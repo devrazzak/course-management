@@ -14,9 +14,9 @@ export function MobileNav({ role }: { role: UserRole }) {
                     Menu
                 </Button>
             </DrawerTrigger>
-            <DrawerContent side="left" size="sm">
+            <DrawerContent side="left" size="sm" className="bg-(--rax-color-blue-950) text-white">
                 <DrawerHeader>
-                    <DrawerTitle>Course Management</DrawerTitle>
+                    <DrawerTitle className="text-white">Course Management</DrawerTitle>
                     <DrawerDescription className="sr-only">Main navigation</DrawerDescription>
                 </DrawerHeader>
                 <div className="px-4">

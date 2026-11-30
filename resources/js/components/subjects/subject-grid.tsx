@@ -1,19 +1,19 @@
-import { Link } from '@inertiajs/react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, Grid } from '@rax-ds/ui';
+import { Grid } from '@rax-ds/ui';
 
+import { BannerCard, CardCounts } from '@/components/banner-card';
 import { EmptyState } from '@/components/empty-state';
+import { PersonLine } from '@/components/person-line';
+import { courseNumber } from '@/lib/course-number';
 import type { Subject } from '@/types/models';
 
 type SubjectGridProps = {
     subjects: Subject[];
     showUrl: (subjectId: number) => string;
-    /** Who to show on the card: the batch for a teacher, the teacher for a student. */
-    owner: (subject: Subject) => string;
     showSemester?: boolean;
     empty: string;
 };
 
-export function SubjectGrid({ subjects, showUrl, owner, showSemester, empty }: SubjectGridProps) {
+export function SubjectGrid({ subjects, showUrl, showSemester, empty }: SubjectGridProps) {
     if (subjects.length === 0) {
         return <EmptyState>{empty}</EmptyState>;
     }
@@ -21,23 +21,25 @@ export function SubjectGrid({ subjects, showUrl, owner, showSemester, empty }: S
     return (
         <Grid columns={{ base: 1, sm: 2, lg: 3 }}>
             {subjects.map(subject => (
-                <Link key={subject.id} href={showUrl(subject.id)} className="rounded-xl">
-                    <Card className="h-full gap-4 transition-colors hover:border-foreground">
-                        <CardHeader>
-                            <CardDescription>{subject.code}</CardDescription>
-                            <CardTitle>{subject.title}</CardTitle>
-                        </CardHeader>
-                        <CardContent className="mt-auto flex flex-col gap-1 text-sm text-muted-foreground">
-                            <span>
-                                {owner(subject)}
-                                {showSemester && ` · ${subject.semester}`}
-                            </span>
-                            <span>
-                                {subject.lectures_count} lectures · {subject.assignments_count} assignments
-                            </span>
-                        </CardContent>
-                    </Card>
-                </Link>
+                <BannerCard
+                    key={subject.id}
+                    id={subject.id}
+                    href={showUrl(subject.id)}
+                    title={subject.title}
+                    subtitle={subject.code}
+                    mark={courseNumber(subject.code)}
+                >
+                    <PersonLine
+                        name={subject.teacher_name}
+                        detail={showSemester ? `${subject.batch_name} · ${subject.semester}` : subject.batch_name}
+                    />
+                    <CardCounts
+                        counts={[
+                            { label: 'lectures', value: subject.lectures_count },
+                            { label: 'assignments', value: subject.assignments_count },
+                        ]}
+                    />
+                </BannerCard>
             ))}
         </Grid>
     );

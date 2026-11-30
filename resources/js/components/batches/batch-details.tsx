@@ -46,6 +46,7 @@ export function BatchDetails({
         <>
             <PageHeader
                 title={batch.name}
+                bannerId={batch.id}
                 description={`${students.meta.total} students, created by ${batch.creator_name}`}
                 parents={[{ label: 'Batches', href: indexUrl }]}
                 actions={

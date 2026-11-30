@@ -44,3 +44,6 @@ Choices made where `docs/SPEC.md` was silent. One line each: decision, then reas
 - The admin sees the reject reason under the status in the user list: a stored reason nobody can read would be useless.
 - The 72 limit counts characters, as the spec says; a password with non-English letters can pass 72 bytes earlier, and bcrypt then ignores the rest.
 - `AdminSeeder` stops when `ADMIN_EMAIL` or `ADMIN_PASSWORD` is missing: the database no longer rejects an empty email, and an admin without one could not log in.
+- Every color is a Rax DS token; no token is added or overridden. Rax DS has no success color, so active and submitted use the info color and graded uses the secondary color.
+- Subjects, batches, lectures, assignments, submissions and reports are cards; tables are only for user and student lists (users, batch students, skipped rows of the import).
+- The color of a subject or batch card comes from its id, so it stays the same on every page without a new column.

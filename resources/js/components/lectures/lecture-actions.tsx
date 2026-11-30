@@ -19,7 +19,7 @@ export function LectureActions({ lecture }: { lecture: Lecture }) {
         });
 
     return (
-        <div className="flex justify-end gap-2">
+        <div className="flex flex-wrap gap-2">
             <Button asChild variant="surface" size="xs">
                 <a href={download.url(lecture.id)}>Download</a>
             </Button>

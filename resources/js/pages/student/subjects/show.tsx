@@ -1,7 +1,7 @@
 import { Button } from '@rax-ds/ui';
 
-import { StudentAssignmentTable } from '@/components/assignments/student-assignment-table';
-import { LectureTable } from '@/components/lectures/lecture-table';
+import { StudentAssignmentCards } from '@/components/assignments/student-assignment-cards';
+import { LectureCards } from '@/components/lectures/lecture-cards';
 import { PageHeader } from '@/components/page-header';
 import { SectionHeader } from '@/components/section-header';
 import { download } from '@/routes/student/lectures';
@@ -19,18 +19,19 @@ export default function SubjectsShow({ subject, lectures, assignments }: Subject
         <>
             <PageHeader
                 title={`${subject.code}: ${subject.title}`}
+                bannerId={subject.id}
                 description={`${subject.teacher_name} · ${subject.semester}`}
                 parents={[{ label: 'Subjects', href: index.url() }]}
             />
 
             <section className="flex flex-col gap-4">
                 <SectionHeader title="Assignments" />
-                <StudentAssignmentTable assignments={assignments} />
+                <StudentAssignmentCards assignments={assignments} empty="No assignments yet." />
             </section>
 
             <section className="flex flex-col gap-4">
                 <SectionHeader title="Lectures" />
-                <LectureTable
+                <LectureCards
                     lectures={lectures}
                     actions={lecture => (
                         <Button asChild variant="surface" size="xs">

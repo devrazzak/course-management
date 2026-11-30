@@ -17,7 +17,7 @@ export function SemesterSelect({ semesters, semester, indexUrl }: SemesterSelect
     return (
         <OptionSelect
             size="sm"
-            className="w-48"
+            className="w-48 bg-card"
             aria-label="Semester"
             options={semesters}
             value={semester}

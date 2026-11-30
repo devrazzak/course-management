@@ -17,12 +17,7 @@ export default function SubjectsIndex({ semesters, semester, subjects }: Subject
                 title="Subjects"
                 actions={<SemesterSelect semesters={semesters} semester={semester} indexUrl={index.url} />}
             />
-            <SubjectGrid
-                subjects={subjects}
-                showUrl={id => show.url(id)}
-                owner={subject => subject.teacher_name}
-                empty="Your batch has no subjects yet."
-            />
+            <SubjectGrid subjects={subjects} showUrl={id => show.url(id)} empty="Your batch has no subjects yet." />
         </>
     );
 }

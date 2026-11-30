@@ -23,7 +23,7 @@ export function DataTable<T>({ columns, rows, rowKey, empty }: DataTableProps<T>
     }
 
     return (
-        <Table>
+        <Table className="bg-card">
             <TableHeader>
                 <TableRow>
                     {columns.map(column => (

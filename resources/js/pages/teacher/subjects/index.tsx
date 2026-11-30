@@ -33,7 +33,6 @@ export default function SubjectsIndex({ semesters, semester, subjects }: Subject
             <SubjectGrid
                 subjects={subjects}
                 showUrl={id => show.url(id)}
-                owner={subject => subject.batch_name}
                 empty="You have no active subjects. Create your first subject."
             />
         </>

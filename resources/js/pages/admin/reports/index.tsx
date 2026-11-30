@@ -1,6 +1,6 @@
 import { Button } from '@rax-ds/ui';
 
-import { DataTable, type Column } from '@/components/data-table';
+import { ReportGrid } from '@/components/admin/report-grid';
 import { PageHeader } from '@/components/page-header';
 import { SemesterSelect } from '@/components/subjects/semester-select';
 import { exportMethod, index } from '@/routes/admin/reports';
@@ -11,17 +11,6 @@ type ReportsIndexProps = {
     semester: string | null;
     subjects: SubjectReport[];
 };
-
-const columns: Column<SubjectReport>[] = [
-    { header: 'Code', cell: subject => subject.code },
-    { header: 'Title', cell: subject => <span className="font-medium">{subject.title}</span> },
-    { header: 'Batch', cell: subject => subject.batch_name },
-    { header: 'Teacher', cell: subject => subject.teacher_name },
-    { header: 'Lectures', cell: subject => subject.lectures_count },
-    { header: 'Assignments', cell: subject => subject.assignments_count },
-    { header: 'Submissions', cell: subject => subject.submissions_count },
-    { header: 'Graded', cell: subject => subject.graded_count },
-];
 
 export default function ReportsIndex({ semesters, semester, subjects }: ReportsIndexProps) {
     return (
@@ -40,7 +29,7 @@ export default function ReportsIndex({ semesters, semester, subjects }: ReportsI
                     )
                 }
             />
-            <DataTable columns={columns} rows={subjects} rowKey={subject => subject.id} empty="No subjects yet." />
+            <ReportGrid subjects={subjects} />
         </>
     );
 }

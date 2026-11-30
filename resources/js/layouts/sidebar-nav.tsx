@@ -21,8 +21,8 @@ export function SidebarNav({ role, onNavigate }: SidebarNavProps) {
                         onClick={onNavigate}
                         aria-current={isCurrent ? 'page' : undefined}
                         className={cn(
-                            'rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground',
-                            isCurrent && 'bg-muted text-foreground',
+                            'rounded-md px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-white/10',
+                            isCurrent && 'bg-primary text-primary-foreground hover:bg-primary',
                         )}
                     >
                         {item.label}

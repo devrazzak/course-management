@@ -1,8 +1,9 @@
-import { Link } from '@inertiajs/react';
-import { Button } from '@rax-ds/ui';
+import { Grid } from '@rax-ds/ui';
 
-import { DataTable, type Column } from '@/components/data-table';
+import { BannerCard, CardCounts } from '@/components/banner-card';
+import { EmptyState } from '@/components/empty-state';
 import { Pagination } from '@/components/pagination';
+import { PersonLine } from '@/components/person-line';
 import type { Batch, Paginated } from '@/types/models';
 
 type BatchListProps = {
@@ -12,25 +13,31 @@ type BatchListProps = {
 };
 
 export function BatchList({ batches, showUrl, empty }: BatchListProps) {
-    const columns: Column<Batch>[] = [
-        { header: 'Batch', cell: batch => <span className="font-medium">{batch.name}</span> },
-        { header: 'Students', cell: batch => batch.students_count },
-        { header: 'Subjects', cell: batch => batch.subjects_count },
-        { header: 'Created by', cell: batch => batch.creator_name },
-        {
-            header: 'Actions',
-            align: 'right',
-            cell: batch => (
-                <Button asChild variant="surface" size="xs">
-                    <Link href={showUrl(batch.id)}>View students</Link>
-                </Button>
-            ),
-        },
-    ];
+    if (batches.data.length === 0) {
+        return <EmptyState>{empty}</EmptyState>;
+    }
 
     return (
         <>
-            <DataTable columns={columns} rows={batches.data} rowKey={batch => batch.id} empty={empty} />
+            <Grid columns={{ base: 1, sm: 2, lg: 3 }}>
+                {batches.data.map(batch => (
+                    <BannerCard
+                        key={batch.id}
+                        id={batch.id}
+                        href={showUrl(batch.id)}
+                        title={batch.name}
+                        mark={batch.name.split('-').at(-1) ?? ''}
+                    >
+                        <PersonLine name={batch.creator_name} detail="Created this batch" />
+                        <CardCounts
+                            counts={[
+                                { label: 'students', value: batch.students_count },
+                                { label: 'subjects', value: batch.subjects_count },
+                            ]}
+                        />
+                    </BannerCard>
+                ))}
+            </Grid>
             <Pagination links={batches.links} meta={batches.meta} />
         </>
     );

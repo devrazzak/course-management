@@ -1,9 +1,9 @@
 import { Link } from '@inertiajs/react';
 import { Alert, AlertTitle, Button } from '@rax-ds/ui';
 
-import { AssignmentTable } from '@/components/assignments/assignment-table';
+import { AssignmentCards } from '@/components/assignments/assignment-cards';
 import { LectureActions } from '@/components/lectures/lecture-actions';
-import { LectureTable } from '@/components/lectures/lecture-table';
+import { LectureCards } from '@/components/lectures/lecture-cards';
 import { PageHeader } from '@/components/page-header';
 import { SectionHeader } from '@/components/section-header';
 import { ArchiveButton } from '@/components/subjects/archive-button';
@@ -23,6 +23,7 @@ export default function SubjectsShow({ subject, lectures, assignments }: Subject
         <>
             <PageHeader
                 title={`${subject.code}: ${subject.title}`}
+                bannerId={subject.id}
                 description={`${subject.batch_name} · ${subject.semester}`}
                 parents={[{ label: 'Subjects', href: index.url() }]}
                 actions={
@@ -49,7 +50,7 @@ export default function SubjectsShow({ subject, lectures, assignments }: Subject
                         </Button>
                     }
                 />
-                <LectureTable
+                <LectureCards
                     lectures={lectures}
                     actions={lecture => <LectureActions lecture={lecture} />}
                     empty="No lectures yet. Upload the first one."
@@ -65,7 +66,7 @@ export default function SubjectsShow({ subject, lectures, assignments }: Subject
                         </Button>
                     }
                 />
-                <AssignmentTable assignments={assignments} />
+                <AssignmentCards assignments={assignments} empty="No assignments yet. Create the first one." />
             </section>
         </>
     );

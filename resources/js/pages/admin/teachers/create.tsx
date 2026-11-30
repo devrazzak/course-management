@@ -1,7 +1,8 @@
-import { Link, useForm } from '@inertiajs/react';
-import { Button, FieldGroup } from '@rax-ds/ui';
+import { useForm } from '@inertiajs/react';
+import { FieldGroup } from '@rax-ds/ui';
 import type { FormEvent } from 'react';
 
+import { FormActions } from '@/components/form/form-actions';
 import { TextField } from '@/components/form/text-field';
 import { PageHeader } from '@/components/page-header';
 import { store } from '@/routes/admin/teachers';
@@ -54,14 +55,7 @@ export default function TeachersCreate() {
                         onValueChange={value => form.setData('designation', value)}
                         error={form.errors.designation}
                     />
-                    <div className="flex gap-2">
-                        <Button type="submit" size="sm" loading={form.processing}>
-                            Add teacher
-                        </Button>
-                        <Button asChild variant="surface" size="sm">
-                            <Link href={index()}>Cancel</Link>
-                        </Button>
-                    </div>
+                    <FormActions submitLabel="Add teacher" processing={form.processing} cancelUrl={index.url()} />
                 </FieldGroup>
             </form>
         </>

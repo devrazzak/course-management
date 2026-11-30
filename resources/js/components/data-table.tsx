@@ -1,6 +1,8 @@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@rax-ds/ui';
 import type { ReactNode } from 'react';
 
+import { EmptyState } from '@/components/empty-state';
+
 export type Column<T> = {
     header: string;
     cell: (row: T) => ReactNode;
@@ -17,11 +19,7 @@ type DataTableProps<T> = {
 
 export function DataTable<T>({ columns, rows, rowKey, empty }: DataTableProps<T>) {
     if (rows.length === 0) {
-        return (
-            <p className="rounded-md border border-dashed border-border px-4 py-10 text-center text-sm text-muted-foreground">
-                {empty}
-            </p>
-        );
+        return <EmptyState>{empty}</EmptyState>;
     }
 
     return (

@@ -30,3 +30,5 @@ Choices made where `docs/SPEC.md` was silent. One line each: decision, then reas
 - Empty batches can be deleted by the admin or by the teacher who created them; renaming is not offered because the spec does not mention it.
 - A teacher may choose any batch when creating a subject: batches are shared, and otherwise two teachers could never teach the same batch.
 - Batch pages of the admin and the teacher are separate controllers and pages that share React components, as the controllers must be split by role.
+- The batch of a subject cannot be changed after creation: its submissions belong to the students of that batch.
+- An unknown semester in the URL falls back to the latest semester instead of an error.

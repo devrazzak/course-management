@@ -1,0 +1,87 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\Subject;
+use App\Models\User;
+use App\Support\Semester;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
+
+class SubjectService
+{
+    /**
+     * @return array{semesters: array<int, Semester>, semester: ?Semester, subjects: Collection<int, Subject>}
+     */
+    public function listForTeacher(User $teacher, ?string $semesterKey): array
+    {
+        return $this->listBySemester(
+            Subject::query()->whereBelongsTo($teacher, 'teacher')->active(),
+            $semesterKey,
+        );
+    }
+
+    /**
+     * @return Collection<int, Subject>
+     */
+    public function archivedOfTeacher(User $teacher): Collection
+    {
+        return $teacher->subjects()
+            ->where('is_archived', true)
+            ->withDetails()
+            ->latestSemesterFirst()
+            ->orderBy('code')
+            ->get();
+    }
+
+    /**
+     * @param  array{batch_id: int, code: string, title: string, term: string, year: int}  $data
+     */
+    public function create(User $teacher, array $data): Subject
+    {
+        return $teacher->subjects()->create($data);
+    }
+
+    /**
+     * @param  array{code: string, title: string, term: string, year: int}  $data
+     */
+    public function update(Subject $subject, array $data): void
+    {
+        $subject->update($data);
+    }
+
+    public function setArchived(Subject $subject, bool $isArchived): void
+    {
+        $subject->update(['is_archived' => $isArchived]);
+    }
+
+    /**
+     * The subjects of one semester: the asked one, or the latest that has subjects.
+     *
+     * @param  Builder<Subject>  $subjects
+     * @return array{semesters: array<int, Semester>, semester: ?Semester, subjects: Collection<int, Subject>}
+     */
+    private function listBySemester(Builder $subjects, ?string $semesterKey): array
+    {
+        $semesters = $subjects->clone()
+            ->select(['term', 'year'])
+            ->distinct()
+            ->latestSemesterFirst()
+            ->get()
+            ->map(fn (Subject $subject): Semester => $subject->semester);
+
+        $semester = $semesters->first(fn (Semester $item): bool => $item->key() === $semesterKey)
+            ?? $semesters->first();
+
+        return [
+            'semesters' => $semesters->all(),
+            'semester' => $semester,
+            'subjects' => $subjects
+                ->where('term', $semester?->term)
+                ->where('year', $semester?->year)
+                ->withDetails()
+                ->orderBy('code')
+                ->get(),
+        ];
+    }
+}

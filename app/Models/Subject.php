@@ -3,10 +3,12 @@
 namespace App\Models;
 
 use App\Enums\Term;
+use App\Support\Semester;
 use Database\Factories\SubjectFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -42,11 +44,28 @@ class Subject extends Model
         return $this->hasMany(Assignment::class);
     }
 
+    /** @return Attribute<Semester, never> */
+    protected function semester(): Attribute
+    {
+        return Attribute::get(fn (): Semester => new Semester($this->term, $this->year));
+    }
+
     /** @param Builder<self> $query */
     #[Scope]
     protected function active(Builder $query): void
     {
         $query->where('is_archived', false);
+    }
+
+    /**
+     * What the subject lists show.
+     *
+     * @param  Builder<self>  $query
+     */
+    #[Scope]
+    protected function withDetails(Builder $query): void
+    {
+        $query->with(['batch', 'teacher'])->withCount(['lectures', 'assignments']);
     }
 
     /**

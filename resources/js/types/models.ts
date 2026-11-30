@@ -45,3 +45,17 @@ export type Student = {
     university_id: string;
     status: UserStatus;
 };
+
+export type Subject = {
+    id: number;
+    code: string;
+    title: string;
+    term: string;
+    year: number;
+    semester: string;
+    is_archived: boolean;
+    batch_name: string;
+    teacher_name: string;
+    lectures_count?: number;
+    assignments_count?: number;
+};

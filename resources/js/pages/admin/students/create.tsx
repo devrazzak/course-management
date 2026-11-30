@@ -1,7 +1,8 @@
-import { Link, useForm } from '@inertiajs/react';
-import { Button, FieldGroup } from '@rax-ds/ui';
+import { useForm } from '@inertiajs/react';
+import { FieldGroup } from '@rax-ds/ui';
 import type { FormEvent } from 'react';
 
+import { FormActions } from '@/components/form/form-actions';
 import { SelectField } from '@/components/form/select-field';
 import { TextField } from '@/components/form/text-field';
 import { PageHeader } from '@/components/page-header';
@@ -57,14 +58,7 @@ export default function StudentsCreate({ batches }: { batches: Option[] }) {
                         onValueChange={value => form.setData('batch_id', value)}
                         error={form.errors.batch_id}
                     />
-                    <div className="flex gap-2">
-                        <Button type="submit" size="sm" loading={form.processing}>
-                            Add student
-                        </Button>
-                        <Button asChild variant="surface" size="sm">
-                            <Link href={index()}>Cancel</Link>
-                        </Button>
-                    </div>
+                    <FormActions submitLabel="Add student" processing={form.processing} cancelUrl={index.url()} />
                 </FieldGroup>
             </form>
         </>

@@ -1,9 +1,8 @@
-import { Button } from '@rax-ds/ui';
-import { useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { BannerHeader } from '@/components/banner-header';
 import type { BannerStat } from '@/components/banner-stats';
-import { ConfirmDialog, type Confirmation } from '@/components/confirm-dialog';
+import { DeleteBatchButton } from '@/components/batches/delete-batch-button';
 import type { Batch, Paginated, Student } from '@/types/models';
 import type { RouteDefinition } from '@/wayfinder';
 
@@ -28,17 +27,6 @@ export function BatchDetails({
     stats,
     children,
 }: BatchDetailsProps & BatchDetailsExtras) {
-    const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
-
-    const confirmDelete = () =>
-        setConfirmation({
-            title: `Delete ${batch.name}?`,
-            description: 'The batch has no students or subjects.',
-            confirmLabel: 'Delete',
-            action: destroy,
-            destructive: true,
-        });
-
     return (
         <>
             <BannerHeader
@@ -49,16 +37,9 @@ export function BatchDetails({
                 detail="Created this batch"
                 stats={stats}
                 parents={[{ label: 'Batches', href: indexUrl }]}
-                actions={
-                    canDelete && (
-                        <Button variant="destructive" size="sm" onClick={confirmDelete}>
-                            Delete batch
-                        </Button>
-                    )
-                }
+                actions={<DeleteBatchButton batch={batch} canDelete={canDelete} destroy={destroy} />}
             />
             {children}
-            <ConfirmDialog confirmation={confirmation} onClose={() => setConfirmation(null)} />
         </>
     );
 }

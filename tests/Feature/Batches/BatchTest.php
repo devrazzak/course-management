@@ -126,6 +126,22 @@ class BatchTest extends TestCase
         $this->delete(route('admin.batches.destroy', $withSubject))->assertForbidden();
     }
 
+    public function test_a_teacher_cannot_delete_an_own_batch_with_students_or_any_subject(): void
+    {
+        $teacher = User::factory()->teacher()->create();
+        [$withStudent, $withArchived, $withOthers] = Batch::factory()->for($teacher, 'creator')->count(3)->create();
+        User::factory()->for($withStudent)->create();
+        Subject::factory()->for($withArchived)->for($teacher, 'teacher')->archived()->create();
+        Subject::factory()->for($withOthers)->create();
+
+        foreach ([$withStudent, $withArchived, $withOthers] as $batch) {
+            $this->actingAs($teacher)->get(route('teacher.batches.show', $batch))
+                ->assertInertia(fn ($page) => $page->where('canDelete', false));
+            $this->delete(route('teacher.batches.destroy', $batch))->assertForbidden();
+            $this->assertModelExists($batch);
+        }
+    }
+
     public function test_a_teacher_cannot_delete_a_batch_created_by_someone_else(): void
     {
         $this->actingAs(User::factory()->teacher()->create())

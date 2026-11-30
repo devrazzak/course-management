@@ -1,0 +1,7 @@
+pnpm-lock.yaml
+public
+vendor
+resources/js/actions
+resources/js/routes
+resources/js/wayfinder
+composer.json

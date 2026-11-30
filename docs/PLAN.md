@@ -5,7 +5,7 @@ Work on the next unchecked step only. After each step: run the checks from `CLAU
 - [x] 1. Create the Laravel project
 - [x] 2. Install Inertia, React, TypeScript and Rax DS; root template, `app.tsx`, welcome page
 - [x] 3. Verify: `pnpm typecheck` passes and the welcome page shows the Rax DS button; switch `.env` to MySQL and set `APP_NAME="Course Management"`, `APP_TIMEZONE=Asia/Dhaka`
-- [ ] 4. Code quality: Prettier (+ import sort and Tailwind plugins), ESLint (TS, React, hooks), Pint, `.editorconfig`, scripts `format`, `lint`
+- [x] 4. Code quality: Prettier (+ import sort and Tailwind plugins), ESLint (TS, React, hooks), Pint, `.editorconfig`, scripts `format`, `lint`
 - [ ] 5. `config/course.php`, enums, migrations, models (relationships, casts, `is_late`), factories, seeder (admin from `.env`, demo teacher, batch, students, subject)
 - [ ] 6. Auth: login (email or ID), logout, change default password, teacher registration; `EnsureUserHasRole`, `EnsurePasswordIsChanged`; shared props (`auth.user`, `flash`); auth pages and layout; tests
 - [ ] 7. App layout with role-based sidebar, flash toasts, page header; typed route helper (Laravel Wayfinder) so React never hardcodes URLs

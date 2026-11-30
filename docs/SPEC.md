@@ -38,6 +38,7 @@ All tables also have Laravel `created_at` / `updated_at`.
 | batch_id | FK batches null | students only |
 | status | enum `pending`, `active`, `rejected`, `disabled` | `UserStatus` |
 | must_change_password | boolean, default false | true while the default password is in use |
+| reject_reason | varchar(255) null | set when an admin rejects a teacher |
 
 ### batches
 | Column | Type | Notes |
@@ -109,7 +110,7 @@ Foreign keys use `restrictOnDelete()`; records with history are archived or disa
 - Accounts created by the admin (single or CSV) get the **university ID as the default password** and `must_change_password = true`. Admin password reset does the same.
 - While `must_change_password` is true, every page redirects to the change-password page. Saving a new password sets it to false.
 - Teacher self-registration: name, email, university ID, designation, password → status `pending`, `must_change_password = false`.
-- Admin approves (→ `active`) or rejects (→ `rejected`) pending teachers.
+- Admin approves (→ `active`) or rejects (→ `rejected`, with a required reason saved in `reject_reason`) pending teachers. The reason is not shown at login.
 - Users are never deleted, only disabled.
 
 ### CSV student import
@@ -132,7 +133,7 @@ Foreign keys use `restrictOnDelete()`; records with history are archived or disa
 
 ### Assignments and submissions
 - Teacher creates an assignment with title, instructions, optional attachment, deadline, total marks and the late rule.
-- **Extend deadline**: the teacher sets a new `due_at`; it must be later than the current one. Only `due_at` changes.
+- **Extend deadline**: the teacher sets a new `due_at`; it must be later than the current one. Only `due_at` changes. The normal edit form has no deadline field, so this is the only way to change it.
 - An assignment is "closed" when `now > due_at` and `allow_late` is false. There is no closed column.
 - An assignment with submissions cannot be deleted.
 - A student can submit when: the subject belongs to their batch, the subject is not archived, the submission is not graded, and either `now <= due_at` or `allow_late` is true.
@@ -143,6 +144,18 @@ Foreign keys use `restrictOnDelete()`; records with history are archived or disa
 - Marks between 0 and `total_marks`, up to 2 decimals; feedback optional; sets `graded_at`.
 - Graded submissions cannot be replaced by the student.
 
+### Input rules
+These match the Input Controls section of the report. Maximum lengths not listed here are the column sizes.
+
+- New password: 8–72 characters (bcrypt ignores the bytes after 72), confirmed, different from the university ID. Changing it from the profile also needs the current password.
+- University ID: letters, digits and hyphen only, so it can never look like an email at login.
+- Designation is required for teachers.
+- Year: from 2000 to next year. Lecture number: 1–999.
+- Total marks: whole number 1–999 (`marks` is `decimal(5,2)`), and not below marks already given for the assignment.
+- Deadline: in the future when the assignment is created.
+- Editing a lecture: a new file is optional.
+- Text limits: lecture description and feedback 2,000 characters, assignment description 5,000, search 100.
+
 ### Uploads (limits in `config/course.php`)
 | File | Types | Max |
 | --- | --- | --- |
@@ -150,6 +163,8 @@ Foreign keys use `restrictOnDelete()`; records with history are archived or disa
 | Assignment attachment | pdf, doc, docx | 10 MB |
 | Submission | pdf, doc, docx, zip | 10 MB |
 | Student CSV | csv, txt | 2 MB |
+
+PHP must allow these sizes on every server: `upload_max_filesize` at least 25M and `post_max_size` at least 30M (the PHP defaults are 2M and 8M).
 
 Stored on the private `local` disk under `lectures/{subject_id}/`, `assignments/{assignment_id}/`, `submissions/{assignment_id}/`.
 

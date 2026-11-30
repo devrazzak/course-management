@@ -74,7 +74,7 @@ function UserName({ user }: { user: User }) {
     return (
         <div className="flex flex-col">
             <span className="font-medium">{user.name}</span>
-            <span className="text-muted-foreground">{user.email}</span>
+            <span className="text-muted-foreground">{user.email ?? '–'}</span>
         </div>
     );
 }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Enums\UserRole;
 use App\Models\Batch;
 use App\Rules\AccountRules;
 use Illuminate\Foundation\Http\FormRequest;
@@ -15,7 +16,7 @@ class StoreStudentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            ...AccountRules::identity(),
+            ...AccountRules::identity(UserRole::Student),
             'batch_id' => ['required', Rule::exists(Batch::class, 'id')],
         ];
     }

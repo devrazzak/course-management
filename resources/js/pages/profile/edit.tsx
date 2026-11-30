@@ -3,7 +3,7 @@ import { PasswordForm } from '@/components/profile/password-form';
 import { ProfileForm } from '@/components/profile/profile-form';
 
 type ProfileEditProps = {
-    profile: { name: string; email: string };
+    profile: { name: string; email: string | null };
 };
 
 export default function ProfileEdit({ profile }: ProfileEditProps) {

@@ -42,6 +42,11 @@ class RegisterTeacherTest extends TestCase
             ->assertSessionHasErrors(['email', 'university_id']);
     }
 
+    public function test_the_email_is_required(): void
+    {
+        $this->post(route('register.store'), [...$this->payload(), 'email' => ''])->assertSessionHasErrors('email');
+    }
+
     public function test_the_password_rules_apply(): void
     {
         $register = fn (string $password) => $this->post(route('register.store'), [

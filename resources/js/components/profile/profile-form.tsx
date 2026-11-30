@@ -1,12 +1,13 @@
-import { useForm } from '@inertiajs/react';
+import { useForm, usePage } from '@inertiajs/react';
 import { Button, Card, CardContent, CardHeader, CardTitle, FieldGroup } from '@rax-ds/ui';
 import type { FormEvent } from 'react';
 
 import { TextField } from '@/components/form/text-field';
 import { update } from '@/routes/profile';
 
-export function ProfileForm({ profile }: { profile: { name: string; email: string } }) {
-    const form = useForm(profile);
+export function ProfileForm({ profile }: { profile: { name: string; email: string | null } }) {
+    const { user } = usePage().props.auth;
+    const form = useForm({ name: profile.name, email: profile.email ?? '' });
 
     const submit = (event: FormEvent) => {
         event.preventDefault();
@@ -31,7 +32,7 @@ export function ProfileForm({ profile }: { profile: { name: string; email: strin
                         />
                         <TextField
                             id="email"
-                            label="Email"
+                            label={user?.role === 'student' ? 'Email (optional)' : 'Email'}
                             type="email"
                             autoComplete="email"
                             value={form.data.email}

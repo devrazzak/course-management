@@ -20,7 +20,7 @@ type BatchDetailsRoutes = { indexUrl: string; destroy: RouteDefinition<'delete'>
 const columns: Column<Student>[] = [
     { header: 'University ID', cell: student => student.university_id },
     { header: 'Name', cell: student => <span className="font-medium">{student.name}</span> },
-    { header: 'Email', cell: student => student.email },
+    { header: 'Email', cell: student => student.email ?? '–' },
     { header: 'Status', cell: student => <UserStatusBadge status={student.status} /> },
 ];
 

@@ -48,7 +48,7 @@ class AuthService
     }
 
     /**
-     * @param  array{name: string, email: string}  $data
+     * @param  array{name: string, email?: ?string}  $data
      */
     public function updateProfile(User $user, array $data): void
     {

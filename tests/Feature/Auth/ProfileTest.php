@@ -43,6 +43,27 @@ class ProfileTest extends TestCase
             ->assertSessionHasErrors('email');
     }
 
+    public function test_a_student_can_remove_their_email(): void
+    {
+        User::factory()->student()->create(['email' => null]);
+        $student = User::factory()->student()->create();
+
+        $this->actingAs($student)->put(route('profile.update'), ['name' => 'Name', 'email' => ''])
+            ->assertSessionHasNoErrors();
+
+        $this->assertNull($student->refresh()->email);
+        $this->get(route('profile.edit'))->assertInertia(fn ($page) => $page->where('profile.email', null));
+    }
+
+    public function test_the_email_of_an_admin_and_a_teacher_stays_required(): void
+    {
+        foreach (['admin', 'teacher'] as $role) {
+            $this->actingAs(User::factory()->{$role}()->create())
+                ->put(route('profile.update'), ['name' => 'Name', 'email' => ''])
+                ->assertSessionHasErrors('email');
+        }
+    }
+
     public function test_changing_the_password_needs_the_current_one(): void
     {
         $user = User::factory()->student()->create();

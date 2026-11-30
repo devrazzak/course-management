@@ -52,7 +52,7 @@ class StudentImportTest extends TestCase
             'Bad Email,2023100503,not-an-email',
             'Taken Email,2023100504,taken@course.test',
             'Taken ID,2023100001,new@course.test',
-            'Short Row,2023100505',
+            'Short Row',
             '',
             'Same ID In File,2023100501,again@course.test',
             'Good Two,2023100506,good2@course.test',
@@ -65,8 +65,32 @@ class StudentImportTest extends TestCase
         $this->assertSame(['The email field must be a valid email address.'], $result['skipped'][1]['reasons']);
         $this->assertSame(['The email has already been taken.'], $result['skipped'][2]['reasons']);
         $this->assertSame(['The university ID has already been taken.'], $result['skipped'][3]['reasons']);
-        $this->assertSame(['The email field is required.'], $result['skipped'][4]['reasons']);
+        $this->assertSame(['The university ID field is required.'], $result['skipped'][4]['reasons']);
         $this->assertSame(2, $this->batch->students()->count());
+    }
+
+    public function test_several_students_can_be_imported_without_an_email_column(): void
+    {
+        $this->import("name,university_id\nRahim Uddin,2023100501\nKarim Uddin,2023100502\n");
+
+        $this->assertSame(['added' => 2, 'skipped' => []], session('import_result'));
+        $this->assertSame([null, null], $this->batch->students()->pluck('email')->all());
+    }
+
+    public function test_the_email_is_optional_in_every_row(): void
+    {
+        $this->import(implode("\n", [
+            'name,university_id,email',
+            'Rahim Uddin,2023100501,',
+            'Karim Uddin,2023100502',
+            'Salma Akter,2023100503,salma@course.test',
+        ]));
+
+        $this->assertSame(['added' => 3, 'skipped' => []], session('import_result'));
+        $this->assertSame(
+            [null, null, 'salma@course.test'],
+            $this->batch->students()->orderBy('university_id')->pluck('email')->all(),
+        );
     }
 
     public function test_a_file_saved_by_excel_is_accepted(): void
@@ -89,6 +113,7 @@ class StudentImportTest extends TestCase
     {
         return [
             'wrong header' => ["id,name,email\n1,A,a@course.test"],
+            'missing ID column' => ["name,email\nA,a@course.test"],
             'no header' => ['Rahim,2023100501,rahim@course.test'],
             'not UTF-8' => ["name,university_id,email\nJos\xE9,2023100501,jose@course.test"],
         ];

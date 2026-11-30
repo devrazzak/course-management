@@ -45,7 +45,7 @@ export default function StudentsImport({ batches, limits, result }: StudentsImpo
                     <FileField
                         id="file"
                         label="CSV file"
-                        hint="The first line must be name,university_id,email."
+                        hint="The first line must be name,university_id or name,university_id,email."
                         limits={limits}
                         onFileChange={file => form.setData('file', file)}
                         error={form.errors.file}

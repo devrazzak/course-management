@@ -36,6 +36,25 @@ class LoginTest extends TestCase
         $this->assertAuthenticatedAs($user);
     }
 
+    public function test_a_student_without_an_email_logs_in_with_university_id(): void
+    {
+        $student = User::factory()->student()->create(['email' => null]);
+        User::factory()->student()->create(['email' => null]);
+
+        $this->post(route('login.store'), ['login' => $student->university_id, 'password' => 'password']);
+
+        $this->assertAuthenticatedAs($student);
+    }
+
+    public function test_an_empty_login_never_matches_a_user_without_an_email(): void
+    {
+        User::factory()->student()->create(['email' => null]);
+
+        $this->post(route('login.store'), ['login' => '', 'password' => 'password'])->assertSessionHasErrors('login');
+
+        $this->assertGuest();
+    }
+
     public function test_a_wrong_password_is_rejected(): void
     {
         $user = User::factory()->student()->create();

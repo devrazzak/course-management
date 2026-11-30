@@ -35,7 +35,7 @@ class UserService
     }
 
     /**
-     * @param  array{name: string, email: string, university_id: string, batch_id: int}  $data
+     * @param  array{name: string, email?: ?string, university_id: string, batch_id: int}  $data
      */
     public function createStudent(array $data): User
     {

@@ -14,7 +14,7 @@ type AdminDashboardProps = {
 
 const columns: Column<User>[] = [
     { header: 'Name', cell: user => <span className="font-medium">{user.name}</span> },
-    { header: 'Email', cell: user => user.email },
+    { header: 'Email', cell: user => user.email ?? '–' },
     { header: 'University ID', cell: user => user.university_id },
     { header: 'Designation', cell: user => user.designation },
     { header: 'Actions', align: 'right', cell: user => <UserRowActions user={user} batches={[]} /> },

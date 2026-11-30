@@ -2,6 +2,7 @@
 
 namespace App\Rules;
 
+use App\Enums\UserRole;
 use App\Models\User;
 use Illuminate\Validation\Rule;
 
@@ -11,13 +12,28 @@ class AccountRules
     /**
      * @return array<string, array<int, mixed>>
      */
-    public static function identity(): array
+    public static function identity(UserRole $role): array
     {
         return [
             'name' => ['required', 'string', 'max:100'],
-            'email' => ['required', 'email', 'max:100', Rule::unique(User::class)],
+            'email' => self::email($role),
             // Without "@" an ID can never be mistaken for an email at login
             'university_id' => ['required', 'string', 'max:20', 'regex:/^[A-Za-z0-9-]+$/D', Rule::unique(User::class)],
+        ];
+    }
+
+    /**
+     * Students log in with their university ID, so only they can do without an email.
+     *
+     * @return array<int, mixed>
+     */
+    public static function email(UserRole $role, ?User $user = null): array
+    {
+        return [
+            $role === UserRole::Student ? 'nullable' : 'required',
+            'email',
+            'max:100',
+            Rule::unique(User::class)->ignore($user),
         ];
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Auth;
 
+use App\Enums\UserRole;
 use App\Rules\AccountRules;
 use App\Rules\PasswordRules;
 use Illuminate\Foundation\Http\FormRequest;
@@ -14,7 +15,7 @@ class RegisterTeacherRequest extends FormRequest
     public function rules(): array
     {
         return [
-            ...AccountRules::identity(),
+            ...AccountRules::identity(UserRole::Teacher),
             'designation' => ['required', 'string', 'max:50'],
             'password' => [...PasswordRules::base(), 'different:university_id'],
         ];

@@ -2,9 +2,8 @@
 
 namespace App\Http\Requests\Auth;
 
-use App\Models\User;
+use App\Rules\AccountRules;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class UpdateProfileRequest extends FormRequest
 {
@@ -15,7 +14,7 @@ class UpdateProfileRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:100'],
-            'email' => ['required', 'email', 'max:100', Rule::unique(User::class)->ignore($this->user())],
+            'email' => AccountRules::email($this->user()->role, $this->user()),
         ];
     }
 }

@@ -2,13 +2,17 @@
 
 namespace App\Services;
 
+use App\Enums\UserRole;
 use App\Rules\AccountRules;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 
 class StudentImportService
 {
-    private const HEADER = ['name', 'university_id', 'email'];
+    private const HEADERS = [
+        ['name', 'university_id'],
+        ['name', 'university_id', 'email'],
+    ];
 
     public function __construct(private readonly UserService $userService) {}
 
@@ -29,7 +33,7 @@ class StudentImportService
         $skipped = [];
 
         foreach ($rows as $line => $row) {
-            $validator = Validator::make($row, AccountRules::identity());
+            $validator = Validator::make($row, AccountRules::identity(UserRole::Student));
 
             if ($validator->fails()) {
                 $skipped[] = [
@@ -50,7 +54,7 @@ class StudentImportService
     }
 
     /**
-     * @return array<int, array{name: string, university_id: string, email: string}> keyed by line number
+     * @return array<int, array{name: string, university_id: string, email: ?string}> keyed by line number
      */
     private function parse(string $csv): array
     {
@@ -62,9 +66,9 @@ class StudentImportService
         $lines = preg_split('/\R/', preg_replace('/^\xEF\xBB\xBF/', '', $csv));
         $header = array_map(strtolower(...), $this->fields(array_shift($lines)));
 
-        if ($header !== self::HEADER) {
+        if (! in_array($header, self::HEADERS, true)) {
             throw ValidationException::withMessages([
-                'file' => 'The first line must be: '.implode(',', self::HEADER),
+                'file' => 'The first line must be name,university_id or name,university_id,email.',
             ]);
         }
 
@@ -75,10 +79,10 @@ class StudentImportService
 
             if (implode('', $fields) !== '') {
                 // Line 1 is the header; missing columns become empty and extra ones are ignored
-                $rows[$index + 2] = array_combine(
-                    self::HEADER,
-                    array_slice(array_pad($fields, count(self::HEADER), ''), 0, count(self::HEADER)),
-                );
+                $row = array_combine($header, array_slice(array_pad($fields, count($header), ''), 0, count($header)));
+
+                // The unique index allows many nulls but only one empty string
+                $rows[$index + 2] = [...$row, 'email' => ($row['email'] ?? '') ?: null];
             }
         }
 

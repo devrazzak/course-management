@@ -14,7 +14,8 @@ export type Paginated<T> = {
 export type User = {
     id: number;
     name: string;
-    email: string;
+    /** Students may have no email. */
+    email: string | null;
     role: UserRole;
     university_id: string | null;
     designation: string | null;
@@ -43,7 +44,8 @@ export type Batch = {
 export type Student = {
     id: number;
     name: string;
-    email: string;
+    /** Students may have no email. */
+    email: string | null;
     university_id: string;
     status: UserStatus;
 };

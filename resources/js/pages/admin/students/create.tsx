@@ -36,7 +36,7 @@ export default function StudentsCreate({ batches }: { batches: Option[] }) {
                     />
                     <TextField
                         id="email"
-                        label="Email"
+                        label="Email (optional)"
                         type="email"
                         value={form.data.email}
                         onValueChange={value => form.setData('email', value)}

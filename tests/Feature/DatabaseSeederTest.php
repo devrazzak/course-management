@@ -7,9 +7,11 @@ use App\Models\Batch;
 use App\Models\Lecture;
 use App\Models\Submission;
 use App\Models\User;
+use Database\Seeders\AdminSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
+use RuntimeException;
 use Tests\TestCase;
 
 class DatabaseSeederTest extends TestCase
@@ -31,6 +33,15 @@ class DatabaseSeederTest extends TestCase
         foreach (Lecture::query()->pluck('file_path')->concat(Submission::query()->pluck('file_path')) as $path) {
             Storage::disk('local')->assertExists($path);
         }
+    }
+
+    public function test_the_admin_seeder_needs_an_email(): void
+    {
+        config(['course.admin.email' => null]);
+
+        $this->expectException(RuntimeException::class);
+
+        $this->seed(AdminSeeder::class);
     }
 
     public function test_the_demo_accounts_can_log_in(): void

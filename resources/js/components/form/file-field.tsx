@@ -24,6 +24,7 @@ export function FileField({ id, label, limits, onFileChange, error, hint, progre
                 id={id}
                 size="sm"
                 type="file"
+                className="pt-2 file:mr-3 file:font-medium"
                 accept={limits.extensions.map(extension => `.${extension}`).join(',')}
                 aria-invalid={!!error}
                 aria-describedby={`${id}-hint ${id}-error`}

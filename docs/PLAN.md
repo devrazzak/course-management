@@ -14,7 +14,7 @@ Work on the next unchecked step only. After each step: run the checks from `CLAU
 - [x] 10. Batches (teacher and admin): list, create, view students
 - [x] 11. Teacher subjects: list by semester, create, edit, archive; `SubjectPolicy`; tests
 - [x] 12. Teacher lectures: upload, edit, delete, private download; tests
-- [ ] 13. Teacher assignments: create, edit, delete without submissions, extend deadline; tests
+- [x] 13. Teacher assignments: create, edit, delete without submissions, extend deadline; tests
 - [ ] 14. Student: subjects by semester, lectures, assignments with status, submit/replace; deadline rules; tests
 - [ ] 15. Teacher submissions: list submitted/missing/late, download, grade with feedback; tests
 - [ ] 16. Dashboards for admin, teacher and student

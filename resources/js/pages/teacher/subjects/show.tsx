@@ -1,21 +1,24 @@
 import { Link } from '@inertiajs/react';
 import { Alert, AlertTitle, Button } from '@rax-ds/ui';
 
+import { AssignmentTable } from '@/components/assignments/assignment-table';
 import { LectureActions } from '@/components/lectures/lecture-actions';
 import { LectureTable } from '@/components/lectures/lecture-table';
 import { PageHeader } from '@/components/page-header';
 import { SectionHeader } from '@/components/section-header';
 import { ArchiveButton } from '@/components/subjects/archive-button';
 import { edit, index } from '@/routes/teacher/subjects';
+import { create as createAssignment } from '@/routes/teacher/subjects/assignments';
 import { create as createLecture } from '@/routes/teacher/subjects/lectures';
-import type { Lecture, Subject } from '@/types/models';
+import type { Assignment, Lecture, Subject } from '@/types/models';
 
 type SubjectsShowProps = {
     subject: Subject;
     lectures: Lecture[];
+    assignments: Assignment[];
 };
 
-export default function SubjectsShow({ subject, lectures }: SubjectsShowProps) {
+export default function SubjectsShow({ subject, lectures, assignments }: SubjectsShowProps) {
     return (
         <>
             <PageHeader
@@ -51,6 +54,18 @@ export default function SubjectsShow({ subject, lectures }: SubjectsShowProps) {
                     actions={lecture => <LectureActions lecture={lecture} />}
                     empty="No lectures yet. Upload the first one."
                 />
+            </section>
+
+            <section className="flex flex-col gap-4">
+                <SectionHeader
+                    title="Assignments"
+                    action={
+                        <Button asChild size="xs">
+                            <Link href={createAssignment(subject.id)}>Create assignment</Link>
+                        </Button>
+                    }
+                />
+                <AssignmentTable assignments={assignments} />
             </section>
         </>
     );

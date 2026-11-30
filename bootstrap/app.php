@@ -37,7 +37,7 @@ return Application::configure(basePath: dirname(__DIR__))
             $status = $response->getStatusCode();
 
             // Keep the debug page for server errors during development
-            if (! in_array($status, [403, 404, 500, 503]) || ($status === 500 && config('app.debug'))) {
+            if (! in_array($status, [403, 404, 413, 500, 503]) || ($status === 500 && config('app.debug'))) {
                 return $response;
             }
 

@@ -67,3 +67,16 @@ export type Lecture = {
     description: string | null;
     created_at: string;
 };
+
+export type Assignment = {
+    id: number;
+    title: string;
+    description: string | null;
+    has_attachment: boolean;
+    /** ISO date in the Dhaka zone. */
+    due_at: string;
+    total_marks: number;
+    allow_late: boolean;
+    is_closed: boolean;
+    submissions_count?: number;
+};

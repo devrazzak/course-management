@@ -20,7 +20,7 @@ Choices made where `docs/SPEC.md` was silent. One line each: decision, then reas
 - `serve` is off for the local disk: files are reachable only through controller routes.
 - Flash toasts are a fixed Rax DS `Alert`: Rax DS has no toast component, and this avoids another package.
 - The profile page (P1.4, in no plan step) was built with step 7; a user edits their name and email, while university ID, designation and batch stay with the admin.
-- 403, 404 and 503 (and 500 outside debug) render one Inertia error page instead of the Laravel default.
+- 403, 404, 413 and 503 (and 500 outside debug) render one Inertia error page instead of the Laravel default.
 - Status changes follow one path each (pending → active/rejected, active ↔ disabled); anything else is 403. A rejected teacher stays rejected, because the spec only allows reviewing pending teachers.
 - Admin accounts cannot be disabled or reset from the users page: the admin comes from the seeder, and this avoids locking everyone out.
 - Buttons are shown from `can` flags that the server computes with the policies, so React holds no authorization rules.
@@ -34,3 +34,7 @@ Choices made where `docs/SPEC.md` was silent. One line each: decision, then reas
 - An unknown semester in the URL falls back to the latest semester instead of an error.
 - Files are stored under random names and downloaded with a readable name built from the record, because the schema has no original file name.
 - Every lecture has exactly one file, as the schema has one `file_path`; several files can be uploaded as several lectures.
+- The deadline is not on the assignment edit form: the spec only allows extending it, which is its own action.
+- A new assignment needs a deadline in the future; an extended one only has to be later than the current one, as the spec says.
+- Total marks are 1 to 999 (marks are decimal(5,2)) and cannot be lowered below marks already given.
+- A question file can be replaced but not removed, to keep the form simple.

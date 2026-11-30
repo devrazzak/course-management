@@ -6,6 +6,7 @@ import { home } from '@/routes';
 const messages: Record<number, string> = {
     403: 'You do not have access to this page.',
     404: 'This page does not exist.',
+    413: 'The upload is larger than the server allows.',
     503: 'The site is being updated. Please try again soon.',
 };
 

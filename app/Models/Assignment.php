@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\DownloadName;
 use Database\Factories\AssignmentFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -32,6 +33,15 @@ class Assignment extends Model
     protected function isClosed(): Attribute
     {
         return Attribute::get(fn (): bool => ! $this->allow_late && $this->due_at->isPast());
+    }
+
+    /** @return Attribute<string, never> */
+    protected function attachmentName(): Attribute
+    {
+        return Attribute::get(fn (): string => DownloadName::make(
+            "{$this->subject->code} {$this->title}",
+            $this->attachment_path,
+        ));
     }
 
     /**

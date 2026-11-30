@@ -80,3 +80,26 @@ export type Assignment = {
     is_closed: boolean;
     submissions_count?: number;
 };
+
+export type SubmissionStatus = 'pending' | 'submitted' | 'late' | 'graded';
+
+export type Submission = {
+    id: number;
+    status: SubmissionStatus;
+    is_late: boolean;
+    submitted_at: string;
+    marks: number | null;
+    feedback: string | null;
+    graded_at: string | null;
+};
+
+/** An assignment in the list of one student. */
+export type StudentAssignment = {
+    id: number;
+    title: string;
+    due_at: string;
+    total_marks: number;
+    is_closed: boolean;
+    status: SubmissionStatus;
+    marks: number | null;
+};

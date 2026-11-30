@@ -4,7 +4,9 @@ namespace App\Services;
 
 use App\Models\Assignment;
 use App\Models\Subject;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 
@@ -18,6 +20,19 @@ class AssignmentService
     public function listForSubject(Subject $subject): Collection
     {
         return $subject->assignments()->withCount('submissions')->orderByDesc('due_at')->get();
+    }
+
+    /**
+     * Assignments that carry only the submission of this student.
+     *
+     * @return Collection<int, Assignment>
+     */
+    public function listForStudent(Subject $subject, User $student): Collection
+    {
+        return $subject->assignments()
+            ->with(['submissions' => fn (HasMany $query) => $query->whereBelongsTo($student, 'student')])
+            ->orderByDesc('due_at')
+            ->get();
     }
 
     /**

@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\Teacher\ArchivedSubjectController;
-use App\Http\Controllers\Teacher\AssignmentAttachmentController;
 use App\Http\Controllers\Teacher\AssignmentController;
 use App\Http\Controllers\Teacher\AssignmentDeadlineController;
 use App\Http\Controllers\Teacher\BatchController;
@@ -26,5 +25,5 @@ Route::get('lectures/{lecture}/download', [LectureController::class, 'download']
 Route::resource('subjects.assignments', AssignmentController::class)->shallow()->except('index');
 Route::patch('assignments/{assignment}/deadline', [AssignmentDeadlineController::class, 'update'])
     ->name('assignments.deadline.update');
-Route::get('assignments/{assignment}/attachment', [AssignmentAttachmentController::class, 'show'])
+Route::get('assignments/{assignment}/attachment', [AssignmentController::class, 'attachment'])
     ->name('assignments.attachment');

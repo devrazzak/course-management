@@ -38,3 +38,5 @@ Choices made where `docs/SPEC.md` was silent. One line each: decision, then reas
 - A new assignment needs a deadline in the future; an extended one only has to be later than the current one, as the spec says.
 - Total marks are 1 to 999 (marks are decimal(5,2)) and cannot be lowered below marks already given.
 - A question file can be replaced but not removed, to keep the form simple.
+- A closed or graded assignment answers a submission with a field error (the student can read why); only wrong batch, archived subject or wrong role is 403.
+- A student keeps no access to a subject after it is archived or after moving to another batch, including their own submission there (the spec allows "own batch, not archived" only).

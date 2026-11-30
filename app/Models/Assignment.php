@@ -26,7 +26,8 @@ class Assignment extends Model
     /** @return HasMany<Submission, $this> */
     public function submissions(): HasMany
     {
-        return $this->hasMany(Submission::class);
+        // Submissions need their assignment to know whether they are late
+        return $this->hasMany(Submission::class)->chaperone();
     }
 
     /** @return Attribute<bool, never> */

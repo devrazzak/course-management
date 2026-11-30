@@ -22,6 +22,17 @@ class SubjectService
     }
 
     /**
+     * @return array{semesters: array<int, Semester>, semester: ?Semester, subjects: Collection<int, Subject>}
+     */
+    public function listForStudent(User $student, ?string $semesterKey): array
+    {
+        return $this->listBySemester(
+            Subject::query()->where('batch_id', $student->batch_id)->active(),
+            $semesterKey,
+        );
+    }
+
+    /**
      * @return Collection<int, Subject>
      */
     public function archivedOfTeacher(User $teacher): Collection

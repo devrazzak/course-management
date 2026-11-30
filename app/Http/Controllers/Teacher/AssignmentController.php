@@ -14,8 +14,11 @@ use App\Services\AssignmentService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpFoundation\Response as HttpResponse;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class AssignmentController extends Controller
 {
@@ -87,5 +90,13 @@ class AssignmentController extends Controller
 
         return redirect()->route('teacher.subjects.show', $assignment->subject_id)
             ->with('success', 'Assignment deleted.');
+    }
+
+    public function attachment(Assignment $assignment): StreamedResponse
+    {
+        Gate::authorize('manage', $assignment);
+        abort_if($assignment->attachment_path === null, HttpResponse::HTTP_NOT_FOUND);
+
+        return Storage::disk('local')->download($assignment->attachment_path, $assignment->attachment_name);
     }
 }

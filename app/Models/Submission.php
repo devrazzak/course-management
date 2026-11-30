@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\SubmissionStatus;
+use App\Support\DownloadName;
 use Database\Factories\SubmissionFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -48,6 +49,15 @@ class Submission extends Model
             $this->is_late => SubmissionStatus::Late,
             default => SubmissionStatus::Submitted,
         });
+    }
+
+    /** @return Attribute<string, never> */
+    protected function downloadName(): Attribute
+    {
+        return Attribute::get(fn (): string => DownloadName::make(
+            "{$this->student->university_id} {$this->assignment->title}",
+            $this->file_path,
+        ));
     }
 
     /**

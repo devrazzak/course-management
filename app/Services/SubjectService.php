@@ -30,6 +30,22 @@ class SubjectService
     }
 
     /**
+     * Every subject of a semester, archived ones too, with its activity counts.
+     *
+     * @return array{semesters: array<int, Semester>, semester: ?Semester, subjects: Collection<int, Subject>}
+     */
+    public function listForReport(?string $semesterKey): array
+    {
+        return $this->listBySemester(
+            Subject::query()->withCount([
+                'submissions',
+                'submissions as graded_count' => fn (Builder $query) => $query->whereNotNull('graded_at'),
+            ]),
+            $semesterKey,
+        );
+    }
+
+    /**
      * @return Collection<int, Subject>
      */
     public function archivedOfTeacher(User $teacher): Collection

@@ -43,3 +43,5 @@ Choices made where `docs/SPEC.md` was silent. One line each: decision, then reas
 - The submission list shows active students of the batch plus anyone who submitted, so work of a moved or disabled student is never lost.
 - A teacher may change marks after grading: the spec only stops the student from replacing the file.
 - Dashboards show counts and one or two short lists (pending teachers; work to grade; pending assignments and recent marks), the simplest reading of P5.4.
+- The report (P6.7) shows activity counts per subject and no marks, because the admin may not view submissions; teachers have no report, as the spec lists reports under Admin only.
+- Form Requests on a record also check its policy, so a 403 comes before validation; the controller check stays, as `CLAUDE.md` requires it.

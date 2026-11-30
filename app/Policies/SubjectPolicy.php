@@ -13,6 +13,12 @@ class SubjectPolicy
         return $user->hasRole(UserRole::Teacher) || $user->hasRole(UserRole::Student);
     }
 
+    /** Counts only: the admin does not see submissions or marks. */
+    public function viewReport(User $user): bool
+    {
+        return $user->hasRole(UserRole::Admin);
+    }
+
     public function create(User $user): bool
     {
         return $user->hasRole(UserRole::Teacher);

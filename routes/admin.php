@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\BatchController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\StudentBatchController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\StudentImportController;
@@ -32,3 +33,6 @@ Route::get('students/import', [StudentImportController::class, 'create'])->name(
 Route::post('students/import', [StudentImportController::class, 'store'])->name('students.import.store');
 
 Route::resource('batches', BatchController::class)->only(['index', 'store', 'show', 'destroy']);
+
+Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
+Route::get('reports/export', [ReportController::class, 'export'])->name('reports.export');

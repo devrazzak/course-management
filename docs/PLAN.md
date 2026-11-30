@@ -18,5 +18,5 @@ Work on the next unchecked step only. After each step: run the checks from `CLAU
 - [x] 14. Student: subjects by semester, lectures, assignments with status, submit/replace; deadline rules; tests
 - [x] 15. Teacher submissions: list submitted/missing/late, download, grade with feedback; tests
 - [x] 16. Dashboards for admin, teacher and student
-- [ ] 17. (Optional) Reports and export
+- [x] 17. (Optional) Reports and export
 - [x] 18. Final pass: demo seed data, README setup guide, screenshots for the report

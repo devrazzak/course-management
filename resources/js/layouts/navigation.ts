@@ -1,5 +1,6 @@
 import { dashboard as adminDashboard } from '@/routes/admin';
 import { index as adminBatches } from '@/routes/admin/batches';
+import { index as adminReports } from '@/routes/admin/reports';
 import { index as adminUsers } from '@/routes/admin/users';
 import { dashboard as studentDashboard } from '@/routes/student';
 import { index as studentSubjects } from '@/routes/student/subjects';
@@ -15,6 +16,7 @@ export const navigation: Record<UserRole, NavigationItem[]> = {
         { label: 'Dashboard', href: adminDashboard.url() },
         { label: 'Users', href: adminUsers.url() },
         { label: 'Batches', href: adminBatches.url() },
+        { label: 'Reports', href: adminReports.url() },
     ],
     teacher: [
         { label: 'Dashboard', href: teacherDashboard.url() },

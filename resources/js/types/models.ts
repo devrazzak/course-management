@@ -124,3 +124,15 @@ export type GradedSubmission = {
     total_marks: number;
     graded_at: string;
 };
+
+export type SubjectReport = {
+    id: number;
+    code: string;
+    title: string;
+    batch_name: string;
+    teacher_name: string;
+    lectures_count: number;
+    assignments_count: number;
+    submissions_count: number;
+    graded_count: number;
+};

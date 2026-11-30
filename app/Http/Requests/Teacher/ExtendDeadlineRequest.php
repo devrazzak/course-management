@@ -6,6 +6,12 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class ExtendDeadlineRequest extends FormRequest
 {
+    /** Before validation, so its messages never tell anything about a record of someone else. */
+    public function authorize(): bool
+    {
+        return $this->user()->can('manage', $this->route('assignment'));
+    }
+
     /**
      * @return array<string, array<int, mixed>>
      */

@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
 #[Fillable(['batch_id', 'teacher_id', 'code', 'title', 'term', 'year', 'is_archived'])]
 class Subject extends Model
@@ -42,6 +43,12 @@ class Subject extends Model
     public function assignments(): HasMany
     {
         return $this->hasMany(Assignment::class);
+    }
+
+    /** @return HasManyThrough<Submission, Assignment, $this> */
+    public function submissions(): HasManyThrough
+    {
+        return $this->hasManyThrough(Submission::class, Assignment::class);
     }
 
     /** @return Attribute<Semester, never> */

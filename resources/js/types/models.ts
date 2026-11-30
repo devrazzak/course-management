@@ -103,3 +103,11 @@ export type StudentAssignment = {
     status: SubmissionStatus;
     marks: number | null;
 };
+
+/** A student in the submission list of a teacher. */
+export type RosterEntry = {
+    id: number;
+    name: string;
+    university_id: string;
+    submission: Submission | null;
+};

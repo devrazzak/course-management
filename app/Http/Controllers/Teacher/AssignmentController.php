@@ -6,11 +6,13 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Teacher\StoreAssignmentRequest;
 use App\Http\Requests\Teacher\UpdateAssignmentRequest;
 use App\Http\Resources\AssignmentResource;
+use App\Http\Resources\RosterResource;
 use App\Http\Resources\SubjectResource;
 use App\Models\Assignment;
 use App\Models\Subject;
 use App\Rules\UploadRules;
 use App\Services\AssignmentService;
+use App\Services\SubmissionService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -47,13 +49,14 @@ class AssignmentController extends Controller
         return redirect()->route('teacher.assignments.show', $assignment)->with('success', 'Assignment created.');
     }
 
-    public function show(Request $request, Assignment $assignment): Response
+    public function show(Request $request, Assignment $assignment, SubmissionService $submissionService): Response
     {
         Gate::authorize('manage', $assignment);
 
         return Inertia::render('teacher/assignments/show', [
             'subject' => SubjectResource::make($assignment->subject->load(['batch', 'teacher'])),
             'assignment' => AssignmentResource::make($assignment),
+            'roster' => RosterResource::collection($submissionService->roster($assignment)),
             'canDelete' => $request->user()->can('delete', $assignment),
         ]);
     }

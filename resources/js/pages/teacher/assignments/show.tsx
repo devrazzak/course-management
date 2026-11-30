@@ -5,13 +5,19 @@ import { AssignmentDetails } from '@/components/assignments/assignment-details';
 import { DeleteAssignmentButton } from '@/components/assignments/delete-assignment-button';
 import { ExtendDeadlineDialog } from '@/components/assignments/extend-deadline-dialog';
 import { PageHeader } from '@/components/page-header';
+import { SubmissionRoster } from '@/components/submissions/submission-roster';
 import { attachment, edit } from '@/routes/teacher/assignments';
 import { index, show as showSubject } from '@/routes/teacher/subjects';
-import type { Assignment, Subject } from '@/types/models';
+import type { Assignment, RosterEntry, Subject } from '@/types/models';
 
-type AssignmentsShowProps = { subject: Subject; assignment: Assignment; canDelete: boolean };
+type AssignmentsShowProps = {
+    subject: Subject;
+    assignment: Assignment;
+    roster: RosterEntry[];
+    canDelete: boolean;
+};
 
-export default function AssignmentsShow({ subject, assignment, canDelete }: AssignmentsShowProps) {
+export default function AssignmentsShow({ subject, assignment, roster, canDelete }: AssignmentsShowProps) {
     return (
         <>
             <PageHeader
@@ -32,6 +38,7 @@ export default function AssignmentsShow({ subject, assignment, canDelete }: Assi
                 }
             />
             <AssignmentDetails assignment={assignment} attachmentUrl={attachment.url(assignment.id)} />
+            <SubmissionRoster roster={roster} totalMarks={assignment.total_marks} />
         </>
     );
 }

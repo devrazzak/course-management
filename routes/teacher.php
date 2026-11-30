@@ -6,6 +6,7 @@ use App\Http\Controllers\Teacher\AssignmentDeadlineController;
 use App\Http\Controllers\Teacher\BatchController;
 use App\Http\Controllers\Teacher\LectureController;
 use App\Http\Controllers\Teacher\SubjectController;
+use App\Http\Controllers\Teacher\SubmissionController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('dashboard', 'teacher/dashboard')->name('dashboard');
@@ -27,3 +28,7 @@ Route::patch('assignments/{assignment}/deadline', [AssignmentDeadlineController:
     ->name('assignments.deadline.update');
 Route::get('assignments/{assignment}/attachment', [AssignmentController::class, 'attachment'])
     ->name('assignments.attachment');
+
+Route::get('submissions/{submission}/download', [SubmissionController::class, 'download'])
+    ->name('submissions.download');
+Route::patch('submissions/{submission}/grade', [SubmissionController::class, 'grade'])->name('submissions.grade');

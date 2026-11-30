@@ -15,4 +15,9 @@ class SubmissionPolicy
         return $user->can('manage', $subject)
             || ($submission->student_id === $user->id && $user->can('study', $subject));
     }
+
+    public function grade(User $user, Submission $submission): bool
+    {
+        return $user->can('manage', $submission->assignment->subject);
+    }
 }

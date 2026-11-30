@@ -2,9 +2,13 @@
 
 namespace App\Services;
 
+use App\Enums\UserStatus;
 use App\Models\Assignment;
 use App\Models\Submission;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -16,6 +20,27 @@ class SubmissionService
     public function findForStudent(Assignment $assignment, User $student): ?Submission
     {
         return $assignment->submissions()->whereBelongsTo($student, 'student')->first();
+    }
+
+    /**
+     * The active students of the batch, and everyone who submitted, each with their submission (or none).
+     *
+     * @return Collection<int, User>
+     */
+    public function roster(Assignment $assignment): Collection
+    {
+        $students = User::query()
+            ->where(fn (Builder $query) => $query
+                ->where('batch_id', $assignment->subject->batch_id)
+                ->where('status', UserStatus::Active))
+            ->orWhereHas('submissions', fn (Builder $query) => $query->whereBelongsTo($assignment))
+            ->with(['submissions' => fn (HasMany $query) => $query->whereBelongsTo($assignment)])
+            ->orderBy('university_id')
+            ->get();
+
+        $students->pluck('submissions')->flatten()->each->setRelation('assignment', $assignment);
+
+        return $students;
     }
 
     /** Why the student cannot submit now, or null when they can. */
@@ -55,5 +80,10 @@ class SubmissionService
 
             return $submission;
         });
+    }
+
+    public function grade(Submission $submission, float $marks, ?string $feedback): void
+    {
+        $submission->update(['marks' => $marks, 'feedback' => $feedback, 'graded_at' => now()]);
     }
 }

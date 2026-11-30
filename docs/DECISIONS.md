@@ -40,3 +40,5 @@ Choices made where `docs/SPEC.md` was silent. One line each: decision, then reas
 - A question file can be replaced but not removed, to keep the form simple.
 - A closed or graded assignment answers a submission with a field error (the student can read why); only wrong batch, archived subject or wrong role is 403.
 - A student keeps no access to a subject after it is archived or after moving to another batch, including their own submission there (the spec allows "own batch, not archived" only).
+- The submission list shows active students of the batch plus anyone who submitted, so work of a moved or disabled student is never lost.
+- A teacher may change marks after grading: the spec only stops the student from replacing the file.

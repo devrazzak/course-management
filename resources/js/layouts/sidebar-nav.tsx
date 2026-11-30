@@ -21,10 +21,11 @@ export function SidebarNav({ role, onNavigate }: SidebarNavProps) {
                         onClick={onNavigate}
                         aria-current={isCurrent ? 'page' : undefined}
                         className={cn(
-                            'rounded-md px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-white/10',
-                            isCurrent && 'bg-primary text-primary-foreground hover:bg-primary',
+                            'flex h-11 items-center gap-3 border-l-4 border-transparent px-5 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white',
+                            isCurrent && 'border-(--rax-color-red-500) bg-white/10 text-white',
                         )}
                     >
+                        <item.icon />
                         {item.label}
                     </Link>
                 );

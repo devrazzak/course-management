@@ -9,6 +9,7 @@ import {
     DropdownMenuTrigger,
 } from '@rax-ds/ui';
 
+import { ChevronDownIcon } from '@/components/icons';
 import { PersonAvatar } from '@/components/person-avatar';
 import { logout } from '@/routes';
 import { edit } from '@/routes/profile';
@@ -18,9 +19,10 @@ export function UserMenu({ user }: { user: AuthUser }) {
     return (
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="sm" className="ml-auto max-w-60 gap-3">
+                <Button variant="ghost" size="sm" className="ml-auto max-w-72 gap-3">
                     <PersonAvatar name={user.name} />
                     <span className="truncate">{user.name}</span>
+                    <ChevronDownIcon />
                 </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" size="sm">

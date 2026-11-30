@@ -2,6 +2,7 @@ import { usePage } from '@inertiajs/react';
 import { cn } from '@rax-ds/ui';
 import type { ReactNode } from 'react';
 
+import { AppLogo } from '@/components/app-logo';
 import { AuthIllustration } from '@/components/auth-illustration';
 import { FlashToast } from '@/components/flash-toast';
 import { appName } from '@/lib/app-name';
@@ -24,12 +25,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
                 </div>
                 <div className="flex flex-col px-6 pt-10 pb-8 sm:px-10 lg:min-h-160 lg:px-14 lg:pt-14 lg:pb-12">
                     <div className="flex flex-col items-center gap-3">
-                        <span
-                            aria-hidden="true"
-                            className="flex size-14 items-center justify-center rounded-full bg-primary text-2xl font-semibold text-primary-foreground"
-                        >
-                            {appName.charAt(0)}
-                        </span>
+                        <AppLogo className="size-14 text-2xl" />
                         <p className="text-3xl font-semibold text-primary">{appName}</p>
                     </div>
                     <div className="flex flex-1 flex-col justify-center gap-5 pt-8">{children}</div>

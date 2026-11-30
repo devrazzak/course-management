@@ -1,3 +1,6 @@
+import type { ComponentType } from 'react';
+
+import { BatchIcon, DashboardIcon, ReportIcon, SubjectIcon, UsersIcon } from '@/components/icons';
 import { dashboard as adminDashboard } from '@/routes/admin';
 import { index as adminBatches } from '@/routes/admin/batches';
 import { index as adminReports } from '@/routes/admin/reports';
@@ -9,22 +12,22 @@ import { index as teacherBatches } from '@/routes/teacher/batches';
 import { index as teacherSubjects } from '@/routes/teacher/subjects';
 import type { UserRole } from '@/types/models';
 
-type NavigationItem = { label: string; href: string };
+type NavigationItem = { label: string; href: string; icon: ComponentType };
 
 export const navigation: Record<UserRole, NavigationItem[]> = {
     admin: [
-        { label: 'Dashboard', href: adminDashboard.url() },
-        { label: 'Users', href: adminUsers.url() },
-        { label: 'Batches', href: adminBatches.url() },
-        { label: 'Reports', href: adminReports.url() },
+        { label: 'Dashboard', href: adminDashboard.url(), icon: DashboardIcon },
+        { label: 'Users', href: adminUsers.url(), icon: UsersIcon },
+        { label: 'Batches', href: adminBatches.url(), icon: BatchIcon },
+        { label: 'Reports', href: adminReports.url(), icon: ReportIcon },
     ],
     teacher: [
-        { label: 'Dashboard', href: teacherDashboard.url() },
-        { label: 'Subjects', href: teacherSubjects.url() },
-        { label: 'Batches', href: teacherBatches.url() },
+        { label: 'Dashboard', href: teacherDashboard.url(), icon: DashboardIcon },
+        { label: 'Subjects', href: teacherSubjects.url(), icon: SubjectIcon },
+        { label: 'Batches', href: teacherBatches.url(), icon: BatchIcon },
     ],
     student: [
-        { label: 'Dashboard', href: studentDashboard.url() },
-        { label: 'Subjects', href: studentSubjects.url() },
+        { label: 'Dashboard', href: studentDashboard.url(), icon: DashboardIcon },
+        { label: 'Subjects', href: studentSubjects.url(), icon: SubjectIcon },
     ],
 };

@@ -3,6 +3,8 @@ export type UserStatus = 'pending' | 'active' | 'rejected' | 'disabled';
 
 export type Option = { value: string; label: string };
 
+export type UploadLimits = { extensions: string[]; max_mb: number };
+
 export type Paginated<T> = {
     data: T[];
     links: { prev: string | null; next: string | null };

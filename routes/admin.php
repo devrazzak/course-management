@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\StudentBatchController;
 use App\Http\Controllers\Admin\StudentController;
+use App\Http\Controllers\Admin\StudentImportController;
 use App\Http\Controllers\Admin\TeacherController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\UserPasswordController;
@@ -24,3 +25,6 @@ Route::patch('users/{user}/batch', [StudentBatchController::class, 'update'])->n
 
 Route::resource('teachers', TeacherController::class)->only(['create', 'store']);
 Route::resource('students', StudentController::class)->only(['create', 'store']);
+
+Route::get('students/import', [StudentImportController::class, 'create'])->name('students.import.create');
+Route::post('students/import', [StudentImportController::class, 'store'])->name('students.import.store');

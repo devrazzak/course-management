@@ -8,6 +8,7 @@ import { PageHeader } from '@/components/page-header';
 import { Pagination } from '@/components/pagination';
 import { UserStatusBadge } from '@/components/user-status-badge';
 import { create as createStudent } from '@/routes/admin/students';
+import { create as createImport } from '@/routes/admin/students/import';
 import { create as createTeacher } from '@/routes/admin/teachers';
 import type { Option, Paginated, User } from '@/types/models';
 
@@ -36,6 +37,9 @@ export default function UsersIndex({ users, filters, roles, statuses, batches }:
                 description="Accounts are never deleted, only disabled."
                 actions={
                     <>
+                        <Button asChild variant="surface" size="sm">
+                            <Link href={createImport()}>Import students</Link>
+                        </Button>
                         <Button asChild variant="surface" size="sm">
                             <Link href={createTeacher()}>Add teacher</Link>
                         </Button>

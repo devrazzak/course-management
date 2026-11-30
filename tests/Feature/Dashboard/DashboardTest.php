@@ -47,6 +47,7 @@ class DashboardTest extends TestCase
         Submission::factory()->for($closed)->create();
         Submission::factory()->for($closed)->graded()->create();
         Submission::factory()->create();
+        Subject::factory()->for($subject->teacher, 'teacher')->archived()->create();
 
         $this->actingAs($subject->teacher)->get(route('teacher.dashboard'))
             ->assertInertia(fn ($page) => $page
@@ -55,7 +56,9 @@ class DashboardTest extends TestCase
                 ->where('toGrade.0.id', $closed->id)
                 ->where('toGrade.0.ungraded_count', 1)
                 ->where('toGrade.0.subject_code', $subject->code)
-                ->where('toGrade.1.ungraded_count', 2));
+                ->where('toGrade.1.ungraded_count', 2)
+                ->has('subjects', 1)
+                ->where('subjects.0.id', $subject->id));
     }
 
     public function test_a_student_sees_pending_assignments_and_marks_of_their_batch(): void
@@ -80,6 +83,8 @@ class DashboardTest extends TestCase
                 ->where('pending.1.id', $later->id)
                 ->where('pending.0.subject_code', $subject->code)
                 ->has('recentMarks', 2)
-                ->where('recentMarks.0.marks', 18));
+                ->where('recentMarks.0.marks', 18)
+                ->has('subjects', 1)
+                ->where('subjects.0.id', $subject->id));
     }
 }

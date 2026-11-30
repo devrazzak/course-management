@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Batch;
 use App\Models\Subject;
 use App\Models\User;
 use App\Support\Semester;
@@ -52,6 +53,20 @@ class SubjectService
     {
         return $teacher->subjects()
             ->where('is_archived', true)
+            ->withDetails()
+            ->latestSemesterFirst()
+            ->orderBy('code')
+            ->get();
+    }
+
+    /**
+     * @return Collection<int, Subject>
+     */
+    public function activeOfTeacherInBatch(User $teacher, Batch $batch): Collection
+    {
+        return $teacher->subjects()
+            ->whereBelongsTo($batch)
+            ->active()
             ->withDetails()
             ->latestSemesterFirst()
             ->orderBy('code')

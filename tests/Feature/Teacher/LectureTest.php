@@ -44,8 +44,18 @@ class LectureTest extends TestCase
     {
         Lecture::factory()->for($this->subject)->create(['lecture_no' => 4]);
 
+        $this->get(route('teacher.subjects.show', $this->subject))
+            ->assertInertia(fn ($page) => $page->where('nextLectureNumber', 5)->has('limits.lecture'));
+    }
+
+    public function test_the_old_form_pages_redirect_to_the_subject(): void
+    {
+        $lecture = Lecture::factory()->for($this->subject)->create();
+
+        $this->get(route('teacher.lectures.edit', $lecture))
+            ->assertRedirect(route('teacher.subjects.show', $this->subject));
         $this->get(route('teacher.subjects.lectures.create', $this->subject))
-            ->assertInertia(fn ($page) => $page->component('teacher/lectures/create')->where('nextNumber', 5));
+            ->assertRedirect(route('teacher.subjects.show', $this->subject));
     }
 
     public function test_a_lecture_is_stored_on_the_private_disk(): void

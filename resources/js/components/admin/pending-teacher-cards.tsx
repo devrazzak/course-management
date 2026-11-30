@@ -7,7 +7,7 @@ import type { User } from '@/types/models';
 
 export function PendingTeacherCards({ teachers }: { teachers: User[] }) {
     return (
-        <CardList items={teachers} empty="No teacher is waiting for approval.">
+        <CardList items={teachers} empty="New registrations appear here.">
             {teacher => (
                 <Card className="h-full">
                     <CardContent className="flex items-center justify-between gap-3">

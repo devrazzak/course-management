@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\ListUsersRequest;
 use App\Http\Resources\UserResource;
 use App\Models\User;
+use App\Rules\UploadRules;
 use App\Services\BatchService;
 use App\Services\UserService;
 use Illuminate\Support\Facades\Gate;
@@ -26,6 +27,8 @@ class UserController extends Controller
             'roles' => UserRole::options(),
             'statuses' => UserStatus::options(),
             'batches' => $batchService->options(),
+            'csvLimits' => UploadRules::limits('student_csv'),
+            'importResult' => $request->session()->get('import_result'),
         ]);
     }
 }

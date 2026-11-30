@@ -30,7 +30,7 @@ class StudentImportTest extends TestCase
     public function test_valid_rows_become_active_students_with_the_default_password(): void
     {
         $this->import("name,university_id,email\nRahim Uddin,2023100501,rahim@course.test\n")
-            ->assertRedirect(route('admin.students.import.create'))
+            ->assertRedirect(route('admin.users.index'))
             ->assertSessionHas('import_result', ['added' => 1, 'skipped' => []]);
 
         $student = User::query()->firstWhere('email', 'rahim@course.test');
@@ -132,20 +132,19 @@ class StudentImportTest extends TestCase
         ])->assertSessionHasErrors('file');
     }
 
-    public function test_the_result_is_shown_on_the_import_page(): void
+    public function test_the_result_is_shown_on_the_users_page(): void
     {
         $this->followRedirects($this->import("name,university_id,email\n,,"))
             ->assertInertia(fn ($page) => $page
-                ->component('admin/students/import')
-                ->where('result.added', 0)
-                ->has('result.skipped', 0));
+                ->component('admin/users/index')
+                ->where('importResult.added', 0)
+                ->has('importResult.skipped', 0));
     }
 
     public function test_other_roles_cannot_import(): void
     {
         $this->actingAs(User::factory()->teacher()->create());
 
-        $this->get(route('admin.students.import.create'))->assertForbidden();
         $this->import("name,university_id,email\n")->assertForbidden();
     }
 

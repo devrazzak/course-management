@@ -32,7 +32,7 @@ class AssignmentTest extends TestCase
             ...$this->payload(),
             'due_at' => '2026-12-05T23:59',
             'attachment' => UploadedFile::fake()->create('question.docx', 100),
-        ])->assertSessionHasNoErrors();
+        ])->assertSessionHasNoErrors()->assertRedirect($this->assignmentsTab());
 
         $assignment = $this->subject->assignments()->sole();
         $this->assertSame('2026-12-05T23:59:00+06:00', $assignment->due_at->toIso8601String());
@@ -40,6 +40,12 @@ class AssignmentTest extends TestCase
         $this->assertFalse($assignment->allow_late);
         $this->assertStringStartsWith("assignments/{$assignment->id}/", $assignment->attachment_path);
         Storage::disk('local')->assertExists($assignment->attachment_path);
+    }
+
+    public function test_the_old_create_page_redirects_to_the_assignments_of_the_subject(): void
+    {
+        $this->get(route('teacher.subjects.assignments.create', $this->subject))
+            ->assertRedirect($this->assignmentsTab());
     }
 
     public function test_the_attachment_is_optional(): void
@@ -155,5 +161,10 @@ class AssignmentTest extends TestCase
     private function payload(): array
     {
         return ['title' => 'First task', 'total_marks' => 30, 'allow_late' => false];
+    }
+
+    private function assignmentsTab(): string
+    {
+        return route('teacher.subjects.show', ['subject' => $this->subject, 'tab' => 'assignments']);
     }
 }

@@ -15,7 +15,7 @@ export function CardList<T extends { id: number }>({ items, empty, children }: C
     }
 
     return (
-        <ul className="grid gap-4 md:grid-cols-2">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {items.map(item => (
                 <li key={item.id} className="min-w-0">
                     {children(item)}

@@ -1,9 +1,14 @@
-import { Avatar, AvatarFallback } from '@rax-ds/ui';
+import { Avatar, AvatarFallback, cn } from '@rax-ds/ui';
 
-export function PersonAvatar({ name }: { name: string }) {
+export function PersonAvatar({ name, onBanner }: { name: string; onBanner?: boolean }) {
     return (
         <Avatar aria-hidden="true">
-            <AvatarFallback className="bg-secondary font-medium text-secondary-foreground">
+            <AvatarFallback
+                className={cn(
+                    'font-medium',
+                    onBanner ? 'bg-card text-card-foreground' : 'bg-secondary text-secondary-foreground',
+                )}
+            >
                 {initials(name)}
             </AvatarFallback>
         </Avatar>

@@ -3,7 +3,7 @@ import { Grid } from '@rax-ds/ui';
 import { BannerCard, CardCounts } from '@/components/banner-card';
 import { EmptyState } from '@/components/empty-state';
 import { PersonLine } from '@/components/person-line';
-import { courseNumber } from '@/lib/course-number';
+import { codeNumber } from '@/lib/code-number';
 import type { SubjectReport } from '@/types/models';
 
 export function ReportGrid({ subjects }: { subjects: SubjectReport[] }) {
@@ -19,7 +19,7 @@ export function ReportGrid({ subjects }: { subjects: SubjectReport[] }) {
                     id={subject.id}
                     title={subject.title}
                     subtitle={subject.code}
-                    mark={courseNumber(subject.code)}
+                    mark={codeNumber(subject.code)}
                 >
                     <PersonLine name={subject.teacher_name} detail={subject.batch_name} />
                     <CardCounts

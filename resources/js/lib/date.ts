@@ -17,9 +17,25 @@ export function toDateTimeInput(iso: string) {
     return iso.slice(0, 16);
 }
 
-/** Day and short month, such as 27 and Nov, for a date tile. */
-export function dateParts(iso: string) {
-    const [day, month] = dateFormat.format(new Date(iso)).split(' ');
+/** The current date in Dhaka, such as Monday 30 November. */
+export function today() {
+    const now = new Date();
+    const label = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone });
 
-    return { day, month };
+    return { day: now.toLocaleDateString('en-GB', { day: 'numeric', timeZone }), label: label.format(now) };
+}
+
+/** How far the deadline is, in Dhaka days. */
+export function dueIn(iso: string) {
+    if (new Date(iso) < new Date()) {
+        return 'Overdue';
+    }
+
+    const days = Math.round((dayStart(new Date(iso)) - dayStart(new Date())) / 86_400_000);
+
+    return days === 0 ? 'Due today' : days === 1 ? 'Due tomorrow' : `Due in ${days} days`;
+}
+
+function dayStart(date: Date) {
+    return Date.parse(date.toLocaleDateString('en-CA', { timeZone }));
 }

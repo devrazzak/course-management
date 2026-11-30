@@ -26,27 +26,27 @@ class AssignmentController extends Controller
 {
     public function __construct(private readonly AssignmentService $assignmentService) {}
 
-    public function create(Subject $subject): Response
+    /**
+     * The form is a dialog on the subject page; this keeps old links working.
+     */
+    public function create(Subject $subject): RedirectResponse
     {
         Gate::authorize('manage', $subject);
 
-        return Inertia::render('teacher/assignments/create', [
-            'subject' => SubjectResource::make($subject->load(['batch', 'teacher'])),
-            'limits' => UploadRules::limits('assignment'),
-        ]);
+        return $this->redirectToList($subject->id);
     }
 
     public function store(StoreAssignmentRequest $request, Subject $subject): RedirectResponse
     {
         Gate::authorize('manage', $subject);
 
-        $assignment = $this->assignmentService->create(
+        $this->assignmentService->create(
             $subject,
             $request->safe()->except('attachment'),
             $request->file('attachment'),
         );
 
-        return redirect()->route('teacher.assignments.show', $assignment)->with('success', 'Assignment created.');
+        return $this->redirectToList($subject->id)->with('success', 'Assignment created.');
     }
 
     public function show(Request $request, Assignment $assignment, SubmissionService $submissionService): Response
@@ -58,18 +58,18 @@ class AssignmentController extends Controller
             'assignment' => AssignmentResource::make($assignment),
             'roster' => RosterResource::collection($submissionService->roster($assignment)),
             'canDelete' => $request->user()->can('delete', $assignment),
+            'limits' => UploadRules::limits('assignment'),
         ]);
     }
 
-    public function edit(Assignment $assignment): Response
+    /**
+     * The form is a dialog on the assignment page; this keeps old links working.
+     */
+    public function edit(Assignment $assignment): RedirectResponse
     {
         Gate::authorize('manage', $assignment);
 
-        return Inertia::render('teacher/assignments/edit', [
-            'subject' => SubjectResource::make($assignment->subject->load(['batch', 'teacher'])),
-            'assignment' => AssignmentResource::make($assignment),
-            'limits' => UploadRules::limits('assignment'),
-        ]);
+        return redirect()->route('teacher.assignments.show', $assignment);
     }
 
     public function update(UpdateAssignmentRequest $request, Assignment $assignment): RedirectResponse
@@ -91,8 +91,7 @@ class AssignmentController extends Controller
 
         $this->assignmentService->delete($assignment);
 
-        return redirect()->route('teacher.subjects.show', $assignment->subject_id)
-            ->with('success', 'Assignment deleted.');
+        return $this->redirectToList($assignment->subject_id)->with('success', 'Assignment deleted.');
     }
 
     public function attachment(Assignment $assignment): StreamedResponse
@@ -101,5 +100,10 @@ class AssignmentController extends Controller
         abort_if($assignment->attachment_path === null, HttpResponse::HTTP_NOT_FOUND);
 
         return Storage::disk('local')->download($assignment->attachment_path, $assignment->attachment_name);
+    }
+
+    private function redirectToList(int $subjectId): RedirectResponse
+    {
+        return redirect()->route('teacher.subjects.show', ['subject' => $subjectId, 'tab' => 'assignments']);
     }
 }

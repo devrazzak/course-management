@@ -144,10 +144,19 @@ class ManageUserTest extends TestCase
             $this->actingAs($user);
 
             $this->get(route('admin.users.index'))->assertForbidden();
-            $this->get(route('admin.teachers.create'))->assertForbidden();
+            $this->get('/admin/teachers/create')->assertForbidden();
             $this->post(route('admin.students.store'))->assertForbidden();
             $this->patch(route('admin.users.disable', $student))->assertForbidden();
             $this->patch(route('admin.users.reset-password', $student))->assertForbidden();
+        }
+    }
+
+    public function test_the_old_form_pages_redirect_to_the_users_page(): void
+    {
+        $this->actingAs(User::factory()->admin()->create());
+
+        foreach (['teachers/create', 'students/create', 'students/import'] as $oldPage) {
+            $this->get("/admin/{$oldPage}")->assertRedirect(route('admin.users.index'));
         }
     }
 }

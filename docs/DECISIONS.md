@@ -38,7 +38,7 @@ Choices made where `docs/SPEC.md` was silent. One line each: decision, then reas
 - A student keeps no access to a subject after it is archived or after moving to another batch, including their own submission there (the spec allows "own batch, not archived" only).
 - The submission list shows active students of the batch plus anyone who submitted, so work of a moved or disabled student is never lost.
 - A teacher may change marks after grading: the spec only stops the student from replacing the file.
-- Dashboards show counts and one or two short lists (pending teachers; work to grade; pending assignments and recent marks), the simplest reading of P5.4.
+- Dashboards show counts and short lists (pending teachers; work to grade and subjects; pending assignments, subjects and recent marks), the simplest reading of P5.4.
 - The report (P6.7) shows activity counts per subject and no marks, because the admin may not view submissions; teachers have no report, as the spec lists reports under Admin only.
 - Form Requests on a record also check its policy, so a 403 comes before validation; the controller check stays, as `CLAUDE.md` requires it.
 - The admin sees the reject reason under the status in the user list: a stored reason nobody can read would be useless.
@@ -47,3 +47,5 @@ Choices made where `docs/SPEC.md` was silent. One line each: decision, then reas
 - Every color is a Rax DS token; no token is added or overridden. Rax DS has no success color, so active and submitted use the info color and graded uses the secondary color.
 - Subjects, batches, lectures, assignments, submissions and reports are cards; tables are only for user and student lists (users, batch students, skipped rows of the import).
 - The color of a subject or batch card comes from its id, so it stays the same on every page without a new column.
+- Every create and edit form is a dialog on the page of its list or record (profile, login and student submission stay on their pages); the old form URLs redirect there, and a new assignment returns to the assignments tab.
+- A CSV import returns to the users page and shows its result in a dialog.

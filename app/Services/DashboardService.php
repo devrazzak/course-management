@@ -35,7 +35,7 @@ class DashboardService
     }
 
     /**
-     * @return array{stats: array<string, int>, toGrade: Collection<int, Assignment>}
+     * @return array{stats: array<string, int>, toGrade: Collection<int, Assignment>, subjects: Collection<int, Subject>}
      */
     public function forTeacher(User $teacher): array
     {
@@ -58,11 +58,12 @@ class DashboardService
                 ->oldest('due_at')
                 ->limit($this->listSize())
                 ->get(),
+            'subjects' => $this->latestSubjects($teacher->subjects()->active()),
         ];
     }
 
     /**
-     * @return array{stats: array<string, int>, pending: Collection<int, Assignment>, recentMarks: Collection<int, Submission>}
+     * @return array{stats: array<string, int>, pending: Collection<int, Assignment>, recentMarks: Collection<int, Submission>, subjects: Collection<int, Subject>}
      */
     public function forStudent(User $student): array
     {
@@ -94,7 +95,22 @@ class DashboardService
                 ->latest('graded_at')
                 ->limit($this->listSize())
                 ->get(),
+            'subjects' => $this->latestSubjects(Subject::query()->studiedBy($student)),
         ];
+    }
+
+    /**
+     * @param  Builder<Subject>|HasMany<Subject, User>  $subjects
+     * @return Collection<int, Subject>
+     */
+    private function latestSubjects(Builder|HasMany $subjects): Collection
+    {
+        return $subjects
+            ->withDetails()
+            ->latestSemesterFirst()
+            ->orderBy('code')
+            ->limit(config('course.dashboard.subject_cards'))
+            ->get();
     }
 
     private function activeUsers(UserRole $role): int

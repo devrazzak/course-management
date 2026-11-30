@@ -145,6 +145,15 @@ class SubjectTest extends TestCase
         $this->patch(route('teacher.subjects.restore', $subject))->assertForbidden();
     }
 
+    public function test_the_old_form_pages_redirect(): void
+    {
+        $subject = Subject::factory()->create();
+        $this->actingAs($subject->teacher);
+
+        $this->get('/teacher/subjects/create')->assertRedirect(route('teacher.subjects.index'));
+        $this->get(route('teacher.subjects.edit', $subject))->assertRedirect(route('teacher.subjects.show', $subject));
+    }
+
     public function test_other_roles_cannot_manage_subjects(): void
     {
         $subject = $this->subject();

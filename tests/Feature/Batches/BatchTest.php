@@ -83,6 +83,21 @@ class BatchTest extends TestCase
                 ->where('canDelete', false));
     }
 
+    public function test_the_batch_page_of_a_teacher_lists_only_their_active_subjects_in_it(): void
+    {
+        $teacher = User::factory()->teacher()->create();
+        $batch = Batch::factory()->for($teacher, 'creator')->create();
+        $own = Subject::factory()->for($batch)->for($teacher, 'teacher')->create();
+        Subject::factory()->for($batch)->for($teacher, 'teacher')->archived()->create();
+        Subject::factory()->for($batch)->create();
+        Subject::factory()->for($teacher, 'teacher')->create();
+
+        $this->actingAs($teacher)->get(route('teacher.batches.show', $batch))
+            ->assertInertia(fn ($page) => $page
+                ->has('subjects', 1)
+                ->where('subjects.0.id', $own->id));
+    }
+
     #[DataProvider('staff')]
     public function test_an_empty_batch_can_be_deleted_by_its_creator(string $role): void
     {

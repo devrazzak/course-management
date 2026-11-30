@@ -1,11 +1,9 @@
 import { Button } from '@rax-ds/ui';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 
+import { BannerHeader } from '@/components/banner-header';
+import type { BannerStat } from '@/components/banner-stats';
 import { ConfirmDialog, type Confirmation } from '@/components/confirm-dialog';
-import { DataTable, type Column } from '@/components/data-table';
-import { PageHeader } from '@/components/page-header';
-import { Pagination } from '@/components/pagination';
-import { UserStatusBadge } from '@/components/user-status-badge';
 import type { Batch, Paginated, Student } from '@/types/models';
 import type { RouteDefinition } from '@/wayfinder';
 
@@ -15,22 +13,21 @@ export type BatchDetailsProps = {
     canDelete: boolean;
 };
 
-type BatchDetailsRoutes = { indexUrl: string; destroy: RouteDefinition<'delete'> };
-
-const columns: Column<Student>[] = [
-    { header: 'University ID', cell: student => student.university_id },
-    { header: 'Name', cell: student => <span className="font-medium">{student.name}</span> },
-    { header: 'Email', cell: student => student.email ?? '–' },
-    { header: 'Status', cell: student => <UserStatusBadge status={student.status} /> },
-];
+type BatchDetailsExtras = {
+    indexUrl: string;
+    destroy: RouteDefinition<'delete'>;
+    stats: BannerStat[];
+    children: ReactNode;
+};
 
 export function BatchDetails({
     batch,
-    students,
     canDelete,
     indexUrl,
     destroy,
-}: BatchDetailsProps & BatchDetailsRoutes) {
+    stats,
+    children,
+}: BatchDetailsProps & BatchDetailsExtras) {
     const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
 
     const confirmDelete = () =>
@@ -44,10 +41,13 @@ export function BatchDetails({
 
     return (
         <>
-            <PageHeader
+            <BannerHeader
+                id={batch.id}
+                code={batch.name}
                 title={batch.name}
-                bannerId={batch.id}
-                description={`${students.meta.total} students, created by ${batch.creator_name}`}
+                person={batch.creator_name}
+                detail="Created this batch"
+                stats={stats}
                 parents={[{ label: 'Batches', href: indexUrl }]}
                 actions={
                     canDelete && (
@@ -57,13 +57,7 @@ export function BatchDetails({
                     )
                 }
             />
-            <DataTable
-                columns={columns}
-                rows={students.data}
-                rowKey={student => student.id}
-                empty="This batch has no students yet. The admin adds them."
-            />
-            <Pagination links={students.links} meta={students.meta} />
+            {children}
             <ConfirmDialog confirmation={confirmation} onClose={() => setConfirmation(null)} />
         </>
     );

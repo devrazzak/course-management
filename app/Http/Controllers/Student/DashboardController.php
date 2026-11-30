@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Student;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\GradedSubmissionResource;
 use App\Http\Resources\StudentAssignmentResource;
+use App\Http\Resources\SubjectResource;
 use App\Services\DashboardService;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -20,6 +21,7 @@ class DashboardController extends Controller
             'stats' => $summary['stats'],
             'pending' => StudentAssignmentResource::collection($summary['pending']),
             'recentMarks' => GradedSubmissionResource::collection($summary['recentMarks']),
+            'subjects' => SubjectResource::collection($summary['subjects']),
         ]);
     }
 }

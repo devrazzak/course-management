@@ -45,7 +45,7 @@ class AssignmentDeadlineAndDeleteTest extends TestCase
         $assignment = $this->assignment(['attachment_path' => $this->storedFile()]);
 
         $this->delete(route('teacher.assignments.destroy', $assignment))
-            ->assertRedirect(route('teacher.subjects.show', $this->subject));
+            ->assertRedirect(route('teacher.subjects.show', ['subject' => $this->subject, 'tab' => 'assignments']));
 
         $this->assertModelMissing($assignment);
         Storage::disk('local')->assertMissing($assignment->attachment_path);

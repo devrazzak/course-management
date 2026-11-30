@@ -34,7 +34,7 @@ function PageLink({ label, url }: { label: string; url: string | null }) {
 
     return (
         <Button asChild variant="surface" size="xs">
-            <Link href={url} preserveScroll>
+            <Link href={url} preserveScroll preserveState>
                 {label}
             </Link>
         </Button>

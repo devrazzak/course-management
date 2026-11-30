@@ -31,7 +31,7 @@ export default function AssignmentsShow({
                 description={`${subject.code} · ${subject.teacher_name}`}
                 parents={[
                     { label: 'Subjects', href: index.url() },
-                    { label: subject.code, href: showSubject.url(subject.id) },
+                    { label: subject.code, href: showSubject.url(subject.id, { query: { tab: 'assignments' } }) },
                 ]}
             />
             <AssignmentDetails assignment={assignment} attachmentUrl={attachment.url(assignment.id)} />

@@ -11,6 +11,7 @@ use App\Http\Resources\AssignmentResource;
 use App\Http\Resources\LectureResource;
 use App\Http\Resources\SubjectResource;
 use App\Models\Subject;
+use App\Rules\UploadRules;
 use App\Services\AssignmentService;
 use App\Services\BatchService;
 use App\Services\LectureService;
@@ -24,7 +25,7 @@ class SubjectController extends Controller
 {
     public function __construct(private readonly SubjectService $subjectService) {}
 
-    public function index(ListSubjectsRequest $request): Response
+    public function index(ListSubjectsRequest $request, BatchService $batchService): Response
     {
         Gate::authorize('viewAny', Subject::class);
 
@@ -34,14 +35,6 @@ class SubjectController extends Controller
             'semesters' => $list['semesters'],
             'semester' => $list['semester'],
             'subjects' => SubjectResource::collection($list['subjects']),
-        ]);
-    }
-
-    public function create(BatchService $batchService): Response
-    {
-        Gate::authorize('create', Subject::class);
-
-        return Inertia::render('teacher/subjects/create', [
             'batches' => $batchService->options(),
             'terms' => Term::options(),
         ]);
@@ -67,17 +60,23 @@ class SubjectController extends Controller
             'subject' => SubjectResource::make($subject->load(['batch', 'teacher'])),
             'lectures' => LectureResource::collection($lectureService->listForSubject($subject)),
             'assignments' => AssignmentResource::collection($assignmentService->listForSubject($subject)),
+            'terms' => Term::options(),
+            'nextLectureNumber' => $lectureService->nextNumber($subject),
+            'limits' => [
+                'lecture' => UploadRules::limits('lecture'),
+                'assignment' => UploadRules::limits('assignment'),
+            ],
         ]);
     }
 
-    public function edit(Subject $subject): Response
+    /**
+     * The form is a dialog on the subject page; this keeps old links working.
+     */
+    public function edit(Subject $subject): RedirectResponse
     {
         Gate::authorize('manage', $subject);
 
-        return Inertia::render('teacher/subjects/edit', [
-            'subject' => SubjectResource::make($subject->load(['batch', 'teacher'])),
-            'terms' => Term::options(),
-        ]);
+        return redirect()->route('teacher.subjects.show', $subject);
     }
 
     public function update(UpdateSubjectRequest $request, Subject $subject): RedirectResponse

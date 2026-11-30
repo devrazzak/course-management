@@ -6,8 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreBatchRequest;
 use App\Http\Resources\BatchResource;
 use App\Http\Resources\StudentResource;
+use App\Http\Resources\SubjectResource;
 use App\Models\Batch;
 use App\Services\BatchService;
+use App\Services\SubjectService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -36,12 +38,15 @@ class BatchController extends Controller
         return redirect()->route('teacher.batches.show', $batch)->with('success', 'Batch created.');
     }
 
-    public function show(Request $request, Batch $batch): Response
+    public function show(Request $request, Batch $batch, SubjectService $subjectService): Response
     {
         Gate::authorize('view', $batch);
 
         return Inertia::render('teacher/batches/show', [
             'batch' => BatchResource::make($batch->load('creator')),
+            'subjects' => SubjectResource::collection(
+                $subjectService->activeOfTeacherInBatch($request->user(), $batch),
+            ),
             'students' => StudentResource::collection($this->batchService->paginateStudents($batch)),
             'canDelete' => $request->user()->can('delete', $batch),
         ]);

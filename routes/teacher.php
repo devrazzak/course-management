@@ -8,6 +8,7 @@ use App\Http\Controllers\Teacher\DashboardController;
 use App\Http\Controllers\Teacher\LectureController;
 use App\Http\Controllers\Teacher\SubjectController;
 use App\Http\Controllers\Teacher\SubmissionController;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Route;
 
 Route::get('dashboard', DashboardController::class)->name('dashboard');
@@ -19,7 +20,9 @@ Route::controller(ArchivedSubjectController::class)->name('subjects.')->group(fu
     Route::patch('subjects/{subject}/archive', 'archive')->name('archive');
     Route::patch('subjects/{subject}/restore', 'restore')->name('restore');
 });
-Route::resource('subjects', SubjectController::class)->except('destroy');
+// The form is a dialog on the subjects page; this keeps old links working
+Route::get('subjects/create', fn (): RedirectResponse => redirect()->route('teacher.subjects.index'));
+Route::resource('subjects', SubjectController::class)->except(['create', 'destroy']);
 
 Route::resource('subjects.lectures', LectureController::class)->shallow()->except(['index', 'show']);
 Route::get('lectures/{lecture}/download', [LectureController::class, 'download'])->name('lectures.download');

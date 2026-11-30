@@ -121,6 +121,7 @@ Foreign keys use `restrictOnDelete()`; records with history are archived or disa
 
 ### Batches
 - Teachers and the admin can create batches. A teacher sees batches they created or that contain one of their subjects.
+- The batch page of a teacher opens with their own active subjects in that batch; the student list (P2.2) is the second tab. The batch page of the admin shows the students.
 - A batch with students or subjects cannot be deleted.
 
 ### Subjects

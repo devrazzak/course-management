@@ -1,7 +1,7 @@
 import { PendingTeacherCards } from '@/components/admin/pending-teacher-cards';
-import { StatCards } from '@/components/dashboard/stat-cards';
-import { PageHeader } from '@/components/page-header';
+import { DashboardBanner } from '@/components/dashboard/dashboard-banner';
 import { SectionHeader } from '@/components/section-header';
+import { plural } from '@/lib/plural';
 import { index as batches } from '@/routes/admin/batches';
 import { index as users } from '@/routes/admin/users';
 import type { User } from '@/types/models';
@@ -14,19 +14,21 @@ type AdminDashboardProps = {
 export default function AdminDashboard({ stats, pendingTeachers }: AdminDashboardProps) {
     return (
         <>
-            <PageHeader title="Dashboard" />
-            <StatCards
+            <DashboardBanner
+                headline={
+                    stats.pending_teachers > 0
+                        ? `${plural(stats.pending_teachers, 'teacher')} waiting for approval`
+                        : 'No teacher is waiting for approval'
+                }
                 stats={[
                     {
                         label: 'Pending teachers',
                         value: stats.pending_teachers,
-                        tone: 'primary',
                         href: users.url({ query: { status: 'pending' } }),
                     },
                     {
                         label: 'Active teachers',
                         value: stats.teachers,
-                        tone: 'secondary',
                         href: users.url({ query: { role: 'teacher' } }),
                     },
                     {

@@ -1,16 +1,17 @@
-import { Link } from '@inertiajs/react';
 import { Button } from '@rax-ds/ui';
 
+import { AddStudentForm } from '@/components/admin/add-student-form';
+import { AddTeacherForm } from '@/components/admin/add-teacher-form';
+import { ImportResultDialog, type ImportResultData } from '@/components/admin/import-result-dialog';
+import { ImportStudentsForm } from '@/components/admin/import-students-form';
 import { UserFilters, type UserFilterValues } from '@/components/admin/user-filters';
 import { UserRowActions } from '@/components/admin/user-row-actions';
 import { DataTable, type Column } from '@/components/data-table';
+import { FormDialog } from '@/components/form/form-dialog';
 import { PageHeader } from '@/components/page-header';
 import { Pagination } from '@/components/pagination';
 import { UserStatusBadge } from '@/components/user-status-badge';
-import { create as createStudent } from '@/routes/admin/students';
-import { create as createImport } from '@/routes/admin/students/import';
-import { create as createTeacher } from '@/routes/admin/teachers';
-import type { Option, Paginated, User } from '@/types/models';
+import type { Option, Paginated, UploadLimits, User } from '@/types/models';
 
 type UsersIndexProps = {
     users: Paginated<User>;
@@ -18,9 +19,21 @@ type UsersIndexProps = {
     roles: Option[];
     statuses: Option[];
     batches: Option[];
+    csvLimits: UploadLimits;
+    importResult: ImportResultData | null;
 };
 
-export default function UsersIndex({ users, filters, roles, statuses, batches }: UsersIndexProps) {
+const newAccountHint = 'The account is active at once. The default password is the university ID.';
+
+export default function UsersIndex({
+    users,
+    filters,
+    roles,
+    statuses,
+    batches,
+    csvLimits,
+    importResult,
+}: UsersIndexProps) {
     const columns: Column<User>[] = [
         { header: 'Name', cell: user => <UserName user={user} /> },
         { header: 'University ID', cell: user => user.university_id ?? '–' },
@@ -37,15 +50,35 @@ export default function UsersIndex({ users, filters, roles, statuses, batches }:
                 description="Accounts are never deleted, only disabled."
                 actions={
                     <>
-                        <Button asChild variant="surface" size="sm">
-                            <Link href={createImport()}>Import students</Link>
-                        </Button>
-                        <Button asChild variant="surface" size="sm">
-                            <Link href={createTeacher()}>Add teacher</Link>
-                        </Button>
-                        <Button asChild size="sm">
-                            <Link href={createStudent()}>Add student</Link>
-                        </Button>
+                        <FormDialog
+                            title="Import students"
+                            description="Valid rows are added. Rows with a problem are skipped and listed."
+                            trigger={
+                                <Button variant="surface" size="sm">
+                                    Import students
+                                </Button>
+                            }
+                        >
+                            <ImportStudentsForm batches={batches} limits={csvLimits} />
+                        </FormDialog>
+                        <FormDialog
+                            title="Add teacher"
+                            description={newAccountHint}
+                            trigger={
+                                <Button variant="surface" size="sm">
+                                    Add teacher
+                                </Button>
+                            }
+                        >
+                            <AddTeacherForm />
+                        </FormDialog>
+                        <FormDialog
+                            title="Add student"
+                            description={newAccountHint}
+                            trigger={<Button size="sm">Add student</Button>}
+                        >
+                            <AddStudentForm batches={batches} />
+                        </FormDialog>
                     </>
                 }
             />
@@ -56,6 +89,7 @@ export default function UsersIndex({ users, filters, roles, statuses, batches }:
                 rowKey={user => user.id}
                 empty="No users match these filters."
             />
+            {importResult && <ImportResultDialog result={importResult} />}
             <Pagination links={users.links} meta={users.meta} />
         </>
     );

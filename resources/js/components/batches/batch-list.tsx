@@ -4,6 +4,7 @@ import { BannerCard, CardCounts } from '@/components/banner-card';
 import { EmptyState } from '@/components/empty-state';
 import { Pagination } from '@/components/pagination';
 import { PersonLine } from '@/components/person-line';
+import { codeNumber } from '@/lib/code-number';
 import type { Batch, Paginated } from '@/types/models';
 
 type BatchListProps = {
@@ -26,7 +27,7 @@ export function BatchList({ batches, showUrl, empty }: BatchListProps) {
                         id={batch.id}
                         href={showUrl(batch.id)}
                         title={batch.name}
-                        mark={batch.name.split('-').at(-1) ?? ''}
+                        mark={codeNumber(batch.name)}
                     >
                         <PersonLine name={batch.creator_name} detail="Created this batch" />
                         <CardCounts

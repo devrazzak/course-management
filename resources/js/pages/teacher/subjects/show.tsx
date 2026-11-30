@@ -1,37 +1,64 @@
-import { Link } from '@inertiajs/react';
 import { Alert, AlertTitle, Button } from '@rax-ds/ui';
 
 import { AssignmentCards } from '@/components/assignments/assignment-cards';
-import { LectureActions } from '@/components/lectures/lecture-actions';
+import { CreateAssignmentForm } from '@/components/assignments/assignment-form';
+import { BannerHeader } from '@/components/banner-header';
+import { FormDialog } from '@/components/form/form-dialog';
 import { LectureCards } from '@/components/lectures/lecture-cards';
-import { PageHeader } from '@/components/page-header';
-import { SectionHeader } from '@/components/section-header';
+import { UploadLectureForm } from '@/components/lectures/lecture-form';
+import { LectureMenu } from '@/components/lectures/lecture-menu';
+import { PageTabs } from '@/components/page-tabs';
 import { ArchiveButton } from '@/components/subjects/archive-button';
-import { edit, index } from '@/routes/teacher/subjects';
-import { create as createAssignment } from '@/routes/teacher/subjects/assignments';
-import { create as createLecture } from '@/routes/teacher/subjects/lectures';
-import type { Assignment, Lecture, Subject } from '@/types/models';
+import { EditSubjectForm } from '@/components/subjects/subject-form';
+import { download } from '@/routes/teacher/lectures';
+import { index } from '@/routes/teacher/subjects';
+import type { Assignment, Lecture, Option, Subject, UploadLimits } from '@/types/models';
 
 type SubjectsShowProps = {
     subject: Subject;
     lectures: Lecture[];
     assignments: Assignment[];
+    nextLectureNumber: number;
+    terms: Option[];
+    limits: { lecture: UploadLimits; assignment: UploadLimits };
 };
 
-export default function SubjectsShow({ subject, lectures, assignments }: SubjectsShowProps) {
+export default function SubjectsShow({
+    subject,
+    lectures,
+    assignments,
+    nextLectureNumber,
+    terms,
+    limits,
+}: SubjectsShowProps) {
     return (
         <>
-            <PageHeader
-                title={`${subject.code}: ${subject.title}`}
-                bannerId={subject.id}
-                description={`${subject.batch_name} · ${subject.semester}`}
+            <BannerHeader
+                id={subject.id}
+                code={subject.code}
+                title={subject.title}
+                person={subject.teacher_name}
+                detail={`${subject.batch_name} · ${subject.semester}`}
+                stats={[
+                    { label: 'Lectures', value: lectures.length },
+                    { label: 'Assignments', value: assignments.length },
+                    { label: 'Open assignments', value: assignments.filter(({ is_closed }) => !is_closed).length },
+                ]}
                 parents={[{ label: 'Subjects', href: index.url() }]}
                 actions={
                     <>
                         <ArchiveButton subject={subject} />
-                        <Button asChild variant="surface" size="sm">
-                            <Link href={edit(subject.id)}>Edit subject</Link>
-                        </Button>
+                        <FormDialog
+                            title="Edit subject"
+                            description={`Taught to ${subject.batch_name}. The batch cannot be changed.`}
+                            trigger={
+                                <Button variant="surface" size="sm">
+                                    Edit subject
+                                </Button>
+                            }
+                        >
+                            <EditSubjectForm subject={subject} terms={terms} />
+                        </FormDialog>
                     </>
                 }
             />
@@ -41,33 +68,55 @@ export default function SubjectsShow({ subject, lectures, assignments }: Subject
                 </Alert>
             )}
 
-            <section className="flex flex-col gap-4">
-                <SectionHeader
-                    title="Lectures"
-                    action={
-                        <Button asChild size="xs">
-                            <Link href={createLecture(subject.id)}>Upload lecture</Link>
-                        </Button>
-                    }
-                />
-                <LectureCards
-                    lectures={lectures}
-                    actions={lecture => <LectureActions lecture={lecture} />}
-                    empty="No lectures yet. Upload the first one."
-                />
-            </section>
-
-            <section className="flex flex-col gap-4">
-                <SectionHeader
-                    title="Assignments"
-                    action={
-                        <Button asChild size="xs">
-                            <Link href={createAssignment(subject.id)}>Create assignment</Link>
-                        </Button>
-                    }
-                />
-                <AssignmentCards assignments={assignments} empty="No assignments yet. Create the first one." />
-            </section>
+            <PageTabs
+                defaultValue="lectures"
+                tabs={[
+                    {
+                        value: 'lectures',
+                        label: 'Lectures',
+                        action: (
+                            <FormDialog
+                                title="Upload lecture"
+                                description="Students of the batch can download it at once."
+                                trigger={<Button size="sm">Upload lecture</Button>}
+                            >
+                                <UploadLectureForm
+                                    subjectId={subject.id}
+                                    nextNumber={nextLectureNumber}
+                                    limits={limits.lecture}
+                                />
+                            </FormDialog>
+                        ),
+                        content: (
+                            <LectureCards
+                                lectures={lectures}
+                                downloadUrl={id => download.url(id)}
+                                menu={lecture => <LectureMenu lecture={lecture} limits={limits.lecture} />}
+                                empty="No lectures yet. Upload the first one."
+                            />
+                        ),
+                    },
+                    {
+                        value: 'assignments',
+                        label: 'Assignments',
+                        action: (
+                            <FormDialog
+                                title="Create assignment"
+                                description="Students of the batch can see it at once."
+                                trigger={<Button size="sm">Create assignment</Button>}
+                            >
+                                <CreateAssignmentForm subjectId={subject.id} limits={limits.assignment} />
+                            </FormDialog>
+                        ),
+                        content: (
+                            <AssignmentCards
+                                assignments={assignments}
+                                empty="No assignments yet. Create the first one."
+                            />
+                        ),
+                    },
+                ]}
+            />
         </>
     );
 }

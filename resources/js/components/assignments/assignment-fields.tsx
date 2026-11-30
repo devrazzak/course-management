@@ -58,7 +58,6 @@ export function AssignmentFields({
                 id="total_marks"
                 label="Total marks"
                 type="number"
-                min={1}
                 value={values.total_marks}
                 onValueChange={total_marks => onChange({ total_marks })}
                 error={errors.total_marks}

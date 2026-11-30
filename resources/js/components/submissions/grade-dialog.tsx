@@ -47,9 +47,7 @@ export function GradeDialog({ studentName, submission, totalMarks }: GradeDialog
                         id="marks"
                         label={`Marks (out of ${totalMarks})`}
                         type="number"
-                        min={0}
-                        max={totalMarks}
-                        step="0.01"
+                        step="any"
                         value={form.data.marks}
                         onValueChange={value => form.setData('marks', value)}
                         error={form.errors.marks}

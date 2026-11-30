@@ -21,7 +21,6 @@ export function LectureFields({ values, onChange, errors, limits, fileHint, prog
                 id="lecture_no"
                 label="Lecture number"
                 type="number"
-                min={1}
                 value={values.lecture_no}
                 onValueChange={value => onChange({ lecture_no: value })}
                 error={errors.lecture_no}

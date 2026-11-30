@@ -1,58 +1,78 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Course Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Teachers share lectures and assignments with a batch of students, students submit their work, and teachers grade it. Built with Laravel 13, Inertia 3, React 19, TypeScript and Rax DS.
 
-## About Laravel
+- Domain and business rules: [docs/SPEC.md](docs/SPEC.md)
+- Build plan: [docs/PLAN.md](docs/PLAN.md)
+- Decisions made during the build: [docs/DECISIONS.md](docs/DECISIONS.md)
+- Screenshots: [docs/screenshots](docs/screenshots)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Requirements
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- PHP 8.3 or newer with `pdo_mysql`
+- Composer 2
+- Node.js 22 or newer and pnpm
+- MySQL 8 or MariaDB 10.4 or newer
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Setup
 
 ```bash
-composer require laravel/boost --dev
+composer install
+pnpm install
+cp .env.example .env
+php artisan key:generate
 
-php artisan boost:install
+mysql -u root -h 127.0.0.1 -e "CREATE DATABASE course_management"
+mysql -u root -h 127.0.0.1 -e "CREATE DATABASE course_management_test"
+
+php artisan migrate --seed
+pnpm build
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Open http://localhost:8000. For development, run `pnpm dev` next to `php artisan serve` instead of `pnpm build`.
 
-## Contributing
+### PHP upload limits
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+The app allows files up to 20 MB, but PHP allows only 2 MB by default. Set these values in `php.ini` (`php --ini` shows where it is) and restart the server:
 
-## Code of Conduct
+```ini
+upload_max_filesize = 20M
+post_max_size = 25M
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Demo accounts
 
-## Security Vulnerabilities
+| Role | Login | Password |
+| --- | --- | --- |
+| Admin | `admin@course.test` | `password` |
+| Teacher | `teacher@course.test` or `T-1001` | `password` |
+| Teacher | `teacher2@course.test` or `T-1002` | `password` |
+| Student | `student@course.test` or `2023100001` | `password` |
+| Student, first login | `2023100002` | `2023100002` (must be changed) |
+| Teacher waiting for approval | `pending@course.test` | cannot log in yet |
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+The admin login comes from `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env`. `php artisan migrate:fresh --seed` resets everything to this demo data. For a real installation, change the admin values and run `php artisan db:seed --class=AdminSeeder` instead of the full seed.
 
-## License
+## Checks
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php artisan wayfinder:generate --skip-actions   # only needed before the first pnpm dev or pnpm build
+./vendor/bin/pint
+pnpm format && pnpm lint && pnpm typecheck
+php artisan test
+pnpm build
+```
+
+The tests use the `course_management_test` database, so they never touch the development data.
+
+## Structure
+
+| Path | Content |
+| --- | --- |
+| `app/Http/Controllers/{Auth,Admin,Teacher,Student}` | Thin controllers, split by role |
+| `app/Services` | Business rules and writes |
+| `app/Policies` | Who may do what with which record |
+| `resources/js/pages` | One file per Inertia page |
+| `resources/js/components` | Shared React components |
+| `resources/js/routes` | Typed routes generated by Wayfinder (not in git) |

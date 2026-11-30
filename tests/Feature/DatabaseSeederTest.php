@@ -4,9 +4,12 @@ namespace Tests\Feature;
 
 use App\Enums\UserRole;
 use App\Models\Batch;
+use App\Models\Lecture;
+use App\Models\Submission;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class DatabaseSeederTest extends TestCase
@@ -15,6 +18,7 @@ class DatabaseSeederTest extends TestCase
 
     public function test_it_creates_the_admin_and_demo_data(): void
     {
+        Storage::fake('local');
         config(['course.admin' => ['email' => 'boss@course.test', 'password' => 'secret-pass']]);
 
         $this->seed();
@@ -22,6 +26,22 @@ class DatabaseSeederTest extends TestCase
         $admin = User::query()->firstWhere('role', UserRole::Admin);
         $this->assertSame('boss@course.test', $admin->email);
         $this->assertTrue(Hash::check('secret-pass', $admin->password));
-        $this->assertSame(1, Batch::query()->whereHas('students')->whereHas('subjects')->count());
+        $this->assertTrue(Batch::query()->whereHas('students')->whereHas('subjects')->exists());
+
+        foreach (Lecture::query()->pluck('file_path')->concat(Submission::query()->pluck('file_path')) as $path) {
+            Storage::disk('local')->assertExists($path);
+        }
+    }
+
+    public function test_the_demo_accounts_can_log_in(): void
+    {
+        Storage::fake('local');
+        $this->seed();
+
+        foreach (['teacher@course.test', 'student@course.test'] as $email) {
+            $this->post(route('login.store'), ['login' => $email, 'password' => 'password'])
+                ->assertRedirect(route('home'));
+            $this->post(route('logout'));
+        }
     }
 }

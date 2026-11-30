@@ -8,6 +8,7 @@
         "typecheck": "tsc --noEmit"
     },
     "devDependencies": {
+        "@inertiajs/core": "^3.11.0",
         "@tailwindcss/vite": "^4.0.0",
         "@types/react": "^19.3.3",
         "@types/react-dom": "^19.3.0",

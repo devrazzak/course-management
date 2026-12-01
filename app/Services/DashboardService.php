@@ -72,7 +72,7 @@ class DashboardService
                 'submissions_to_mark' => $ungraded->count(),
             ],
             'toGrade' => $toGrade
-                ->with('subject')
+                ->with('subject.batch')
                 ->withCount(['submissions as ungraded_count' => fn (Builder $query) => $query->whereNull('graded_at')])
                 ->latest('id')
                 ->limit($this->listSize())

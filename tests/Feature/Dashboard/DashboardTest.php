@@ -64,6 +64,7 @@ class DashboardTest extends TestCase
                 ->where('toGrade.0.id', $closed->id)
                 ->where('toGrade.0.ungraded_count', 1)
                 ->where('toGrade.0.subject_code', $subject->code)
+                ->where('toGrade.0.batch_name', $subject->batch->name)
                 ->where('toGrade.1.ungraded_count', 2)
                 ->has('subjects', 1)
                 ->where('subjects.0.id', $subject->id));

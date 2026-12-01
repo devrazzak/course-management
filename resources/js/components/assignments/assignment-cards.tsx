@@ -40,6 +40,6 @@ function count({ submissions_count, ungraded_count }: Assignment) {
         : `${plural(ungraded_count, 'submission')} to mark`;
 }
 
-function detail({ subject_code, due_at, total_marks }: Assignment) {
-    return `Deadline: ${formatDateTime(due_at)}\n${[subject_code, `Total marks: ${total_marks}`].filter(Boolean).join(' · ')}`;
+function detail({ subject_code, batch_name, due_at, total_marks }: Assignment) {
+    return `Deadline: ${formatDateTime(due_at)}\n${[subject_code, batch_name, `Total marks: ${total_marks}`].filter(Boolean).join(' · ')}`;
 }

@@ -24,3 +24,4 @@ Work on the next unchecked step only. After each step: run the checks from `CLAU
 - [x] 20. View PDF files in the app (frontend): View button and a dialog that shows the PDF
 - [x] 21. Admin edits teacher and student accounts (backend): update route, `UpdateUserRequest`, default password follows a corrected ID; tests
 - [x] 22. Admin edits teacher and student accounts (frontend): Edit dialog in the user list, with the batch; remove the separate Change batch action
+- [x] 23. Show the batch on the assignment cards of the teacher dashboard

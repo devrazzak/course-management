@@ -22,6 +22,11 @@ class AssignmentResource extends JsonResource
             'exam' => $this->exam,
             'title' => $this->title,
             'subject_code' => $this->whenLoaded('subject', fn (): string => $this->subject->code),
+            // Only where a list mixes batches, as on the teacher dashboard
+            'batch_name' => $this->when(
+                $this->relationLoaded('subject') && $this->subject->relationLoaded('batch'),
+                fn (): string => $this->subject->batch->name,
+            ),
             'description' => $this->description,
             'has_attachment' => $this->attachment_path !== null,
             'attachment_is_pdf' => PdfFile::is($this->attachment_path),

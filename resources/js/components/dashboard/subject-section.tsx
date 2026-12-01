@@ -6,21 +6,25 @@ import { SubjectGrid } from '@/components/subjects/subject-grid';
 import type { Subject } from '@/types/models';
 
 type SubjectSectionProps = {
+    title: string;
     subjects: Subject[];
-    indexUrl: string;
+    /** Adds a link to the subject list when the section does not show every subject. */
+    indexUrl?: string;
     showUrl: (subjectId: number) => string;
     empty: string;
 };
 
-export function SubjectSection({ subjects, indexUrl, showUrl, empty }: SubjectSectionProps) {
+export function SubjectSection({ title, subjects, indexUrl, showUrl, empty }: SubjectSectionProps) {
     return (
         <section className="flex flex-col gap-4">
             <SectionHeader
-                title="Your subjects"
+                title={title}
                 action={
-                    <Button asChild variant="surface" size="xs">
-                        <Link href={indexUrl}>All subjects</Link>
-                    </Button>
+                    indexUrl && (
+                        <Button asChild variant="surface" size="xs">
+                            <Link href={indexUrl}>All subjects</Link>
+                        </Button>
+                    )
                 }
             />
             <SubjectGrid subjects={subjects} showUrl={showUrl} showSemester empty={empty} />

@@ -23,8 +23,8 @@ export const navigation: Record<UserRole, NavigationItem[]> = {
     ],
     teacher: [
         { label: 'Dashboard', href: teacherDashboard.url(), icon: DashboardIcon },
-        { label: 'Subjects', href: teacherSubjects.url(), icon: SubjectIcon },
         { label: 'Batches', href: teacherBatches.url(), icon: BatchIcon },
+        { label: 'Subjects', href: teacherSubjects.url(), icon: SubjectIcon },
     ],
     student: [
         { label: 'Dashboard', href: studentDashboard.url(), icon: DashboardIcon },

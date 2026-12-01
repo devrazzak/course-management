@@ -51,8 +51,6 @@ class DashboardService
     }
 
     /**
-     * The subjects are those of the current semester, the latest one that has subjects.
-     *
      * @return array{stats: array<string, int>, toGrade: Collection<int, Assignment>, subjects: Collection<int, Subject>}
      */
     public function forTeacher(User $teacher): array
@@ -79,7 +77,7 @@ class DashboardService
                 ->latest('id')
                 ->limit($this->listSize())
                 ->get(),
-            'subjects' => $this->subjectService->listForTeacher($teacher, null)['subjects'],
+            'subjects' => $this->subjectService->activeOfTeacher($teacher),
         ];
     }
 

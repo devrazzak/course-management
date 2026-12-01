@@ -120,16 +120,19 @@ class DashboardTest extends TestCase
                 ->where('recentSubmissions.1.marks', 18));
     }
 
-    public function test_dashboards_show_only_the_subjects_of_the_current_semester(): void
+    public function test_the_student_dashboard_shows_the_current_semester_and_the_teacher_every_semester(): void
     {
         $student = User::factory()->student()->create();
         $current = Subject::factory()->for($student->batch)->create(['term' => Term::Fall, 'year' => 2026]);
-        Subject::factory()->for($student->batch)->for($current->teacher, 'teacher')
+        $older = Subject::factory()->for($student->batch)->for($current->teacher, 'teacher')
             ->create(['term' => Term::Fall, 'year' => 2025]);
 
-        foreach (['student' => $student, 'teacher' => $current->teacher] as $role => $user) {
-            $this->actingAs($user)->get(route("{$role}.dashboard"))
-                ->assertInertia(fn ($page) => $page->has('subjects', 1)->where('subjects.0.id', $current->id));
-        }
+        $this->actingAs($student)->get(route('student.dashboard'))
+            ->assertInertia(fn ($page) => $page->has('subjects', 1)->where('subjects.0.id', $current->id));
+        $this->actingAs($current->teacher)->get(route('teacher.dashboard'))
+            ->assertInertia(fn ($page) => $page
+                ->has('subjects', 2)
+                ->where('subjects.0.id', $current->id)
+                ->where('subjects.1.id', $older->id));
     }
 }

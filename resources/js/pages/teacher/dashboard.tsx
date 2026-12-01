@@ -5,7 +5,7 @@ import { StatTiles } from '@/components/dashboard/stat-tiles';
 import { SubjectSection } from '@/components/dashboard/subject-section';
 import { SubjectIcon, TaskIcon, UploadIcon } from '@/components/icons';
 import { SectionHeader } from '@/components/section-header';
-import { index, show } from '@/routes/teacher/subjects';
+import { show } from '@/routes/teacher/subjects';
 import type { Assignment, Subject } from '@/types/models';
 
 type TeacherDashboardProps = {
@@ -47,8 +47,8 @@ export default function TeacherDashboard({ stats, toGrade, subjects }: TeacherDa
                 </section>
             )}
             <SubjectSection
+                title="All subjects"
                 subjects={subjects}
-                indexUrl={index.url()}
                 showUrl={id => show.url(id)}
                 empty="You have no active subjects. Create your first subject."
             />

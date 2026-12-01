@@ -73,6 +73,21 @@ class SubjectService
     }
 
     /**
+     * Every semester, the newest first.
+     *
+     * @return Collection<int, Subject>
+     */
+    public function activeOfTeacher(User $teacher): Collection
+    {
+        return $teacher->subjects()
+            ->active()
+            ->withDetails()
+            ->latestSemesterFirst()
+            ->latest('id')
+            ->get();
+    }
+
+    /**
      * @return Collection<int, Subject>
      */
     public function archivedOfTeacher(User $teacher): Collection

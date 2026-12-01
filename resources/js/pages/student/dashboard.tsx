@@ -49,6 +49,7 @@ export default function StudentDashboard({ stats, pending, recentSubmissions, su
                 </section>
             )}
             <SubjectSection
+                title="Your subjects"
                 subjects={subjects}
                 indexUrl={index.url()}
                 showUrl={id => show.url(id)}

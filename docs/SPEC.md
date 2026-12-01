@@ -116,6 +116,7 @@ Foreign keys use `restrictOnDelete()`. Teachers archive or keep records with his
 - Email is required for admins and teachers and optional for students, who may also remove it from the profile. An empty email is saved as null, because the unique index allows many nulls but only one empty string.
 - Teacher self-registration: name, email, university ID, designation, password → status `pending`, `must_change_password = false`.
 - Admin approves (→ `active`) or rejects (→ `rejected`, with a required reason saved in `reject_reason`) pending teachers. The reason is not shown at login.
+- The admin can edit a teacher or a student: name, email and university ID, plus the designation of a teacher or the batch of a student. While the default password is in use, it follows a corrected university ID. Admin accounts are not edited here.
 - The admin can delete any account except the own one, so one admin always stays. See Deleting.
 
 - Every user has a Profile page (name, email, phone, profile picture) and a separate Change password page, both in the user menu. Hovering the picture on the profile offers an upload, and the chosen file is saved at once. The picture can be added and replaced; it shows wherever a person's initials circle shows: header, profile, own dashboard, subject, batch and assignment banners and cards, submission cards and the approval list. Pictures of teachers and the admin are visible to every signed in user; the picture of a student only to the student, the admin and teachers who have a subject in their batch or got a submission from them.
@@ -228,7 +229,7 @@ Cross-batch or cross-teacher access must return 403 and must be covered by tests
 - **P3 Lecture**: P3.1 upload, P3.2 edit/delete, P3.3 view, P3.4 download
 - **P4 Assignment and submission**: P4.1 create, P4.2 edit, P4.3 view with status, P4.4 submit/replace, P4.5 deadline check, P4.6 view submissions, P4.7 extend deadline
 - **P5 Grading**: P5.1 marks, P5.2 feedback, P5.3 view marks, P5.4 dashboard summary
-- **P6 Admin**: P6.1 approve/reject teachers, P6.2 add teacher/student, P6.3 CSV import, P6.4 manage users, P6.5 change student batch, P6.6 manage batches, P6.7 reports (optional)
+- **P6 Admin**: P6.1 approve/reject teachers, P6.2 add teacher/student, P6.3 CSV import, P6.4 manage users, P6.5 edit a teacher or student (with the batch), P6.6 manage batches, P6.7 reports (optional)
 
 ## Time zone
 

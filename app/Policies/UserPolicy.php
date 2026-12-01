@@ -51,14 +51,14 @@ class UserPolicy
         return $this->managesAccount($user, $target) && $target->status === UserStatus::Active;
     }
 
-    public function resetPassword(User $user, User $target): bool
+    public function update(User $user, User $target): bool
     {
         return $this->managesAccount($user, $target);
     }
 
-    public function changeBatch(User $user, User $target): bool
+    public function resetPassword(User $user, User $target): bool
     {
-        return $user->hasRole(UserRole::Admin) && $target->hasRole(UserRole::Student);
+        return $this->managesAccount($user, $target);
     }
 
     /** The admin deletes any account but the own one, so at least one admin always stays. */

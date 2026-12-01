@@ -4,7 +4,6 @@ use App\Http\Controllers\Admin\BatchController;
 use App\Http\Controllers\Admin\BatchReportController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ReportController;
-use App\Http\Controllers\Admin\StudentBatchController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\StudentImportController;
 use App\Http\Controllers\Admin\TeacherController;
@@ -16,7 +15,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('dashboard', DashboardController::class)->name('dashboard');
 
-Route::resource('users', UserController::class)->only(['index', 'destroy']);
+Route::resource('users', UserController::class)->only(['index', 'update', 'destroy']);
 
 Route::controller(UserStatusController::class)->prefix('users/{user}')->name('users.')->group(function (): void {
     Route::patch('approve', 'approve')->name('approve');
@@ -26,7 +25,6 @@ Route::controller(UserStatusController::class)->prefix('users/{user}')->name('us
 });
 
 Route::patch('users/{user}/reset-password', [UserPasswordController::class, 'reset'])->name('users.reset-password');
-Route::patch('users/{user}/batch', [StudentBatchController::class, 'update'])->name('users.batch.update');
 
 Route::post('teachers', [TeacherController::class, 'store'])->name('teachers.store');
 Route::post('students', [StudentController::class, 'store'])->name('students.store');

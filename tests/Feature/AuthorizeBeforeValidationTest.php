@@ -36,10 +36,10 @@ class AuthorizeBeforeValidationTest extends TestCase
             ->assertForbidden();
     }
 
-    public function test_invalid_input_for_the_batch_of_a_teacher_is_forbidden(): void
+    public function test_invalid_input_for_an_admin_account_is_forbidden(): void
     {
         $this->actingAs(User::factory()->admin()->create())
-            ->patch(route('admin.users.batch.update', User::factory()->teacher()->create()))
+            ->patch(route('admin.users.update', User::factory()->admin()->create()))
             ->assertForbidden();
     }
 }

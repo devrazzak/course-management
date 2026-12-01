@@ -34,11 +34,11 @@ class UserResource extends JsonResource
             'created_batches_count' => $this->whenCounted('createdBatches'),
             'can' => [
                 'review' => $request->user()->can('review', $this->resource),
+                'update' => $request->user()->can('update', $this->resource),
                 'enable' => $request->user()->can('enable', $this->resource),
                 'disable' => $request->user()->can('disable', $this->resource),
                 'reset_password' => $request->user()->can('resetPassword', $this->resource),
                 'delete' => $request->user()->can('delete', $this->resource),
-                'change_batch' => $request->user()->can('changeBatch', $this->resource),
             ],
         ];
     }

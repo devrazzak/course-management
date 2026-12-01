@@ -1,9 +1,10 @@
 import { Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@rax-ds/ui';
 import { useState } from 'react';
 
-import { ChangeBatchDialog } from '@/components/admin/change-batch-dialog';
+import { EditUserForm } from '@/components/admin/edit-user-form';
 import { RejectTeacherDialog } from '@/components/admin/reject-teacher-dialog';
 import { ConfirmDialog, type Confirmation } from '@/components/confirm-dialog';
+import { FormDialog } from '@/components/form/form-dialog';
 import { deleteWarning } from '@/lib/delete-warning';
 import { plural } from '@/lib/plural';
 import { approve, destroy, disable, enable, resetPassword } from '@/routes/admin/users';
@@ -26,7 +27,7 @@ function userDeleteWarning({ subjects_count = 0, submissions_count = 0, created_
 
 export function UserRowActions({ user, batches }: { user: User; batches: Option[] }) {
     const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
-    const [changingBatch, setChangingBatch] = useState(false);
+    const [editing, setEditing] = useState(false);
     const [rejecting, setRejecting] = useState(false);
 
     const confirmations: (Confirmation & { allowed: boolean })[] = [
@@ -70,7 +71,7 @@ export function UserRowActions({ user, batches }: { user: User; batches: Option[
     ];
     const allowed = confirmations.filter(item => item.allowed);
 
-    if (allowed.length === 0 && !user.can.change_batch) {
+    if (allowed.length === 0 && !user.can.update) {
         return null;
     }
 
@@ -83,9 +84,7 @@ export function UserRowActions({ user, batches }: { user: User; batches: Option[
                     </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" size="sm">
-                    {user.can.change_batch && (
-                        <DropdownMenuItem onSelect={() => setChangingBatch(true)}>Change batch</DropdownMenuItem>
-                    )}
+                    {user.can.update && <DropdownMenuItem onSelect={() => setEditing(true)}>Edit</DropdownMenuItem>}
                     {allowed.map(item => (
                         <DropdownMenuItem
                             key={item.confirmLabel}
@@ -105,12 +104,14 @@ export function UserRowActions({ user, batches }: { user: User; batches: Option[
 
             <ConfirmDialog confirmation={confirmation} onClose={() => setConfirmation(null)} />
             <RejectTeacherDialog teacher={user} open={rejecting} onClose={() => setRejecting(false)} />
-            <ChangeBatchDialog
-                student={user}
-                batches={batches}
-                open={changingBatch}
-                onClose={() => setChangingBatch(false)}
-            />
+            <FormDialog
+                title={`Edit ${user.name}`}
+                description="A corrected ID also becomes the password while the default password is in use."
+                open={editing}
+                onOpenChange={setEditing}
+            >
+                <EditUserForm user={user} batches={batches} onSaved={() => setEditing(false)} />
+            </FormDialog>
         </>
     );
 }

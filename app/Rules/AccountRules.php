@@ -12,13 +12,19 @@ class AccountRules
     /**
      * @return array<string, array<int, mixed>>
      */
-    public static function identity(UserRole $role): array
+    public static function identity(UserRole $role, ?User $user = null): array
     {
         return [
             'name' => ['required', 'string', 'max:100'],
-            'email' => self::email($role),
+            'email' => self::email($role, $user),
             // Without "@" an ID can never be mistaken for an email at login
-            'university_id' => ['required', 'string', 'max:20', 'regex:/^[A-Za-z0-9-]+$/D', Rule::unique(User::class)],
+            'university_id' => [
+                'required',
+                'string',
+                'max:20',
+                'regex:/^[A-Za-z0-9-]+$/D',
+                Rule::unique(User::class)->ignore($user),
+            ],
         ];
     }
 

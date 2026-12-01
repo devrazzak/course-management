@@ -69,6 +69,21 @@ class UserService
         return $this->createWithDefaultPassword([...$data, 'role' => UserRole::Student]);
     }
 
+    /**
+     * @param  array{name: string, email: ?string, university_id: string, designation?: string, batch_id?: int}  $data
+     */
+    public function update(User $user, array $data): void
+    {
+        $user->fill($data);
+
+        // The default password is the university ID, so it follows a corrected ID until the user picks their own
+        if ($user->must_change_password && $user->isDirty('university_id')) {
+            $user->password = $user->university_id;
+        }
+
+        $user->save();
+    }
+
     public function setStatus(User $user, UserStatus $status): void
     {
         $user->update(['status' => $status]);
@@ -87,11 +102,6 @@ class UserService
     public function delete(User $user, User $admin): void
     {
         $this->deletionService->user($user, $admin);
-    }
-
-    public function changeBatch(User $student, int $batchId): void
-    {
-        $student->update(['batch_id' => $batchId]);
     }
 
     /**

@@ -3,7 +3,6 @@
 namespace Tests\Feature\Admin;
 
 use App\Enums\UserStatus;
-use App\Models\Batch;
 use App\Models\Subject;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -116,25 +115,6 @@ class ManageUserTest extends TestCase
     {
         $this->patch(route('admin.users.disable', $this->admin))->assertForbidden();
         $this->patch(route('admin.users.reset-password', $this->admin))->assertForbidden();
-    }
-
-    public function test_the_batch_of_a_student_can_be_changed(): void
-    {
-        $student = User::factory()->student()->create();
-        $batch = Batch::factory()->create();
-
-        $this->patch(route('admin.users.batch.update', $student), ['batch_id' => $batch->id])
-            ->assertSessionHas('success');
-
-        $this->assertSame($batch->id, $student->refresh()->batch_id);
-    }
-
-    public function test_a_teacher_cannot_be_put_in_a_batch(): void
-    {
-        $teacher = User::factory()->teacher()->create();
-
-        $this->patch(route('admin.users.batch.update', $teacher), ['batch_id' => Batch::factory()->create()->id])
-            ->assertForbidden();
     }
 
     public function test_other_roles_cannot_manage_users(): void

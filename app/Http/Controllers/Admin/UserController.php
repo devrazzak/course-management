@@ -6,6 +6,7 @@ use App\Enums\UserRole;
 use App\Enums\UserStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\ListUsersRequest;
+use App\Http\Requests\Admin\UpdateUserRequest;
 use App\Http\Resources\UserResource;
 use App\Models\User;
 use App\Rules\UploadRules;
@@ -32,6 +33,15 @@ class UserController extends Controller
             'csvLimits' => UploadRules::limits('student_csv'),
             'importResult' => $request->session()->get('import_result'),
         ]);
+    }
+
+    public function update(UpdateUserRequest $request, User $user, UserService $userService): RedirectResponse
+    {
+        Gate::authorize('update', $user);
+
+        $userService->update($user, $request->validated());
+
+        return back()->with('success', "The account of {$user->name} was updated.");
     }
 
     public function destroy(Request $request, User $user, UserService $userService): RedirectResponse

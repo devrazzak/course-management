@@ -69,7 +69,15 @@ export default function SubjectsShow({
                         >
                             <EditSubjectForm subject={subject} terms={terms} />
                         </FormDialog>
-                        <DeleteSubjectButton subject={subject} canDelete={canDelete} />
+                        <DeleteSubjectButton
+                            subject={subject}
+                            canDelete={canDelete}
+                            contents={{
+                                lectures: lectures.length,
+                                assignments: assignments.length,
+                                submissions: assignments.reduce((sum, item) => sum + (item.submissions_count ?? 0), 0),
+                            }}
+                        />
                     </>
                 }
             />

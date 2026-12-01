@@ -57,7 +57,11 @@ export default function AssignmentsShow({
                             <EditAssignmentForm assignment={assignment} exams={exams} limits={limits} />
                         </FormDialog>
                         <ExtendDeadlineDialog key={assignment.due_at} assignment={assignment} />
-                        <DeleteAssignmentButton assignment={assignment} canDelete={canDelete} />
+                        <DeleteAssignmentButton
+                            assignment={assignment}
+                            canDelete={canDelete}
+                            submissions={roster.filter(({ submission }) => submission).length}
+                        />
                     </>
                 }
             />

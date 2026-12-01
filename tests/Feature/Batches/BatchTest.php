@@ -58,19 +58,40 @@ class BatchTest extends TestCase
     {
         $user = User::factory()->{$role}()->create();
 
-        $this->actingAs($user)->post(route("{$role}.batches.store"), ['name' => 'Batch-70']);
+        $this->actingAs($user)->post(route("{$role}.batches.store"), ['number' => '70']);
 
         $this->assertDatabaseHas('batches', ['name' => 'Batch-70', 'created_by' => $user->id]);
+    }
+
+    public function test_only_the_number_of_a_batch_is_entered(): void
+    {
+        $this->actingAs(User::factory()->admin()->create());
+
+        $this->post(route('admin.batches.store'), ['number' => '100'])->assertSessionHasNoErrors();
+
+        $this->assertSame(['Batch-100'], Batch::query()->pluck('name')->all());
+    }
+
+    public function test_a_batch_number_is_a_number_from_1_to_9999(): void
+    {
+        $this->actingAs(User::factory()->admin()->create());
+
+        foreach (['Batch-67', 'batch 67', '67A', '0', '067', '-67', '6.7', '12345'] as $number) {
+            $this->post(route('admin.batches.store'), ['number' => $number])
+                ->assertSessionHasErrors(['number' => 'Write a number from 1 to 9999, such as 67.']);
+        }
+
+        $this->assertSame(0, Batch::query()->count());
     }
 
     #[DataProvider('staff')]
     public function test_batch_names_are_unique(string $role): void
     {
-        $batch = Batch::factory()->create();
+        $batch = Batch::factory()->create(['name' => 'Batch-67']);
 
         $this->actingAs(User::factory()->{$role}()->create())
-            ->post(route("{$role}.batches.store"), ['name' => $batch->name])
-            ->assertSessionHasErrors('name');
+            ->post(route("{$role}.batches.store"), ['number' => '67'])
+            ->assertSessionHasErrors(['number' => 'Batch-67 already exists.']);
     }
 
     #[DataProvider('staff')]
@@ -86,7 +107,8 @@ class BatchTest extends TestCase
                 ->component("{$role}/batches/show")
                 ->has('students.data', 1)
                 ->where('students.data.0.university_id', $student->university_id)
-                ->where('canDelete', false));
+                // Only the admin may delete a batch that has students
+                ->where('canDelete', $role === 'admin'));
     }
 
     public function test_the_batch_page_of_the_admin_lists_the_active_subjects_by_semester(): void
@@ -136,16 +158,6 @@ class BatchTest extends TestCase
         $this->assertModelMissing($batch);
     }
 
-    public function test_a_batch_with_students_or_subjects_cannot_be_deleted(): void
-    {
-        $withStudent = User::factory()->student()->create()->batch;
-        $withSubject = Subject::factory()->create()->batch;
-        $this->actingAs(User::factory()->admin()->create());
-
-        $this->delete(route('admin.batches.destroy', $withStudent))->assertForbidden();
-        $this->delete(route('admin.batches.destroy', $withSubject))->assertForbidden();
-    }
-
     public function test_a_teacher_cannot_delete_an_own_batch_with_students_or_any_subject(): void
     {
         $teacher = User::factory()->teacher()->create();
@@ -175,7 +187,7 @@ class BatchTest extends TestCase
         $this->actingAs($student);
 
         $this->get(route('teacher.batches.show', $student->batch_id))->assertForbidden();
-        $this->post(route('teacher.batches.store'), ['name' => 'X'])->assertForbidden();
+        $this->post(route('teacher.batches.store'), ['number' => '70'])->assertForbidden();
         $this->get(route('admin.batches.index'))->assertForbidden();
     }
 

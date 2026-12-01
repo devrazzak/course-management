@@ -3,13 +3,14 @@ import type { ReactNode } from 'react';
 import { BannerHeader } from '@/components/banner-header';
 import type { BannerStat } from '@/components/banner-stats';
 import { DeleteBatchButton } from '@/components/batches/delete-batch-button';
-import type { Batch, Paginated, Student } from '@/types/models';
+import type { Batch, BatchContents, Paginated, Student } from '@/types/models';
 import type { RouteDefinition } from '@/wayfinder';
 
 export type BatchDetailsProps = {
     batch: Batch;
     students: Paginated<Student>;
     canDelete: boolean;
+    contents?: BatchContents;
 };
 
 type BatchDetailsExtras = {
@@ -22,6 +23,7 @@ type BatchDetailsExtras = {
 export function BatchDetails({
     batch,
     canDelete,
+    contents,
     indexUrl,
     destroy,
     stats,
@@ -38,7 +40,9 @@ export function BatchDetails({
                 detail="Created this batch"
                 stats={stats}
                 parents={[{ label: 'Batches', href: indexUrl }]}
-                actions={<DeleteBatchButton batch={batch} canDelete={canDelete} destroy={destroy} />}
+                actions={
+                    <DeleteBatchButton batch={batch} canDelete={canDelete} destroy={destroy} contents={contents} />
+                }
             />
             {children}
         </>

@@ -40,6 +40,8 @@ export default function RegisterTeacher() {
                         <TextField
                             id="name"
                             label="Full name"
+                            required
+                            placeholder="e.g. Rahim Uddin"
                             autoComplete="name"
                             value={form.data.name}
                             onValueChange={value => form.setData('name', value)}
@@ -48,6 +50,8 @@ export default function RegisterTeacher() {
                         <TextField
                             id="email"
                             label="Email"
+                            required
+                            placeholder="e.g. name@example.com"
                             type="email"
                             autoComplete="email"
                             value={form.data.email}
@@ -57,6 +61,8 @@ export default function RegisterTeacher() {
                         <TextField
                             id="university_id"
                             label="Teacher ID"
+                            required
+                            placeholder="e.g. T-1001"
                             value={form.data.university_id}
                             onValueChange={value => form.setData('university_id', value)}
                             error={form.errors.university_id}
@@ -64,7 +70,8 @@ export default function RegisterTeacher() {
                         <TextField
                             id="designation"
                             label="Designation"
-                            placeholder="Lecturer"
+                            required
+                            placeholder="e.g. Lecturer"
                             value={form.data.designation}
                             onValueChange={value => form.setData('designation', value)}
                             error={form.errors.designation}
@@ -72,6 +79,8 @@ export default function RegisterTeacher() {
                         <PasswordField
                             id="password"
                             label="Password"
+                            required
+                            placeholder="At least 8 characters"
                             autoComplete="new-password"
                             value={form.data.password}
                             onValueChange={value => form.setData('password', value)}
@@ -80,6 +89,8 @@ export default function RegisterTeacher() {
                         <PasswordField
                             id="password_confirmation"
                             label="Confirm password"
+                            required
+                            placeholder="Repeat password"
                             autoComplete="new-password"
                             value={form.data.password_confirmation}
                             onValueChange={value => form.setData('password_confirmation', value)}

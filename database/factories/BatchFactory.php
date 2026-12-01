@@ -14,7 +14,7 @@ class BatchFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->unique()->numerify('Batch-####'),
+            'name' => 'Batch-'.fake()->unique()->numberBetween(1000, 9999),
             'created_by' => User::factory()->teacher(),
         ];
     }

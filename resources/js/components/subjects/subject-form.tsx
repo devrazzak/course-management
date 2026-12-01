@@ -36,6 +36,7 @@ export function CreateSubjectForm({ terms, batches, batchId, teachers }: CreateS
                 <SelectField
                     id="batch_id"
                     label="Batch"
+                    required
                     placeholder="Select a batch"
                     hint="Is the batch missing? Create it on the Batches page first."
                     options={batches}
@@ -48,6 +49,7 @@ export function CreateSubjectForm({ terms, batches, batchId, teachers }: CreateS
                 <SelectField
                     id="teacher_id"
                     label="Teacher"
+                    required
                     placeholder="Select a teacher"
                     options={teachers}
                     value={form.data.teacher_id}

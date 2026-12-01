@@ -12,6 +12,8 @@ use Illuminate\Database\Eloquent\Collection;
 
 class SubjectService
 {
+    public function __construct(private readonly DeletionService $deletionService) {}
+
     /**
      * @return array{semesters: array<int, array{value: string, label: string}>, semester: ?string, subjects: Collection<int, Subject>}
      */
@@ -128,7 +130,7 @@ class SubjectService
 
     public function delete(Subject $subject): void
     {
-        $subject->delete();
+        $this->deletionService->subject($subject);
     }
 
     public function setArchived(Subject $subject, bool $isArchived): void

@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Enums\UserRole;
 use App\Models\Assignment;
 use App\Models\User;
 
@@ -25,6 +26,7 @@ class AssignmentPolicy
 
     public function delete(User $user, Assignment $assignment): bool
     {
-        return $this->manage($user, $assignment) && $assignment->submissions()->doesntExist();
+        return $user->hasRole(UserRole::Admin)
+            || ($this->manage($user, $assignment) && $assignment->submissions()->doesntExist());
     }
 }

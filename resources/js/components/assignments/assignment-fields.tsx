@@ -45,6 +45,8 @@ export function AssignmentFields({
                 <TextField
                     id="title"
                     label="Title"
+                    required
+                    placeholder="e.g. Mid term assignment"
                     value={values.title}
                     onValueChange={title => onChange({ title })}
                     error={errors.title}
@@ -52,6 +54,7 @@ export function AssignmentFields({
                 <TextareaField
                     id="description"
                     label="Instructions (optional)"
+                    placeholder="e.g. What to answer and which file to upload"
                     value={values.description}
                     onValueChange={description => onChange({ description })}
                     error={errors.description}
@@ -70,6 +73,7 @@ export function AssignmentFields({
                 <ChoiceField
                     id="exam"
                     label="Exam"
+                    required
                     options={exams}
                     value={values.exam}
                     onValueChange={exam => onChange({ exam })}
@@ -78,6 +82,8 @@ export function AssignmentFields({
                 <TextField
                     id="total_marks"
                     label="Total marks"
+                    required
+                    placeholder="e.g. 20"
                     type="number"
                     value={values.total_marks}
                     onValueChange={total_marks => onChange({ total_marks })}

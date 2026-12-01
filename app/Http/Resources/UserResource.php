@@ -28,6 +28,10 @@ class UserResource extends JsonResource
             'batch_name' => $this->batch?->name,
             'status' => $this->status,
             'reject_reason' => $this->reject_reason,
+            // Only loaded for the user list, whose delete confirmation names them
+            'subjects_count' => $this->whenCounted('subjects'),
+            'submissions_count' => $this->whenCounted('submissions'),
+            'created_batches_count' => $this->whenCounted('createdBatches'),
             'can' => [
                 'review' => $request->user()->can('review', $this->resource),
                 'enable' => $request->user()->can('enable', $this->resource),

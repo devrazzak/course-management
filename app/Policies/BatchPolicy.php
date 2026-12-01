@@ -29,9 +29,11 @@ class BatchPolicy
 
     public function delete(User $user, Batch $batch): bool
     {
-        $owns = $user->hasRole(UserRole::Admin) || $batch->created_by === $user->id;
-
-        return $owns && $batch->students()->doesntExist() && $batch->subjects()->doesntExist();
+        // The admin may delete any batch; its students and subjects go with it
+        return $user->hasRole(UserRole::Admin)
+            || ($batch->created_by === $user->id
+                && $batch->students()->doesntExist()
+                && $batch->subjects()->doesntExist());
     }
 
     private function isStaff(User $user): bool

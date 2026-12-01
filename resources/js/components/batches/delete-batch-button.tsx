@@ -3,12 +3,19 @@ import { useState } from 'react';
 
 import { BlockedDeleteButton } from '@/components/blocked-delete-button';
 import { ConfirmDialog, type Confirmation } from '@/components/confirm-dialog';
-import type { Batch } from '@/types/models';
+import { deleteWarning } from '@/lib/delete-warning';
+import type { Batch, BatchContents } from '@/types/models';
 import type { RouteDefinition } from '@/wayfinder';
 
-type DeleteBatchButtonProps = { batch: Batch; canDelete: boolean; destroy: RouteDefinition<'delete'> };
+type DeleteBatchButtonProps = {
+    batch: Batch;
+    canDelete: boolean;
+    destroy: RouteDefinition<'delete'>;
+    /** Set for the admin, who can delete a batch that is not empty. */
+    contents?: BatchContents;
+};
 
-export function DeleteBatchButton({ batch, canDelete, destroy }: DeleteBatchButtonProps) {
+export function DeleteBatchButton({ batch, canDelete, destroy, contents }: DeleteBatchButtonProps) {
     const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
 
     if (!canDelete) {
@@ -20,7 +27,17 @@ export function DeleteBatchButton({ batch, canDelete, destroy }: DeleteBatchButt
     const confirmDelete = () =>
         setConfirmation({
             title: `Delete ${batch.name}?`,
-            description: 'The batch has no students or subjects. This cannot be undone.',
+            description: deleteWarning(
+                contents
+                    ? [
+                          [contents.students, 'student account'],
+                          [contents.subjects, 'subject'],
+                          [contents.lectures, 'lecture'],
+                          [contents.assignments, 'assignment'],
+                          [contents.submissions, 'submission'],
+                      ]
+                    : [],
+            ),
             confirmLabel: 'Delete',
             action: destroy,
             destructive: true,

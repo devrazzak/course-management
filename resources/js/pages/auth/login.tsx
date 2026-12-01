@@ -27,6 +27,8 @@ export default function Login() {
                     <TextField
                         id="login"
                         label="Student ID, Teacher ID or email"
+                        required
+                        placeholder="e.g. 2023100001 or name@example.com"
                         autoComplete="username"
                         autoFocus
                         value={form.data.login}
@@ -36,6 +38,8 @@ export default function Login() {
                     <PasswordField
                         id="password"
                         label="Password"
+                        required
+                        placeholder="Enter your password"
                         autoComplete="current-password"
                         value={form.data.password}
                         onValueChange={value => form.setData('password', value)}

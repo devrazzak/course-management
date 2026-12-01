@@ -11,6 +11,7 @@ use App\Http\Resources\StudentResource;
 use App\Http\Resources\SubjectResource;
 use App\Models\Batch;
 use App\Services\BatchService;
+use App\Services\DeletionService;
 use App\Services\SubjectService;
 use App\Services\UserService;
 use Illuminate\Database\Eloquent\Builder;
@@ -36,7 +37,7 @@ class BatchController extends Controller
     {
         Gate::authorize('create', Batch::class);
 
-        $batch = $this->batchService->create($request->user(), $request->validated('name'));
+        $batch = $this->batchService->create($request->user(), $request->batchName());
 
         return redirect()->route('admin.batches.show', $batch)->with('success', 'Batch created.');
     }
@@ -46,6 +47,7 @@ class BatchController extends Controller
         Batch $batch,
         SubjectService $subjectService,
         UserService $userService,
+        DeletionService $deletionService,
     ): Response {
         Gate::authorize('view', $batch);
 
@@ -62,6 +64,7 @@ class BatchController extends Controller
             'terms' => Term::options(),
             'students' => StudentResource::collection($this->batchService->paginateStudents($batch)),
             'canDelete' => $request->user()->can('delete', $batch),
+            'contents' => $deletionService->batchContents($batch),
         ]);
     }
 

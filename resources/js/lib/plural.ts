@@ -1,4 +1,4 @@
 /** 1 teacher, 2 teachers */
-export function plural(count: number, noun: string) {
-    return `${count} ${noun}${count === 1 ? '' : 's'}`;
+export function plural(count: number, noun: string, nouns = `${noun}s`) {
+    return `${count} ${count === 1 ? noun : nouns}`;
 }

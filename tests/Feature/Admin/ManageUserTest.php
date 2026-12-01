@@ -5,7 +5,6 @@ namespace Tests\Feature\Admin;
 use App\Enums\UserStatus;
 use App\Models\Batch;
 use App\Models\Subject;
-use App\Models\Submission;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -163,7 +162,7 @@ class ManageUserTest extends TestCase
         }
     }
 
-    public function test_a_user_without_history_can_be_deleted(): void
+    public function test_a_user_without_any_records_can_be_deleted(): void
     {
         $teacher = User::factory()->teacher()->status(UserStatus::Pending)->create();
         $student = User::factory()->student()->create();
@@ -175,33 +174,17 @@ class ManageUserTest extends TestCase
         }
     }
 
-    public function test_a_user_with_history_cannot_be_deleted(): void
+    public function test_the_user_list_gives_what_a_delete_confirmation_names(): void
     {
-        $student = Submission::factory()->create()->student;
-        $teacher = Subject::factory()->create()->teacher;
-        $creator = User::factory()->teacher()->has(Batch::factory(), 'createdBatches')->create();
-
-        foreach ([$student, $teacher, $creator] as $user) {
-            $this->delete(route('admin.users.destroy', $user))->assertForbidden();
-
-            $this->assertModelExists($user);
-        }
-    }
-
-    public function test_the_user_list_says_who_can_be_deleted(): void
-    {
-        $student = User::factory()->for(Batch::factory()->for($this->admin, 'creator'))->create();
         $teacher = Subject::factory()->create()->teacher;
 
-        foreach ([[$student, true], [$teacher, false], [$this->admin, false]] as [$user, $canDelete]) {
-            $this->get(route('admin.users.index', ['search' => $user->email]))
-                ->assertInertia(fn ($page) => $page->where('users.data.0.can.delete', $canDelete));
-        }
-    }
-
-    public function test_an_admin_account_cannot_be_deleted(): void
-    {
-        $this->delete(route('admin.users.destroy', User::factory()->admin()->create()))->assertForbidden();
-        $this->delete(route('admin.users.destroy', $this->admin))->assertForbidden();
+        $this->get(route('admin.users.index', ['search' => $teacher->email]))
+            ->assertInertia(fn ($page) => $page
+                ->where('users.data.0.can.delete', true)
+                ->where('users.data.0.subjects_count', 1)
+                ->where('users.data.0.submissions_count', 0)
+                ->where('users.data.0.created_batches_count', 0));
+        $this->get(route('admin.users.index', ['search' => $this->admin->email]))
+            ->assertInertia(fn ($page) => $page->where('users.data.0.can.delete', false));
     }
 }

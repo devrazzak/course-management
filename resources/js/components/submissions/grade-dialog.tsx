@@ -46,6 +46,8 @@ export function GradeDialog({ studentName, submission, totalMarks }: GradeDialog
                     <TextField
                         id="marks"
                         label={`Marks (out of ${totalMarks})`}
+                        required
+                        placeholder={`e.g. ${Math.round(totalMarks * 0.8)}`}
                         type="number"
                         step="any"
                         value={form.data.marks}
@@ -55,6 +57,7 @@ export function GradeDialog({ studentName, submission, totalMarks }: GradeDialog
                     <TextareaField
                         id="feedback"
                         label="Feedback (optional)"
+                        placeholder="e.g. What was done well and what to improve"
                         value={form.data.feedback}
                         onValueChange={value => form.setData('feedback', value)}
                         error={form.errors.feedback}

@@ -38,6 +38,7 @@ export function CreateAssignmentForm({ subjectId, exams, limits }: CreateAssignm
                     <TextField
                         id="due_at"
                         label="Deadline"
+                        required
                         type="datetime-local"
                         hint="It can be extended later, but not moved earlier."
                         value={form.data.due_at}

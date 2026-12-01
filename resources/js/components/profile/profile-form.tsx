@@ -35,6 +35,8 @@ export function ProfileForm({ profile, photoLimits }: { profile: Profile; photoL
                         <TextField
                             id="name"
                             label="Full name"
+                            required
+                            placeholder="e.g. Rahim Uddin"
                             autoComplete="name"
                             value={form.data.name}
                             onValueChange={value => form.setData('name', value)}
@@ -43,6 +45,8 @@ export function ProfileForm({ profile, photoLimits }: { profile: Profile; photoL
                         <TextField
                             id="email"
                             label={user?.role === 'student' ? 'Email (optional)' : 'Email'}
+                            required={user?.role !== 'student'}
+                            placeholder="e.g. name@example.com"
                             type="email"
                             autoComplete="email"
                             value={form.data.email}
@@ -52,6 +56,7 @@ export function ProfileForm({ profile, photoLimits }: { profile: Profile; photoL
                         <TextField
                             id="phone"
                             label="Phone number (optional)"
+                            placeholder="e.g. 01712345678"
                             type="tel"
                             autoComplete="tel"
                             value={form.data.phone}

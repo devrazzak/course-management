@@ -43,6 +43,7 @@ export function ExtendDeadlineDialog({ assignment }: { assignment: Assignment })
                     <TextField
                         id="due_at"
                         label="New deadline"
+                        required
                         type="datetime-local"
                         value={form.data.due_at}
                         onValueChange={value => form.setData('due_at', value)}

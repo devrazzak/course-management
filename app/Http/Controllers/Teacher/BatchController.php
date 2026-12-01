@@ -33,7 +33,7 @@ class BatchController extends Controller
     {
         Gate::authorize('create', Batch::class);
 
-        $batch = $this->batchService->create($request->user(), $request->validated('name'));
+        $batch = $this->batchService->create($request->user(), $request->batchName());
 
         return redirect()->route('teacher.batches.show', $batch)->with('success', 'Batch created.');
     }

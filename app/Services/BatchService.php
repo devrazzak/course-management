@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Builder;
 
 class BatchService
 {
+    public function __construct(private readonly DeletionService $deletionService) {}
+
     /**
      * Every batch as select options.
      *
@@ -61,7 +63,7 @@ class BatchService
 
     public function delete(Batch $batch): void
     {
-        $batch->delete();
+        $this->deletionService->batch($batch);
     }
 
     /**

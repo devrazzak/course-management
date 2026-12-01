@@ -33,7 +33,7 @@ class DashboardService
                 'batches' => Batch::query()->count(),
                 'disabled' => User::query()->where('status', UserStatus::Disabled)->count(),
             ],
-            'pendingTeachers' => $pendingTeachers->with('batch')->withHistory()->latest('id')->limit($this->listSize())->get(),
+            'pendingTeachers' => $pendingTeachers->with('batch')->latest('id')->limit($this->listSize())->get(),
             'teachers' => User::query()
                 ->where('role', UserRole::Teacher)
                 ->where('status', UserStatus::Active)

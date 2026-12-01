@@ -1,12 +1,28 @@
 import { Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@rax-ds/ui';
 import { useState } from 'react';
 
-import { BlockedDeleteItem } from '@/components/admin/blocked-delete-item';
 import { ChangeBatchDialog } from '@/components/admin/change-batch-dialog';
 import { RejectTeacherDialog } from '@/components/admin/reject-teacher-dialog';
 import { ConfirmDialog, type Confirmation } from '@/components/confirm-dialog';
+import { deleteWarning } from '@/lib/delete-warning';
+import { plural } from '@/lib/plural';
 import { approve, destroy, disable, enable, resetPassword } from '@/routes/admin/users';
 import type { Option, User } from '@/types/models';
+
+/** The subjects of a teacher and the work of a student go with the account; created batches stay. */
+function userDeleteWarning({ subjects_count = 0, submissions_count = 0, created_batches_count = 0 }: User) {
+    const warning = deleteWarning([
+        [subjects_count, 'subject'],
+        [submissions_count, 'submission'],
+    ]);
+    const lessons = subjects_count > 0 ? ' Subjects go with all their lectures, assignments and submissions.' : '';
+    const batches =
+        created_batches_count > 0
+            ? ` The ${plural(created_batches_count, 'batch', 'batches')} this user created stay and pass to you.`
+            : '';
+
+    return warning + lessons + batches;
+}
 
 export function UserRowActions({ user, batches }: { user: User; batches: Option[] }) {
     const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
@@ -46,7 +62,7 @@ export function UserRowActions({ user, batches }: { user: User; batches: Option[
         {
             allowed: user.can.delete,
             title: `Delete ${user.name}?`,
-            description: 'The account has no submissions, subjects or batches. This cannot be undone.',
+            description: userDeleteWarning(user),
             confirmLabel: 'Delete',
             action: destroy(user.id),
             destructive: true,
@@ -83,9 +99,6 @@ export function UserRowActions({ user, batches }: { user: User; batches: Option[
                         <DropdownMenuItem variant="destructive" onSelect={() => setRejecting(true)}>
                             Reject
                         </DropdownMenuItem>
-                    )}
-                    {!user.can.delete && (
-                        <BlockedDeleteItem reason="A user with submissions, subjects or batches can only be disabled" />
                     )}
                 </DropdownMenuContent>
             </DropdownMenu>

@@ -19,15 +19,20 @@ type LectureFieldsProps = {
     exams: Option[];
     limits: UploadLimits;
     fileHint?: string;
+    /** Only a new lecture needs a file. */
+    fileRequired?: boolean;
     progress?: number;
 };
 
-export function LectureFields({ values, onChange, errors, exams, limits, fileHint, progress }: LectureFieldsProps) {
+export function LectureFields(props: LectureFieldsProps) {
+    const { values, onChange, errors, exams, limits, fileHint, fileRequired, progress } = props;
+
     return (
         <>
             <SelectField
                 id="exam"
                 label="Exam"
+                required
                 placeholder="Mid Term or Final"
                 options={exams}
                 value={values.exam}
@@ -37,6 +42,8 @@ export function LectureFields({ values, onChange, errors, exams, limits, fileHin
             <TextField
                 id="lecture_no"
                 label="Lecture number"
+                required
+                placeholder="e.g. 1"
                 type="number"
                 value={values.lecture_no}
                 onValueChange={value => onChange({ lecture_no: value })}
@@ -45,6 +52,8 @@ export function LectureFields({ values, onChange, errors, exams, limits, fileHin
             <TextField
                 id="title"
                 label="Title"
+                required
+                placeholder="e.g. Introduction and course outline"
                 value={values.title}
                 onValueChange={value => onChange({ title: value })}
                 error={errors.title}
@@ -52,6 +61,7 @@ export function LectureFields({ values, onChange, errors, exams, limits, fileHin
             <TextareaField
                 id="description"
                 label="Description (optional)"
+                placeholder="e.g. What this lecture covers"
                 value={values.description}
                 onValueChange={value => onChange({ description: value })}
                 error={errors.description}
@@ -59,6 +69,7 @@ export function LectureFields({ values, onChange, errors, exams, limits, fileHin
             <FileField
                 id="file"
                 label="File"
+                required={fileRequired}
                 hint={fileHint}
                 limits={limits}
                 onFileChange={file => onChange({ file })}

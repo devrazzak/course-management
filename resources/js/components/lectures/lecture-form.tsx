@@ -30,6 +30,7 @@ export function UploadLectureForm({ subjectId, exams, nextNumber, limits }: Uplo
                 errors={form.errors}
                 exams={exams}
                 limits={limits}
+                fileRequired
                 progress={form.progress?.percentage}
             />
         </DialogForm>

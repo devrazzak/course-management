@@ -1,10 +1,12 @@
 import { Field, FieldError, FieldLabel, ToggleGroup, ToggleGroupItem } from '@rax-ds/ui';
 
+import { RequiredMark } from '@/components/form/required-mark';
 import type { Option } from '@/types/models';
 
 type ChoiceFieldProps = {
     id: string;
     label: string;
+    required?: boolean;
     options: Option[];
     value: string;
     onValueChange: (value: string) => void;
@@ -12,10 +14,15 @@ type ChoiceFieldProps = {
 };
 
 /** A choice between a few options, all visible as buttons. */
-export function ChoiceField({ id, label, options, value, onValueChange, error }: ChoiceFieldProps) {
+export function ChoiceField(props: ChoiceFieldProps) {
+    const { id, label, required, options, value, onValueChange, error } = props;
+
     return (
         <Field data-invalid={!!error}>
-            <FieldLabel id={`${id}-label`}>{label}</FieldLabel>
+            <FieldLabel id={`${id}-label`}>
+                {label}
+                {required && <RequiredMark />}
+            </FieldLabel>
             <ToggleGroup
                 id={id}
                 type="single"

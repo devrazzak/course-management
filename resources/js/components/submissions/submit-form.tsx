@@ -27,6 +27,7 @@ export function SubmitForm({ assignmentId, limits, isReplacing }: SubmitFormProp
                 <FileField
                     id="file"
                     label={isReplacing ? 'Replace your file' : 'Your file'}
+                    required
                     hint={isReplacing ? 'The earlier file is replaced.' : undefined}
                     limits={limits}
                     onFileChange={changeFile}

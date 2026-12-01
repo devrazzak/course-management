@@ -32,6 +32,8 @@ export function ChangeBatchDialog({ student, batches, open, onClose }: ChangeBat
                     <SelectField
                         id="batch_id"
                         label="Batch"
+                        required
+                        placeholder="Select a batch"
                         options={batches}
                         value={form.data.batch_id}
                         onValueChange={value => form.setData('batch_id', value)}

@@ -10,12 +10,14 @@ type FileDropProps = {
     /** Accepted types and size, shown while no file is chosen. */
     limitText: string;
     onFileChange: (file: File | null) => void;
+    required?: boolean;
     invalid: boolean;
     describedBy: string;
 };
 
 /** A box to drop a file on, or to click to choose one. */
-export function FileDrop({ id, extensions, limitText, onFileChange, invalid, describedBy }: FileDropProps) {
+export function FileDrop(props: FileDropProps) {
+    const { id, extensions, limitText, onFileChange, required, invalid, describedBy } = props;
     const input = useRef<HTMLInputElement>(null);
     const [file, setFile] = useState<File | null>(null);
     const [isDragging, setIsDragging] = useState(false);
@@ -71,6 +73,7 @@ export function FileDrop({ id, extensions, limitText, onFileChange, invalid, des
                 type="file"
                 className="sr-only"
                 accept={extensions.map(extension => `.${extension}`).join(',')}
+                aria-required={required}
                 aria-invalid={invalid}
                 aria-describedby={describedBy}
                 onChange={event => change(event.target.files?.[0] ?? null)}

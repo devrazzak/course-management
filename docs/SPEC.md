@@ -46,7 +46,7 @@ All tables also have Laravel `created_at` / `updated_at`.
 | Column | Type | Notes |
 | --- | --- | --- |
 | id | bigint PK | |
-| name | varchar(30) | unique, e.g. `Batch-67` |
+| name | varchar(30) | unique, always `Batch-<number>`, e.g. `Batch-67` |
 | created_by | FK users | teacher or admin who created it |
 
 ### subjects
@@ -104,7 +104,7 @@ Unique: `(subject_id, lecture_no)`.
 Unique: `(assignment_id, student_id)`.
 **There is no `is_late` column.** Late = `submitted_at > assignment.due_at`, computed in the model, so extending a deadline fixes old submissions automatically.
 
-Foreign keys use `restrictOnDelete()`; records with history are archived or disabled, not deleted.
+Foreign keys use `restrictOnDelete()`. Teachers archive or keep records with history; only the admin deletes them, and `DeletionService` then removes the dependent records and their files explicitly.
 
 ## Business rules
 
@@ -116,7 +116,7 @@ Foreign keys use `restrictOnDelete()`; records with history are archived or disa
 - Email is required for admins and teachers and optional for students, who may also remove it from the profile. An empty email is saved as null, because the unique index allows many nulls but only one empty string.
 - Teacher self-registration: name, email, university ID, designation, password → status `pending`, `must_change_password = false`.
 - Admin approves (→ `active`) or rejects (→ `rejected`, with a required reason saved in `reject_reason`) pending teachers. The reason is not shown at login.
-- The admin can delete a teacher or student who has no submissions, no subjects and created no batches. Any other user can only be disabled. Admin accounts are never deleted.
+- The admin can delete any account except the own one, so one admin always stays. See Deleting.
 
 - Every user has a Profile page (name, email, phone, profile picture) and a separate Change password page, both in the user menu. Hovering the picture on the profile offers an upload, and the chosen file is saved at once. The picture can be added and replaced; it shows wherever a person's initials circle shows: header, profile, own dashboard, subject, batch and assignment banners and cards, submission cards and the approval list. Pictures of teachers and the admin are visible to every signed in user; the picture of a student only to the student, the admin and teachers who have a subject in their batch or got a submission from them.
 
@@ -126,9 +126,9 @@ Foreign keys use `restrictOnDelete()`; records with history are archived or disa
 - The result shows how many were added and which rows were skipped and why.
 
 ### Batches
-- Teachers and the admin can create batches. A teacher sees batches they created or that contain one of their subjects.
+- Teachers and the admin can create batches. They enter only the number, 1 to 9999, after a fixed `Batch-` prefix, so a batch cannot exist twice under two spellings. A teacher sees batches they created or that contain one of their subjects.
 - The batch page of a teacher opens with their own active subjects in that batch; the student list (P2.2) is the second tab. The batch list of a teacher counts the same subjects. The batch page of the admin has two tabs: the students, then the active subjects of every teacher in the batch, one semester at a time (each card opens the subject).
-- A batch without students and subjects can be deleted by the teacher who created it or by the admin. A batch with students or any subject, archived or of another teacher, cannot be deleted.
+- A teacher can delete a batch they created that has no students and no subjects. A batch with students or any subject, archived or of another teacher, cannot be deleted by a teacher. The admin can delete any batch (see Deleting).
 
 ### Subjects
 - A teacher creates a subject inside a batch with code, title, term and year. The admin can too, and also chooses the active teacher who teaches it.
@@ -136,7 +136,7 @@ Foreign keys use `restrictOnDelete()`; records with history are archived or disa
 - Lists show the newest record first: subjects, lectures, assignments, batches, users and the dashboard lists. Student lists are always in university ID order: inside a batch, inside an assignment and in the user list, where the other users come first (newest first) and the students follow.
 - Pages list subjects by semester; the default is the latest semester that has subjects.
 - Archived subjects are hidden from students and listed separately for the teacher.
-- A teacher can delete an own subject that has no lectures and no assignments, archived or not. Any other subject can only be archived.
+- A teacher can delete an own subject that has no lectures and no assignments, archived or not. Any other subject can only be archived by the teacher. The admin can delete any subject (see Deleting).
 
 ### Lectures
 - Teacher uploads files with a lecture number and title. Lectures can be edited or deleted (the file is deleted too).
@@ -148,7 +148,7 @@ Foreign keys use `restrictOnDelete()`; records with history are archived or disa
 - The teacher can replace the question file or remove it, also after students have submitted.
 - **Extend deadline**: the teacher sets a new `due_at`; it must be later than the current one. Only `due_at` changes. The normal edit form has no deadline field, so this is the only way to change it.
 - An assignment is "closed" when `now > due_at` and `allow_late` is false. There is no closed column.
-- A teacher can delete an own assignment that has no submissions; its question file is deleted too. An assignment with submissions cannot be deleted.
+- A teacher can delete an own assignment that has no submissions; its question file is deleted too. A teacher cannot delete an assignment with submissions; the admin can.
 - A student can submit when: the subject belongs to their batch, the subject is not archived, the submission is not graded, and either `now <= due_at` or `allow_late` is true.
 - Submitting again replaces the file (old file deleted) and updates `submitted_at`.
 - Status shown to the student: Pending (no submission), Submitted, Late, Graded. The assignment cards word them as Not submitted, Submitted, Submitted late and Marks given.
@@ -157,7 +157,22 @@ Foreign keys use `restrictOnDelete()`; records with history are archived or disa
 - Marks between 0 and `total_marks`, up to 2 decimals; feedback optional; sets `graded_at`.
 - Graded submissions cannot be replaced by the student.
 
+### Deleting
+The admin deletes without restrictions; teachers keep the rules above and students delete nothing. A confirmation names what goes too. Deleting is final, and uploaded files are removed after the database commit.
+
+| Admin deletes | Also deleted |
+| --- | --- |
+| Assignment | its submissions and marks |
+| Subject | its lectures, assignments and submissions |
+| Batch | its student accounts (with everything they submitted) and all its subjects |
+| Teacher | their subjects with everything inside |
+| Student | their submissions |
+
+Batches that a deleted user created stay and pass to the admin who deletes the user.
+
 ### Input rules
+Every form field shows an example placeholder where the control can have one, and every required field has a red `*` after its label.
+
 These match the Input Controls section of the report. Maximum lengths not listed here are the column sizes.
 
 - New password: 8–72 characters (bcrypt ignores the bytes after 72), confirmed, different from the university ID. Changing it from the profile also needs the current password.

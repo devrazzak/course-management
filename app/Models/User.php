@@ -35,9 +35,6 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory;
 
-    /** Records that must stay, so their user cannot be deleted. */
-    private const HISTORY = ['submissions', 'subjects', 'createdBatches'];
-
     // There is no "remember me" feature, so the table has no remember_token column
     protected $rememberTokenName = '';
 
@@ -80,23 +77,6 @@ class User extends Authenticatable
     public function hasRole(UserRole $role): bool
     {
         return $this->role === $role;
-    }
-
-    public function hasHistory(): bool
-    {
-        // Lists load this with withHistory(), so a row costs no extra query
-        if (! $this->hasAttribute('submissions_exists')) {
-            $this->loadExists(self::HISTORY);
-        }
-
-        return $this->submissions_exists || $this->subjects_exists || $this->created_batches_exists;
-    }
-
-    /** @param Builder<self> $query */
-    #[Scope]
-    protected function withHistory(Builder $query): void
-    {
-        $query->withExists(self::HISTORY);
     }
 
     /** @param Builder<self> $query */

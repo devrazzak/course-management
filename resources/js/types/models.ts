@@ -27,6 +27,10 @@ export type User = {
     status: UserStatus;
     /** Only set for a rejected teacher. */
     reject_reason: string | null;
+    /** Only in the user list. */
+    subjects_count?: number;
+    submissions_count?: number;
+    created_batches_count?: number;
     can: {
         review: boolean;
         enable: boolean;
@@ -44,6 +48,15 @@ export type Batch = {
     creator_avatar_url: string | null;
     students_count?: number;
     subjects_count?: number;
+};
+
+/** Everything a batch takes with it when the admin deletes it. */
+export type BatchContents = {
+    students: number;
+    subjects: number;
+    lectures: number;
+    assignments: number;
+    submissions: number;
 };
 
 export type Student = {

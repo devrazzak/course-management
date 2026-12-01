@@ -19,6 +19,7 @@ export function ImportStudentsForm({ batches, limits }: { batches: Option[]; lim
             <SelectField
                 id="batch_id"
                 label="Batch"
+                required
                 placeholder="Select a batch"
                 options={batches}
                 value={form.data.batch_id}
@@ -28,6 +29,7 @@ export function ImportStudentsForm({ batches, limits }: { batches: Option[]; lim
             <FileField
                 id="file"
                 label="CSV file"
+                required
                 hint="The first line must be name,university_id or name,university_id,email."
                 limits={limits}
                 onFileChange={file => form.setData('file', file)}

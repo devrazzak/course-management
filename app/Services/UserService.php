@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Builder;
 
 class UserService
 {
-    public function __construct(private readonly FileService $fileService) {}
+    public function __construct(private readonly DeletionService $deletionService) {}
 
     /**
      * Active teachers as select options.
@@ -41,7 +41,8 @@ class UserService
     {
         return User::query()
             ->with('batch')
-            ->withHistory()
+            // Shown in the delete confirmation
+            ->withCount(['subjects', 'submissions', 'createdBatches'])
             ->when($filters['search'] ?? null, fn (Builder $query, string $search) => $query->search($search))
             ->when($filters['role'] ?? null, fn (Builder $query, string $role) => $query->where('role', $role))
             ->when($filters['status'] ?? null, fn (Builder $query, string $status) => $query->where('status', $status))
@@ -83,11 +84,9 @@ class UserService
         $user->update(['password' => $user->university_id, 'must_change_password' => true]);
     }
 
-    public function delete(User $user): void
+    public function delete(User $user, User $admin): void
     {
-        $user->delete();
-
-        $this->fileService->delete($user->avatar_path);
+        $this->deletionService->user($user, $admin);
     }
 
     public function changeBatch(User $student, int $batchId): void

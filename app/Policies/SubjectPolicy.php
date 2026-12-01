@@ -36,12 +36,13 @@ class SubjectPolicy
             || ($user->hasRole(UserRole::Teacher) && $subject->teacher_id === $user->id);
     }
 
-    /** A subject with content is archived instead. */
+    /** For a teacher, a subject with content is archived instead. */
     public function delete(User $user, Subject $subject): bool
     {
-        return $this->manage($user, $subject)
-            && $subject->lectures()->doesntExist()
-            && $subject->assignments()->doesntExist();
+        return $user->hasRole(UserRole::Admin)
+            || ($this->manage($user, $subject)
+                && $subject->lectures()->doesntExist()
+                && $subject->assignments()->doesntExist());
     }
 
     /** Take part as a student. */

@@ -19,6 +19,8 @@ export function AddStudentForm({ batches }: { batches: Option[] }) {
             <TextField
                 id="name"
                 label="Full name"
+                required
+                placeholder="e.g. Rahim Uddin"
                 value={form.data.name}
                 onValueChange={value => form.setData('name', value)}
                 error={form.errors.name}
@@ -26,6 +28,7 @@ export function AddStudentForm({ batches }: { batches: Option[] }) {
             <TextField
                 id="email"
                 label="Email (optional)"
+                placeholder="e.g. name@example.com"
                 type="email"
                 value={form.data.email}
                 onValueChange={value => form.setData('email', value)}
@@ -34,6 +37,8 @@ export function AddStudentForm({ batches }: { batches: Option[] }) {
             <TextField
                 id="university_id"
                 label="University ID"
+                required
+                placeholder="e.g. 2023100001"
                 value={form.data.university_id}
                 onValueChange={value => form.setData('university_id', value)}
                 error={form.errors.university_id}
@@ -41,6 +46,7 @@ export function AddStudentForm({ batches }: { batches: Option[] }) {
             <SelectField
                 id="batch_id"
                 label="Batch"
+                required
                 placeholder="Select a batch"
                 options={batches}
                 value={form.data.batch_id}

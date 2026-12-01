@@ -12,7 +12,10 @@ use Illuminate\Support\Facades\DB;
 
 class AssignmentService
 {
-    public function __construct(private readonly FileService $fileService) {}
+    public function __construct(
+        private readonly FileService $fileService,
+        private readonly DeletionService $deletionService,
+    ) {}
 
     /**
      * @return Collection<int, Assignment>
@@ -85,9 +88,7 @@ class AssignmentService
 
     public function delete(Assignment $assignment): void
     {
-        $assignment->delete();
-
-        $this->fileService->delete($assignment->attachment_path);
+        $this->deletionService->assignment($assignment);
     }
 
     private function storeAttachment(Assignment $assignment, UploadedFile $attachment): string

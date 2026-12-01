@@ -17,7 +17,8 @@ export function SubjectFields({ values, onChange, errors, terms }: SubjectFields
             <TextField
                 id="code"
                 label="Course code"
-                placeholder="CSE-4205"
+                required
+                placeholder="e.g. CSE-4205"
                 value={values.code}
                 onValueChange={value => onChange('code', value)}
                 error={errors.code}
@@ -25,6 +26,8 @@ export function SubjectFields({ values, onChange, errors, terms }: SubjectFields
             <TextField
                 id="title"
                 label="Title"
+                required
+                placeholder="e.g. System Analysis and Design"
                 value={values.title}
                 onValueChange={value => onChange('title', value)}
                 error={errors.title}
@@ -33,6 +36,7 @@ export function SubjectFields({ values, onChange, errors, terms }: SubjectFields
                 <SelectField
                     id="term"
                     label="Term"
+                    required
                     placeholder="Select a term"
                     options={terms}
                     value={values.term}
@@ -42,6 +46,8 @@ export function SubjectFields({ values, onChange, errors, terms }: SubjectFields
                 <TextField
                     id="year"
                     label="Year"
+                    required
+                    placeholder="e.g. 2026"
                     type="number"
                     value={values.year}
                     onValueChange={value => onChange('year', value)}

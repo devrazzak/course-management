@@ -27,6 +27,8 @@ export function RejectTeacherDialog({ teacher, open, onClose }: RejectTeacherDia
                     <TextareaField
                         id="reject_reason"
                         label="Reason"
+                        required
+                        placeholder="e.g. The teacher ID could not be verified."
                         hint="Only admins see the reason. Up to 255 characters."
                         value={form.data.reject_reason}
                         onValueChange={value => form.setData('reject_reason', value)}

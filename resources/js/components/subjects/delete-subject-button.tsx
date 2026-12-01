@@ -3,12 +3,17 @@ import { useState } from 'react';
 
 import { BlockedDeleteButton } from '@/components/blocked-delete-button';
 import { ConfirmDialog, type Confirmation } from '@/components/confirm-dialog';
+import { deleteWarning } from '@/lib/delete-warning';
 import { destroy } from '@/routes/teacher/subjects';
 import type { Subject } from '@/types/models';
 
-type DeleteSubjectButtonProps = { subject: Subject; canDelete: boolean };
+type DeleteSubjectButtonProps = {
+    subject: Subject;
+    canDelete: boolean;
+    contents: { lectures: number; assignments: number; submissions: number };
+};
 
-export function DeleteSubjectButton({ subject, canDelete }: DeleteSubjectButtonProps) {
+export function DeleteSubjectButton({ subject, canDelete, contents }: DeleteSubjectButtonProps) {
     const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
 
     if (!canDelete) {
@@ -18,7 +23,11 @@ export function DeleteSubjectButton({ subject, canDelete }: DeleteSubjectButtonP
     const confirmDelete = () =>
         setConfirmation({
             title: `Delete ${subject.code}?`,
-            description: 'The subject has no lectures or assignments. This cannot be undone.',
+            description: deleteWarning([
+                [contents.lectures, 'lecture'],
+                [contents.assignments, 'assignment'],
+                [contents.submissions, 'submission'],
+            ]),
             confirmLabel: 'Delete',
             action: destroy(subject.id),
             destructive: true,

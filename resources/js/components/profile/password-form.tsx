@@ -21,6 +21,8 @@ export function PasswordForm() {
                         <PasswordField
                             id="current_password"
                             label="Current password"
+                            required
+                            placeholder="Enter your current password"
                             autoComplete="current-password"
                             value={form.data.current_password}
                             onValueChange={value => form.setData('current_password', value)}
@@ -29,6 +31,8 @@ export function PasswordForm() {
                         <PasswordField
                             id="password"
                             label="New password"
+                            required
+                            placeholder="At least 8 characters"
                             autoComplete="new-password"
                             value={form.data.password}
                             onValueChange={value => form.setData('password', value)}
@@ -37,6 +41,8 @@ export function PasswordForm() {
                         <PasswordField
                             id="password_confirmation"
                             label="Confirm new password"
+                            required
+                            placeholder="Repeat new password"
                             autoComplete="new-password"
                             value={form.data.password_confirmation}
                             onValueChange={value => form.setData('password_confirmation', value)}

@@ -17,6 +17,8 @@ export function AddTeacherForm() {
             <TextField
                 id="name"
                 label="Full name"
+                required
+                placeholder="e.g. Rahim Uddin"
                 value={form.data.name}
                 onValueChange={value => form.setData('name', value)}
                 error={form.errors.name}
@@ -24,6 +26,8 @@ export function AddTeacherForm() {
             <TextField
                 id="email"
                 label="Email"
+                required
+                placeholder="e.g. name@example.com"
                 type="email"
                 value={form.data.email}
                 onValueChange={value => form.setData('email', value)}
@@ -32,6 +36,8 @@ export function AddTeacherForm() {
             <TextField
                 id="university_id"
                 label="University ID"
+                required
+                placeholder="e.g. T-1001"
                 value={form.data.university_id}
                 onValueChange={value => form.setData('university_id', value)}
                 error={form.errors.university_id}
@@ -39,7 +45,8 @@ export function AddTeacherForm() {
             <TextField
                 id="designation"
                 label="Designation"
-                placeholder="Lecturer"
+                required
+                placeholder="e.g. Lecturer"
                 value={form.data.designation}
                 onValueChange={value => form.setData('designation', value)}
                 error={form.errors.designation}

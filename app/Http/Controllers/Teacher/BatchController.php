@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers\Teacher;
 
+use App\Enums\Term;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\ListSubjectsRequest;
 use App\Http\Requests\StoreBatchRequest;
 use App\Http\Resources\BatchResource;
 use App\Http\Resources\StudentResource;
@@ -10,6 +12,7 @@ use App\Http\Resources\SubjectResource;
 use App\Models\Batch;
 use App\Services\BatchService;
 use App\Services\SubjectService;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -38,17 +41,33 @@ class BatchController extends Controller
         return redirect()->route('teacher.batches.show', $batch)->with('success', 'Batch created.');
     }
 
-    public function show(Request $request, Batch $batch, SubjectService $subjectService): Response
+    public function show(ListSubjectsRequest $request, Batch $batch, SubjectService $subjectService): Response
     {
         Gate::authorize('view', $batch);
 
+        $teacher = $request->user();
+        $list = $subjectService->listForBatch($batch, $request->validated('semester'), $teacher);
+
         return Inertia::render('teacher/batches/show', [
-            'batch' => BatchResource::make($batch->load('creator')),
-            'subjects' => SubjectResource::collection(
-                $subjectService->activeOfTeacherInBatch($request->user(), $batch),
-            ),
+            'batch' => BatchResource::make($batch->load('creator')->loadCount([
+                'subjects' => fn (Builder $query) => $query->whereBelongsTo($teacher, 'teacher')->active(),
+            ])),
+            'semesters' => $list['semesters'],
+            'semester' => $list['semester'],
+            'subjects' => SubjectResource::collection($list['subjects']),
+            'terms' => Term::options(),
             'students' => StudentResource::collection($this->batchService->paginateStudents($batch)),
-            'canDelete' => $request->user()->can('delete', $batch),
+            'canDelete' => $teacher->can('delete', $batch),
+        ]);
+    }
+
+    public function archivedSubjects(Request $request, Batch $batch, SubjectService $subjectService): Response
+    {
+        Gate::authorize('view', $batch);
+
+        return Inertia::render('teacher/batches/archived-subjects', [
+            'batch' => BatchResource::make($batch->load('creator')),
+            'subjects' => SubjectResource::collection($subjectService->archivedOfBatch($batch, $request->user())),
         ]);
     }
 

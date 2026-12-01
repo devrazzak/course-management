@@ -3,7 +3,7 @@ import { BatchStudents } from '@/components/batches/batch-students';
 import { BatchSubjectActions } from '@/components/batches/batch-subject-actions';
 import { PageTabs } from '@/components/page-tabs';
 import { SubjectGrid } from '@/components/subjects/subject-grid';
-import { destroy, index } from '@/routes/admin/batches';
+import { archivedSubjects, destroy, index, show } from '@/routes/admin/batches';
 import { show as showSubject } from '@/routes/teacher/subjects';
 import type { Option, Subject } from '@/types/models';
 
@@ -47,6 +47,8 @@ export default function AdminBatchesShow({
                                 batch={batch}
                                 semesters={semesters}
                                 semester={semester}
+                                pageUrl={options => show.url(batch.id, options)}
+                                archivedUrl={archivedSubjects.url(batch.id)}
                                 teachers={teachers}
                                 terms={terms}
                             />

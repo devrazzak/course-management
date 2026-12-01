@@ -146,6 +146,39 @@ class BatchTest extends TestCase
                 ->where('subjects.0.id', $own->id));
     }
 
+    public function test_the_batch_page_of_a_teacher_shows_one_semester_and_has_an_archive(): void
+    {
+        $teacher = User::factory()->teacher()->create();
+        $batch = Batch::factory()->for($teacher, 'creator')->create();
+        $mine = Subject::factory()->for($batch)->for($teacher, 'teacher');
+        $older = $mine->create(['term' => 'spring', 'year' => 2025]);
+        $newer = $mine->create(['term' => 'fall', 'year' => 2026]);
+        $archived = $mine->archived()->create();
+        Subject::factory()->for($batch)->archived()->create();
+        Subject::factory()->for($batch)->create(['term' => 'summer', 'year' => 2024]);
+        $this->actingAs($teacher);
+
+        $this->get(route('teacher.batches.show', $batch))->assertInertia(fn ($page) => $page
+            ->where('batch.subjects_count', 2)
+            ->has('semesters', 2)
+            ->where('semester', 'fall-2026')
+            ->has('subjects', 1)
+            ->where('subjects.0.id', $newer->id));
+        $this->get(route('teacher.batches.show', [$batch, 'semester' => 'spring-2025']))
+            ->assertInertia(fn ($page) => $page->has('subjects', 1)->where('subjects.0.id', $older->id));
+        $this->get(route('teacher.batches.archived-subjects', $batch))->assertInertia(fn ($page) => $page
+            ->component('teacher/batches/archived-subjects')
+            ->has('subjects', 1)
+            ->where('subjects.0.id', $archived->id));
+    }
+
+    public function test_a_teacher_cannot_open_the_archive_of_an_unrelated_batch(): void
+    {
+        $this->actingAs(User::factory()->teacher()->create())
+            ->get(route('teacher.batches.archived-subjects', Batch::factory()->create()))
+            ->assertForbidden();
+    }
+
     #[DataProvider('staff')]
     public function test_an_empty_batch_can_be_deleted_by_its_creator(string $role): void
     {

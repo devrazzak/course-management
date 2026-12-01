@@ -9,6 +9,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('dashboard', DashboardController::class)->name('dashboard');
 
 Route::resource('batches', BatchController::class)->only(['index', 'store', 'show', 'destroy']);
+Route::get('batches/{batch}/archived-subjects', [BatchController::class, 'archivedSubjects'])
+    ->name('batches.archived-subjects');
 
 // The admin reaches subjects through the batch page instead of these two lists
 Route::get('subjects', [SubjectController::class, 'index'])->name('subjects.index');

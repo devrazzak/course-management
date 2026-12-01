@@ -127,6 +127,7 @@ Foreign keys use `restrictOnDelete()`. Teachers archive or keep records with his
 
 ### Batches
 - Teachers and the admin can create batches. They enter only the number, 1 to 9999, after a fixed `Batch-` prefix, so a batch cannot exist twice under two spellings. A teacher sees batches they created or that contain one of their subjects.
+- The subjects tab of a teacher has the same semester dropdown, Archived page and Create subject as the admin's, limited to their own subjects; a subject created there belongs to that batch and teacher.
 - The batch page of a teacher opens with their own active subjects in that batch; the student list (P2.2) is the second tab. The batch list of a teacher counts the same subjects. The batch page of the admin has two tabs: the students, then the active subjects of every teacher in the batch, one semester at a time (each card opens the subject).
 - A teacher can delete a batch they created that has no students and no subjects. A batch with students or any subject, archived or of another teacher, cannot be deleted by a teacher. The admin can delete any batch (see Deleting).
 

@@ -34,13 +34,18 @@ class SubjectService
     }
 
     /**
-     * The active subjects of every teacher in the batch.
+     * The active subjects in the batch: of every teacher, or only of the given one.
      *
      * @return array{semesters: array<int, array{value: string, label: string}>, semester: ?string, subjects: Collection<int, Subject>}
      */
-    public function listForBatch(Batch $batch, ?string $semesterKey): array
+    public function listForBatch(Batch $batch, ?string $semesterKey, ?User $teacher = null): array
     {
-        return $this->listBySemester(Subject::query()->whereBelongsTo($batch)->active(), $semesterKey);
+        $subjects = Subject::query()
+            ->whereBelongsTo($batch)
+            ->when($teacher, fn (Builder $query) => $query->whereBelongsTo($teacher, 'teacher'))
+            ->active();
+
+        return $this->listBySemester($subjects, $semesterKey);
     }
 
     /**
@@ -103,24 +108,11 @@ class SubjectService
     /**
      * @return Collection<int, Subject>
      */
-    public function archivedOfBatch(Batch $batch): Collection
+    public function archivedOfBatch(Batch $batch, ?User $teacher = null): Collection
     {
         return $batch->subjects()
+            ->when($teacher, fn (Builder $query) => $query->whereBelongsTo($teacher, 'teacher'))
             ->where('is_archived', true)
-            ->withDetails()
-            ->latestSemesterFirst()
-            ->latest('id')
-            ->get();
-    }
-
-    /**
-     * @return Collection<int, Subject>
-     */
-    public function activeOfTeacherInBatch(User $teacher, Batch $batch): Collection
-    {
-        return $teacher->subjects()
-            ->whereBelongsTo($batch)
-            ->active()
             ->withDetails()
             ->latestSemesterFirst()
             ->latest('id')

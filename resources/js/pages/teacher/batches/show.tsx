@@ -1,14 +1,26 @@
 import { BatchDetails, type BatchDetailsProps } from '@/components/batches/batch-details';
 import { BatchStudents } from '@/components/batches/batch-students';
+import { BatchSubjectActions } from '@/components/batches/batch-subject-actions';
 import { PageTabs } from '@/components/page-tabs';
 import { SubjectGrid } from '@/components/subjects/subject-grid';
-import { destroy, index } from '@/routes/teacher/batches';
-import { show } from '@/routes/teacher/subjects';
-import type { Subject } from '@/types/models';
+import { archivedSubjects, destroy, index, show } from '@/routes/teacher/batches';
+import { show as showSubject } from '@/routes/teacher/subjects';
+import type { Option, Subject } from '@/types/models';
 
-type TeacherBatchesShowProps = BatchDetailsProps & { subjects: Subject[] };
+type TeacherBatchesShowProps = BatchDetailsProps & {
+    semesters: Option[];
+    semester: string | null;
+    subjects: Subject[];
+    terms: Option[];
+};
 
-export default function TeacherBatchesShow({ subjects, ...props }: TeacherBatchesShowProps) {
+export default function TeacherBatchesShow({
+    semesters,
+    semester,
+    subjects,
+    terms,
+    ...props
+}: TeacherBatchesShowProps) {
     const { batch, students } = props;
 
     return (
@@ -17,7 +29,7 @@ export default function TeacherBatchesShow({ subjects, ...props }: TeacherBatche
             indexUrl={index.url()}
             destroy={destroy(batch.id)}
             stats={[
-                { label: 'Your subjects', value: subjects.length },
+                { label: 'Your subjects', value: batch.subjects_count ?? 0 },
                 { label: 'Students', value: students.meta.total },
             ]}
         >
@@ -27,11 +39,20 @@ export default function TeacherBatchesShow({ subjects, ...props }: TeacherBatche
                     {
                         value: 'subjects',
                         label: 'Your subjects',
+                        action: (
+                            <BatchSubjectActions
+                                batch={batch}
+                                semesters={semesters}
+                                semester={semester}
+                                pageUrl={options => show.url(batch.id, options)}
+                                archivedUrl={archivedSubjects.url(batch.id)}
+                                terms={terms}
+                            />
+                        ),
                         content: (
                             <SubjectGrid
                                 subjects={subjects}
-                                showUrl={id => show.url(id)}
-                                showSemester
+                                showUrl={id => showSubject.url(id)}
                                 empty="You have no active subjects in this batch."
                             />
                         ),

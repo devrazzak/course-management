@@ -1,6 +1,6 @@
 import { FileRow } from '@/components/file-row';
 import { formatDateTime } from '@/lib/date';
-import { download } from '@/routes/student/submissions';
+import { download, view } from '@/routes/student/submissions';
 import type { Submission } from '@/types/models';
 
 type OwnSubmissionProps = { submission: Submission; totalMarks: number };
@@ -14,6 +14,7 @@ export function OwnSubmission({ submission, totalMarks }: OwnSubmissionProps) {
                 name="Your file"
                 detail={`${formatDateTime(submitted_at)}${is_late ? ' (late)' : ''}`}
                 href={download.url(submission.id)}
+                viewUrl={submission.is_pdf ? view.url(submission.id) : undefined}
             />
             {marks === null ? (
                 <p className="rounded-lg bg-info-subtle p-3 text-sm text-info-subtle-foreground">Waiting for marks</p>

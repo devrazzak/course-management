@@ -14,7 +14,7 @@ import { PageTabs } from '@/components/page-tabs';
 import { ArchiveButton } from '@/components/subjects/archive-button';
 import { DeleteSubjectButton } from '@/components/subjects/delete-subject-button';
 import { EditSubjectForm } from '@/components/subjects/subject-form';
-import { download } from '@/routes/teacher/lectures';
+import { download, view } from '@/routes/teacher/lectures';
 import type { Assignment, Lecture, Option, Subject, UploadLimits } from '@/types/models';
 
 type SubjectsShowProps = {
@@ -113,6 +113,7 @@ export default function SubjectsShow({
                                     <LectureCards
                                         lectures={items}
                                         downloadUrl={id => download.url(id)}
+                                        viewUrl={id => view.url(id)}
                                         menu={lecture => (
                                             <LectureMenu lecture={lecture} exams={exams} limits={limits.lecture} />
                                         )}

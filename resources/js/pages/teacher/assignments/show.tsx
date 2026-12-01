@@ -11,6 +11,7 @@ import { RemoveAttachmentButton } from '@/components/assignments/remove-attachme
 import { FormDialog } from '@/components/form/form-dialog';
 import { SubmissionRoster } from '@/components/submissions/submission-roster';
 import { attachment } from '@/routes/teacher/assignments';
+import { view as viewAttachment } from '@/routes/teacher/assignments/attachment';
 import { show as showSubject } from '@/routes/teacher/subjects';
 import type { Assignment, Option, RosterEntry, Subject, UploadLimits } from '@/types/models';
 
@@ -68,6 +69,7 @@ export default function AssignmentsShow({
             <AssignmentInstructions
                 assignment={assignment}
                 attachmentUrl={attachment.url(assignment.id)}
+                attachmentViewUrl={viewAttachment.url(assignment.id)}
                 fileAction={<RemoveAttachmentButton assignmentId={assignment.id} />}
             />
             <SubmissionRoster roster={roster} totalMarks={assignment.total_marks} />

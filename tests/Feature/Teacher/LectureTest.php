@@ -158,6 +158,25 @@ class LectureTest extends TestCase
             ->assertDownload('cse-4205-lecture-1-introduction.pdf');
     }
 
+    public function test_a_pdf_lecture_opens_in_the_browser(): void
+    {
+        $lecture = $this->uploadedLecture();
+
+        $this->assertShownAsPdf($this->get(route('teacher.lectures.view', $lecture)), 'cse-4205-lecture-1-introduction.pdf');
+        $this->get(route('teacher.subjects.show', $this->subject))
+            ->assertInertia(fn ($page) => $page->where('lectures.0.is_pdf', true));
+    }
+
+    public function test_a_lecture_that_is_not_a_pdf_cannot_be_viewed(): void
+    {
+        $path = UploadedFile::fake()->create('slides.pptx', 10)->store("lectures/{$this->subject->id}", 'local');
+        $lecture = Lecture::factory()->for($this->subject)->create(['file_path' => $path]);
+
+        $this->get(route('teacher.lectures.view', $lecture))->assertNotFound();
+        $this->get(route('teacher.subjects.show', $this->subject))
+            ->assertInertia(fn ($page) => $page->where('lectures.0.is_pdf', false));
+    }
+
     public function test_the_lecture_of_another_teacher_is_forbidden(): void
     {
         $lecture = Lecture::factory()->create();
@@ -168,6 +187,7 @@ class LectureTest extends TestCase
         $this->put(route('teacher.lectures.update', $lecture), $this->payload())->assertForbidden();
         $this->delete(route('teacher.lectures.destroy', $lecture))->assertForbidden();
         $this->get(route('teacher.lectures.download', $lecture))->assertForbidden();
+        $this->get(route('teacher.lectures.view', $lecture))->assertForbidden();
     }
 
     private function uploadedLecture(): Lecture

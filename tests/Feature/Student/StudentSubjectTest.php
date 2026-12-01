@@ -85,6 +85,8 @@ class StudentSubjectTest extends TestCase
 
         $this->get(route('student.lectures.download', $lecture))->assertDownload('cse-4205-lecture-1-intro.pdf');
         $this->get(route('student.assignments.attachment', $assignment))->assertDownload('cse-4205-task.pdf');
+        $this->assertShownAsPdf($this->get(route('student.lectures.view', $lecture)), 'cse-4205-lecture-1-intro.pdf');
+        $this->assertShownAsPdf($this->get(route('student.assignments.attachment.view', $assignment)), 'cse-4205-task.pdf');
     }
 
     public function test_another_batch_is_forbidden(): void
@@ -113,11 +115,14 @@ class StudentSubjectTest extends TestCase
 
         $this->get(route('student.subjects.show', $subject))->assertForbidden();
         $this->get(route('student.lectures.download', $lecture))->assertForbidden();
+        $this->get(route('student.lectures.view', $lecture))->assertForbidden();
         $this->get(route('student.assignments.show', $assignment))->assertForbidden();
         $this->get(route('student.assignments.attachment', $assignment))->assertForbidden();
+        $this->get(route('student.assignments.attachment.view', $assignment))->assertForbidden();
         $this->post(route('student.assignments.submission.store', $assignment), [
             'file' => UploadedFile::fake()->create('work.pdf', 10),
         ])->assertForbidden();
         $this->get(route('student.submissions.download', $submission))->assertForbidden();
+        $this->get(route('student.submissions.view', $submission))->assertForbidden();
     }
 }

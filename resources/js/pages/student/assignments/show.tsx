@@ -6,6 +6,7 @@ import { OwnSubmission } from '@/components/submissions/own-submission';
 import { SubmissionStatusBadge } from '@/components/submissions/submission-status-badge';
 import { SubmitForm } from '@/components/submissions/submit-form';
 import { attachment } from '@/routes/student/assignments';
+import { view as viewAttachment } from '@/routes/student/assignments/attachment';
 import { index, show as showSubject } from '@/routes/student/subjects';
 import type { Assignment, Subject, Submission, UploadLimits } from '@/types/models';
 
@@ -35,7 +36,11 @@ export default function AssignmentsShow({
                 ]}
             />
             <div className="grid items-start gap-6 lg:grid-cols-2">
-                <AssignmentInstructions assignment={assignment} attachmentUrl={attachment.url(assignment.id)} />
+                <AssignmentInstructions
+                    assignment={assignment}
+                    attachmentUrl={attachment.url(assignment.id)}
+                    attachmentViewUrl={viewAttachment.url(assignment.id)}
+                />
                 <Card padding="lg" className="gap-4">
                     <CardHeader>
                         <CardTitle>Your work</CardTitle>

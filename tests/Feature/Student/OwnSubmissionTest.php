@@ -64,6 +64,20 @@ class OwnSubmissionTest extends TestCase
         $this->get(route('student.submissions.download', $other))->assertForbidden();
     }
 
+    public function test_a_student_views_only_their_own_pdf_submission(): void
+    {
+        $assignment = $this->assignment(['title' => 'Task']);
+        $this->submit($assignment);
+        $classmate = User::factory()->for($this->student->batch)->create();
+        $other = Submission::factory()->for($assignment)->for($classmate, 'student')->create();
+        $own = $assignment->submissions()->firstWhere('student_id', $this->student->id);
+
+        $this->assertShownAsPdf($this->get(route('student.submissions.view', $own)), "{$this->student->university_id}-task.pdf");
+        $this->get(route('student.submissions.view', $other))->assertForbidden();
+        $this->get(route('student.assignments.show', $assignment))
+            ->assertInertia(fn ($page) => $page->where('submission.is_pdf', true));
+    }
+
     /** @param array<string, mixed> $attributes */
     private function assignment(array $attributes = []): Assignment
     {

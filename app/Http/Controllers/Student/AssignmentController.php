@@ -9,6 +9,7 @@ use App\Http\Resources\SubmissionResource;
 use App\Models\Assignment;
 use App\Rules\UploadRules;
 use App\Services\SubmissionService;
+use App\Support\PdfFile;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
@@ -40,5 +41,13 @@ class AssignmentController extends Controller
         abort_if($assignment->attachment_path === null, HttpResponse::HTTP_NOT_FOUND);
 
         return Storage::disk('local')->download($assignment->attachment_path, $assignment->attachment_name);
+    }
+
+    public function viewAttachment(Assignment $assignment): StreamedResponse
+    {
+        Gate::authorize('view', $assignment);
+        abort_if($assignment->attachment_path === null, HttpResponse::HTTP_NOT_FOUND);
+
+        return PdfFile::inline($assignment->attachment_path, $assignment->attachment_name);
     }
 }

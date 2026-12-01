@@ -3,6 +3,7 @@
 namespace App\Http\Resources;
 
 use App\Models\Assignment;
+use App\Support\PdfFile;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -23,6 +24,7 @@ class AssignmentResource extends JsonResource
             'subject_code' => $this->whenLoaded('subject', fn (): string => $this->subject->code),
             'description' => $this->description,
             'has_attachment' => $this->attachment_path !== null,
+            'attachment_is_pdf' => PdfFile::is($this->attachment_path),
             'due_at' => $this->due_at->toIso8601String(),
             'total_marks' => $this->total_marks,
             'allow_late' => $this->allow_late,

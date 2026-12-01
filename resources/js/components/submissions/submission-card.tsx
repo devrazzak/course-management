@@ -1,10 +1,11 @@
 import { Button, Card, CardContent, CardFooter } from '@rax-ds/ui';
 
+import { PdfViewDialog } from '@/components/pdf-view-dialog';
 import { PersonLine } from '@/components/person-line';
 import { GradeDialog } from '@/components/submissions/grade-dialog';
 import { SubmissionStatusBadge } from '@/components/submissions/submission-status-badge';
 import { formatDateTime } from '@/lib/date';
-import { download } from '@/routes/teacher/submissions';
+import { download, view } from '@/routes/teacher/submissions';
 import type { RosterEntry } from '@/types/models';
 
 type SubmissionCardProps = { entry: RosterEntry; totalMarks: number };
@@ -30,6 +31,7 @@ export function SubmissionCard({ entry, totalMarks }: SubmissionCardProps) {
             </CardContent>
             {submission && (
                 <CardFooter className="justify-end gap-2">
+                    {submission.is_pdf && <PdfViewDialog title={`Work of ${name}`} url={view.url(submission.id)} />}
                     <Button asChild variant="surface" size="xs">
                         <a href={download.url(submission.id)}>Download</a>
                     </Button>

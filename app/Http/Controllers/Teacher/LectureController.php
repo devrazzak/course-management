@@ -8,6 +8,7 @@ use App\Http\Requests\Teacher\UpdateLectureRequest;
 use App\Models\Lecture;
 use App\Models\Subject;
 use App\Services\LectureService;
+use App\Support\PdfFile;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
@@ -69,5 +70,12 @@ class LectureController extends Controller
         Gate::authorize('manage', $lecture);
 
         return Storage::disk('local')->download($lecture->file_path, $lecture->download_name);
+    }
+
+    public function view(Lecture $lecture): StreamedResponse
+    {
+        Gate::authorize('manage', $lecture);
+
+        return PdfFile::inline($lecture->file_path, $lecture->download_name);
     }
 }

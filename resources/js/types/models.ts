@@ -98,6 +98,7 @@ export type Lecture = {
     lecture_no: number;
     title: string;
     description: string | null;
+    is_pdf: boolean;
     created_at: string;
 };
 
@@ -107,6 +108,7 @@ export type Assignment = {
     title: string;
     description: string | null;
     has_attachment: boolean;
+    attachment_is_pdf: boolean;
     /** ISO date in the Dhaka zone. */
     due_at: string;
     total_marks: number;
@@ -123,6 +125,7 @@ export type Submission = {
     id: number;
     status: SubmissionStatus;
     is_late: boolean;
+    is_pdf: boolean;
     submitted_at: string;
     marks: number | null;
     feedback: string | null;

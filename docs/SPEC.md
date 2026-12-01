@@ -197,6 +197,8 @@ These match the Input Controls section of the report. Maximum lengths not listed
 | Student CSV | csv, txt | 2 MB |
 | Profile picture | jpg, jpeg, png, webp | 2 MB |
 
+Lecture files, question files and submissions can be opened in the app when they are PDF files, by the same people who may download them. Other types are only downloaded.
+
 PHP must allow these sizes on every server: `upload_max_filesize` at least 25M and `post_max_size` at least 30M (the PHP defaults are 2M and 8M).
 
 Stored on the private `local` disk under `lectures/{subject_id}/`, `assignments/{assignment_id}/`, `submissions/{assignment_id}/` and `avatars/{user_id}/`.

@@ -4,9 +4,19 @@ import type { ReactNode } from 'react';
 import { FileRow } from '@/components/file-row';
 import type { Assignment } from '@/types/models';
 
-type AssignmentInstructionsProps = { assignment: Assignment; attachmentUrl: string; fileAction?: ReactNode };
+type AssignmentInstructionsProps = {
+    assignment: Assignment;
+    attachmentUrl: string;
+    attachmentViewUrl: string;
+    fileAction?: ReactNode;
+};
 
-export function AssignmentInstructions({ assignment, attachmentUrl, fileAction }: AssignmentInstructionsProps) {
+export function AssignmentInstructions({
+    assignment,
+    attachmentUrl,
+    attachmentViewUrl,
+    fileAction,
+}: AssignmentInstructionsProps) {
     return (
         <Card padding="lg" className="gap-4">
             <CardHeader>
@@ -16,7 +26,14 @@ export function AssignmentInstructions({ assignment, attachmentUrl, fileAction }
                 <p className={assignment.description ? 'whitespace-pre-line' : 'text-muted-foreground'}>
                     {assignment.description ?? 'No written instructions.'}
                 </p>
-                {assignment.has_attachment && <FileRow name="Question file" href={attachmentUrl} action={fileAction} />}
+                {assignment.has_attachment && (
+                    <FileRow
+                        name="Question file"
+                        href={attachmentUrl}
+                        viewUrl={assignment.attachment_is_pdf ? attachmentViewUrl : undefined}
+                        action={fileAction}
+                    />
+                )}
             </CardContent>
         </Card>
     );

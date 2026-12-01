@@ -4,7 +4,7 @@ import { ExamSections } from '@/components/exam-sections';
 import { LectureCards } from '@/components/lectures/lecture-cards';
 import { PageTabs } from '@/components/page-tabs';
 import { isToSubmit } from '@/lib/assignment';
-import { download } from '@/routes/student/lectures';
+import { download, view } from '@/routes/student/lectures';
 import { index } from '@/routes/student/subjects';
 import type { Lecture, Option, StudentAssignment, Subject } from '@/types/models';
 
@@ -40,7 +40,13 @@ export default function SubjectsShow({ subject, exams, lectures, assignments }: 
                         label: 'Lectures',
                         content: (
                             <ExamSections exams={exams} items={lectures} empty="No lectures yet.">
-                                {items => <LectureCards lectures={items} downloadUrl={id => download.url(id)} />}
+                                {items => (
+                                    <LectureCards
+                                        lectures={items}
+                                        downloadUrl={id => download.url(id)}
+                                        viewUrl={id => view.url(id)}
+                                    />
+                                )}
                             </ExamSections>
                         ),
                     },

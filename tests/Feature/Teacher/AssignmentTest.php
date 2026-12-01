@@ -130,6 +130,14 @@ class AssignmentTest extends TestCase
         $this->get(route('teacher.assignments.attachment', $this->assignment()))->assertNotFound();
     }
 
+    public function test_a_pdf_attachment_opens_in_the_browser(): void
+    {
+        $assignment = $this->assignment(['attachment_path' => $this->storedFile(), 'title' => 'First task']);
+
+        $this->assertShownAsPdf($this->get(route('teacher.assignments.attachment.view', $assignment)), 'cse-4205-first-task.pdf');
+        $this->get(route('teacher.assignments.attachment.view', $this->assignment()))->assertNotFound();
+    }
+
     public function test_the_subject_page_lists_assignments(): void
     {
         $assignment = $this->assignment();

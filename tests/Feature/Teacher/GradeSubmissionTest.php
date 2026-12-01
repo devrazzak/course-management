@@ -67,6 +67,17 @@ class GradeSubmissionTest extends TestCase
         $this->get(route('teacher.submissions.download', $submission))->assertDownload('2023100001-task.zip');
     }
 
+    public function test_a_pdf_submission_opens_in_the_browser_and_a_zip_does_not(): void
+    {
+        $pdf = UploadedFile::fake()->create('work.pdf', 10)->store('submissions/1', 'local');
+        $zip = UploadedFile::fake()->create('work.zip', 10)->store('submissions/1', 'local');
+        $submission = $this->submissionOf($this->student('2023100001'), ['file_path' => $pdf]);
+        $zipped = $this->submissionOf($this->student('2023100002'), ['file_path' => $zip]);
+
+        $this->assertShownAsPdf($this->get(route('teacher.submissions.view', $submission)), '2023100001-task.pdf');
+        $this->get(route('teacher.submissions.view', $zipped))->assertNotFound();
+    }
+
     public function test_marks_and_feedback_are_saved(): void
     {
         $submission = $this->submissionOf($this->student('S-1'));
@@ -138,6 +149,7 @@ class GradeSubmissionTest extends TestCase
         $submission = Submission::factory()->create();
 
         $this->get(route('teacher.submissions.download', $submission))->assertForbidden();
+        $this->get(route('teacher.submissions.view', $submission))->assertForbidden();
         $this->patch(route('teacher.submissions.grade', $submission), ['marks' => '10'])->assertForbidden();
     }
 
@@ -150,6 +162,7 @@ class GradeSubmissionTest extends TestCase
 
         $this->get(route('teacher.assignments.show', $this->assignment))->assertForbidden();
         $this->get(route('teacher.submissions.download', $submission))->assertForbidden();
+        $this->get(route('teacher.submissions.view', $submission))->assertForbidden();
         $this->patch(route('teacher.submissions.grade', $submission), ['marks' => '20'])->assertForbidden();
     }
 

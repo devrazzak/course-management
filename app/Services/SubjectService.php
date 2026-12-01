@@ -19,10 +19,17 @@ class SubjectService
      */
     public function listForTeacher(User $teacher, ?string $semesterKey): array
     {
-        return $this->listBySemester(
-            Subject::query()->whereBelongsTo($teacher, 'teacher')->active(),
-            $semesterKey,
-        );
+        return $this->listBySemester($this->activeOfTeacherQuery($teacher), $semesterKey);
+    }
+
+    /**
+     * The semesters of the teacher's active subjects, and the asked one or else the latest.
+     *
+     * @return array{semesters: array<int, array{value: string, label: string}>, semester: ?Semester}
+     */
+    public function semestersOfTeacher(User $teacher, ?string $semesterKey): array
+    {
+        return $this->pickSemester($this->activeOfTeacherQuery($teacher), $semesterKey);
     }
 
     /**
@@ -31,6 +38,16 @@ class SubjectService
     public function listForStudent(User $student, ?string $semesterKey): array
     {
         return $this->listBySemester(Subject::query()->studiedBy($student), $semesterKey);
+    }
+
+    /**
+     * The semesters of the student's subjects, and the asked one or else the latest.
+     *
+     * @return array{semesters: array<int, array{value: string, label: string}>, semester: ?Semester}
+     */
+    public function semestersOfStudent(User $student, ?string $semesterKey): array
+    {
+        return $this->pickSemester(Subject::query()->studiedBy($student), $semesterKey);
     }
 
     /**
@@ -153,18 +170,10 @@ class SubjectService
      */
     private function listBySemester(Builder $subjects, ?string $semesterKey): array
     {
-        $semesters = $subjects->clone()
-            ->select(['term', 'year'])
-            ->distinct()
-            ->latestSemesterFirst()
-            ->get()
-            ->map(fn (Subject $subject): Semester => $subject->semester);
-
-        $semester = $semesters->first(fn (Semester $item): bool => $item->key() === $semesterKey)
-            ?? $semesters->first();
+        ['semesters' => $semesters, 'semester' => $semester] = $this->pickSemester($subjects, $semesterKey);
 
         return [
-            'semesters' => $semesters->map->toOption()->all(),
+            'semesters' => $semesters,
             'semester' => $semester?->key(),
             'subjects' => $subjects
                 ->where('term', $semester?->term)
@@ -173,5 +182,33 @@ class SubjectService
                 ->latest('id')
                 ->get(),
         ];
+    }
+
+    /**
+     * @param  Builder<Subject>  $subjects
+     * @return array{semesters: array<int, array{value: string, label: string}>, semester: ?Semester}
+     */
+    private function pickSemester(Builder $subjects, ?string $semesterKey): array
+    {
+        $semesters = $subjects->clone()
+            ->select(['term', 'year'])
+            ->distinct()
+            ->latestSemesterFirst()
+            ->get()
+            ->map(fn (Subject $subject): Semester => $subject->semester);
+
+        return [
+            'semesters' => $semesters->map->toOption()->all(),
+            'semester' => $semesters->first(fn (Semester $item): bool => $item->key() === $semesterKey)
+                ?? $semesters->first(),
+        ];
+    }
+
+    /**
+     * @return Builder<Subject>
+     */
+    private function activeOfTeacherQuery(User $teacher): Builder
+    {
+        return Subject::query()->whereBelongsTo($teacher, 'teacher')->active();
     }
 }

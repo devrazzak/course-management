@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\ListSubjectsRequest;
+use App\Http\Requests\ListBySemesterRequest;
 use App\Http\Resources\BatchResource;
 use App\Http\Resources\SubjectReportResource;
 use App\Models\Batch;
@@ -21,7 +21,7 @@ class BatchReportController extends Controller
 {
     public function __construct(private readonly SubjectService $subjectService) {}
 
-    public function show(ListSubjectsRequest $request, Batch $batch, ReportService $reportService): Response
+    public function show(ListBySemesterRequest $request, Batch $batch, ReportService $reportService): Response
     {
         Gate::authorize('viewReport', Subject::class);
 
@@ -37,7 +37,7 @@ class BatchReportController extends Controller
     }
 
     public function export(
-        ListSubjectsRequest $request,
+        ListBySemesterRequest $request,
         Batch $batch,
         ReportExportService $exportService,
     ): StreamedResponse {

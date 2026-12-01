@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\ListSubjectsRequest;
+use App\Http\Requests\ListBySemesterRequest;
 use App\Models\Subject;
 use App\Services\ReportExportService;
 use App\Services\ReportService;
@@ -17,7 +17,7 @@ class ReportController extends Controller
 {
     public function __construct(private readonly SubjectService $subjectService) {}
 
-    public function index(ListSubjectsRequest $request, ReportService $reportService): Response
+    public function index(ListBySemesterRequest $request, ReportService $reportService): Response
     {
         Gate::authorize('viewReport', Subject::class);
 
@@ -30,7 +30,7 @@ class ReportController extends Controller
         ]);
     }
 
-    public function export(ListSubjectsRequest $request, ReportExportService $exportService): StreamedResponse
+    public function export(ListBySemesterRequest $request, ReportExportService $exportService): StreamedResponse
     {
         Gate::authorize('viewReport', Subject::class);
 

@@ -44,6 +44,17 @@ class Assignment extends Model
         $query->where(fn (Builder $query) => $query->where('due_at', '>=', now())->orWhere('allow_late', true));
     }
 
+    /**
+     * Assignments that no longer accept submissions, the same rule as `is_closed`.
+     *
+     * @param  Builder<self>  $query
+     */
+    #[Scope]
+    protected function closed(Builder $query): void
+    {
+        $query->where('due_at', '<', now())->where('allow_late', false);
+    }
+
     /** @return Attribute<bool, never> */
     protected function isClosed(): Attribute
     {

@@ -6,7 +6,7 @@ use App\Enums\Exam;
 use App\Enums\Term;
 use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\ListSubjectsRequest;
+use App\Http\Requests\ListBySemesterRequest;
 use App\Http\Requests\Teacher\StoreSubjectRequest;
 use App\Http\Requests\Teacher\UpdateSubjectRequest;
 use App\Http\Resources\AssignmentResource;
@@ -28,7 +28,7 @@ class SubjectController extends Controller
 {
     public function __construct(private readonly SubjectService $subjectService) {}
 
-    public function index(ListSubjectsRequest $request, BatchService $batchService): Response
+    public function index(ListBySemesterRequest $request, BatchService $batchService): Response
     {
         Gate::authorize('viewAny', Subject::class);
 

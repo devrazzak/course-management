@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Enums\Term;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\ListSubjectsRequest;
+use App\Http\Requests\ListBySemesterRequest;
 use App\Http\Requests\StoreBatchRequest;
 use App\Http\Resources\BatchResource;
 use App\Http\Resources\StudentResource;
@@ -43,7 +43,7 @@ class BatchController extends Controller
     }
 
     public function show(
-        ListSubjectsRequest $request,
+        ListBySemesterRequest $request,
         Batch $batch,
         SubjectService $subjectService,
         UserService $userService,

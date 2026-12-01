@@ -3,11 +3,16 @@
 namespace App\Http\Controllers\Student;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\ListBySemesterRequest;
 use App\Http\Resources\AssignmentResource;
+use App\Http\Resources\StudentAssignmentResource;
 use App\Http\Resources\SubjectResource;
 use App\Http\Resources\SubmissionResource;
 use App\Models\Assignment;
+use App\Models\Subject;
 use App\Rules\UploadRules;
+use App\Services\AssignmentService;
+use App\Services\SubjectService;
 use App\Services\SubmissionService;
 use App\Support\PdfFile;
 use Illuminate\Http\Request;
@@ -20,6 +25,27 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class AssignmentController extends Controller
 {
+    /** The assignments of every subject in one semester, what is still to submit first. */
+    public function index(
+        ListBySemesterRequest $request,
+        SubjectService $subjectService,
+        AssignmentService $assignmentService,
+    ): Response {
+        Gate::authorize('viewAny', Subject::class);
+
+        $student = $request->user();
+        ['semesters' => $semesters, 'semester' => $semester] = $subjectService
+            ->semestersOfStudent($student, $request->validated('semester'));
+
+        return Inertia::render('student/assignments/index', [
+            'semesters' => $semesters,
+            'semester' => $semester?->key(),
+            'assignments' => StudentAssignmentResource::collection(
+                $assignmentService->listForStudentBySemester($student, $semester),
+            ),
+        ]);
+    }
+
     public function show(Request $request, Assignment $assignment, SubmissionService $submissionService): Response
     {
         Gate::authorize('view', $assignment);

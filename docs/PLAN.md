@@ -25,3 +25,6 @@ Work on the next unchecked step only. After each step: run the checks from `CLAU
 - [x] 21. Admin edits teacher and student accounts (backend): update route, `UpdateUserRequest`, default password follows a corrected ID; tests
 - [x] 22. Admin edits teacher and student accounts (frontend): Edit dialog in the user list, with the batch; remove the separate Change batch action
 - [x] 23. Show the batch on the assignment cards of the teacher dashboard
+- [x] 24. Assignments waiting for marks: earliest deadline first, See all link from the dashboard to a paginated marking page; tests
+- [x] 25. Teacher Assignments page in the sidebar: tabs All and Closed (by semester) and Waiting for marks (replaces the marking page); subject name on assignment cards; tests
+- [x] 26. Student Assignments page in the sidebar: own batch by semester, to submit first; subject name on the cards; See all from the dashboard; tests

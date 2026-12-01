@@ -26,6 +26,7 @@ class StudentAssignmentResource extends JsonResource
             'exam' => $this->exam,
             'title' => $this->title,
             'subject_code' => $this->whenLoaded('subject', fn (): string => $this->subject->code),
+            'subject_title' => $this->whenLoaded('subject', fn (): string => $this->subject->title),
             'due_at' => $this->due_at->toIso8601String(),
             'total_marks' => $this->total_marks,
             'is_closed' => $this->is_closed,

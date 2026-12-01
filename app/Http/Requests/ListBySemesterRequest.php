@@ -4,8 +4,8 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-/** Every page that lists subjects by semester. */
-class ListSubjectsRequest extends FormRequest
+/** Every page that lists subjects or assignments by semester. */
+class ListBySemesterRequest extends FormRequest
 {
     /**
      * @return array<string, array<int, mixed>>

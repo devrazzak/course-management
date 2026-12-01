@@ -52,6 +52,14 @@ function result(assignment: StudentAssignment) {
     return marks === null ? 'Waiting for marks' : `${marks} / ${total_marks} marks`;
 }
 
-function detail({ subject_code, due_at, total_marks }: StudentAssignment) {
-    return `Deadline: ${formatDateTime(due_at)}\n${[subject_code, `Total marks: ${total_marks}`].filter(Boolean).join(' · ')}`;
+function detail({ subject_code, subject_title, due_at, total_marks }: StudentAssignment) {
+    const deadline = `Deadline: ${formatDateTime(due_at)}`;
+    const marks = `Total marks: ${total_marks}`;
+
+    // Lists inside one subject leave the subject out
+    if (!subject_title) {
+        return `${deadline}\n${marks}`;
+    }
+
+    return `${subject_title} (${subject_code})\n${marks}\n${deadline}`;
 }

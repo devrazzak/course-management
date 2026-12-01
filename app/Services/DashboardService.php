@@ -15,7 +15,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class DashboardService
 {
-    public function __construct(private readonly SubjectService $subjectService) {}
+    public function __construct(
+        private readonly SubjectService $subjectService,
+        private readonly AssignmentService $assignmentService,
+    ) {}
 
     /**
      * @return array{stats: array<string, int>, pendingTeachers: Collection<int, User>, teachers: Collection<int, User>, batches: Collection<int, Batch>}
@@ -55,28 +58,20 @@ class DashboardService
      */
     public function forTeacher(User $teacher): array
     {
-        $assignments = Assignment::query()
-            ->whereHas('subject', fn (Builder $query) => $query->whereBelongsTo($teacher, 'teacher'));
-
-        $toGrade = (clone $assignments)
-            ->whereHas('submissions', fn (Builder $query) => $query->whereNull('graded_at'));
+        $toGrade = $this->assignmentService->waitingForMarks($teacher);
         $ungraded = Submission::query()
             ->whereNull('graded_at')
-            ->whereHas('assignment', fn (Builder $query) => $query->whereIn('id', $assignments->clone()->select('id')));
+            ->whereHas('assignment.subject', fn (Builder $query) => $query->whereBelongsTo($teacher, 'teacher'));
 
         return [
             'stats' => [
                 // A teacher teaches over many semesters, so all of them count
                 'subjects' => $teacher->subjects()->count(),
-                'assignments_to_mark' => $toGrade->clone()->count(),
+                'assignments_to_mark' => $toGrade->clone()->reorder()->count(),
                 'submissions_to_mark' => $ungraded->count(),
             ],
-            'toGrade' => $toGrade
-                ->with('subject.batch')
-                ->withCount(['submissions as ungraded_count' => fn (Builder $query) => $query->whereNull('graded_at')])
-                ->latest('id')
-                ->limit($this->listSize())
-                ->get(),
+            // The dashboard shows the first few; the marking page lists them all
+            'toGrade' => $toGrade->limit($this->listSize())->get(),
             'subjects' => $this->subjectService->activeOfTeacher($teacher),
         ];
     }

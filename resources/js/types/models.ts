@@ -115,6 +115,7 @@ export type Assignment = {
     allow_late: boolean;
     is_closed: boolean;
     subject_code?: string;
+    subject_title?: string;
     batch_name?: string;
     submissions_count?: number;
     ungraded_count?: number;
@@ -142,6 +143,7 @@ export type StudentAssignment = {
     total_marks: number;
     is_closed: boolean;
     subject_code?: string;
+    subject_title?: string;
     status: SubmissionStatus;
     marks: number | null;
 };

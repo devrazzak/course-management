@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Student;
 
 use App\Enums\Exam;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\ListSubjectsRequest;
+use App\Http\Requests\ListBySemesterRequest;
 use App\Http\Resources\LectureResource;
 use App\Http\Resources\StudentAssignmentResource;
 use App\Http\Resources\SubjectResource;
@@ -19,7 +19,7 @@ use Inertia\Response;
 
 class SubjectController extends Controller
 {
-    public function index(ListSubjectsRequest $request, SubjectService $subjectService): Response
+    public function index(ListBySemesterRequest $request, SubjectService $subjectService): Response
     {
         Gate::authorize('viewAny', Subject::class);
 

@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Teacher;
 
 use App\Enums\Term;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\ListSubjectsRequest;
+use App\Http\Requests\ListBySemesterRequest;
 use App\Http\Requests\StoreBatchRequest;
 use App\Http\Resources\BatchResource;
 use App\Http\Resources\StudentResource;
@@ -41,7 +41,7 @@ class BatchController extends Controller
         return redirect()->route('teacher.batches.show', $batch)->with('success', 'Batch created.');
     }
 
-    public function show(ListSubjectsRequest $request, Batch $batch, SubjectService $subjectService): Response
+    public function show(ListBySemesterRequest $request, Batch $batch, SubjectService $subjectService): Response
     {
         Gate::authorize('view', $batch);
 

@@ -35,11 +35,21 @@ export function AssignmentCards({ assignments, empty }: { assignments: Assignmen
 }
 
 function count({ submissions_count, ungraded_count }: Assignment) {
-    return ungraded_count === undefined
-        ? `${plural(submissions_count ?? 0, 'submission')} received`
-        : `${plural(ungraded_count, 'submission')} to mark`;
+    return ungraded_count
+        ? `${plural(ungraded_count, 'submission')} to mark`
+        : `${plural(submissions_count ?? 0, 'submission')} received`;
 }
 
-function detail({ subject_code, batch_name, due_at, total_marks }: Assignment) {
-    return `Deadline: ${formatDateTime(due_at)}\n${[subject_code, batch_name, `Total marks: ${total_marks}`].filter(Boolean).join(' · ')}`;
+function detail({ subject_code, subject_title, batch_name, due_at, total_marks }: Assignment) {
+    const deadline = `Deadline: ${formatDateTime(due_at)}`;
+    const marks = `Total marks: ${total_marks}`;
+
+    // Lists inside one subject leave the subject out
+    if (!subject_title) {
+        return `${deadline}\n${marks}`;
+    }
+
+    const details = [batch_name, marks].filter(Boolean).join(' · ');
+
+    return `${subject_title} (${subject_code})\n${details}\n${deadline}`;
 }

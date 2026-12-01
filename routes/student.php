@@ -14,6 +14,7 @@ Route::resource('subjects', SubjectController::class)->only(['index', 'show']);
 Route::get('lectures/{lecture}/download', [LectureController::class, 'download'])->name('lectures.download');
 Route::get('lectures/{lecture}/view', [LectureController::class, 'view'])->name('lectures.view');
 
+Route::get('assignments', [AssignmentController::class, 'index'])->name('assignments.index');
 Route::get('assignments/{assignment}', [AssignmentController::class, 'show'])->name('assignments.show');
 Route::get('assignments/{assignment}/attachment', [AssignmentController::class, 'attachment'])
     ->name('assignments.attachment');

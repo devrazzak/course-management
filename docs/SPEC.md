@@ -135,7 +135,7 @@ Foreign keys use `restrictOnDelete()`. Teachers archive or keep records with his
 ### Subjects
 - A teacher creates a subject inside a batch with code, title, term and year. The admin can too, and also chooses the active teacher who teaches it.
 - The admin can do everything a teacher can do with every subject: edit, archive, delete, lectures, assignments, deadlines, submissions and grading. The admin works from the batch page: its subjects tab has Create subject and the archived subjects of the batch. A subject or assignment then opens on the teacher pages; the teacher dashboard, batch pages and subject lists stay teacher only.
-- Lists show the newest record first: subjects, lectures, assignments, batches, users and the dashboard lists. Student lists are always in university ID order: inside a batch, inside an assignment and in the user list, where the other users come first (newest first) and the students follow.
+- Lists show the newest record first: subjects, lectures, assignments, batches, users and the dashboard lists. Student lists are always in university ID order: inside a batch, inside an assignment and in the user list, where the other users come first (newest first) and the students follow. The one exception is the work a teacher still has to mark: it comes earliest deadline first, five on the dashboard with a See all link to the Waiting for marks tab of the teacher's Assignments page.
 - Pages list subjects by semester; the default is the latest semester that has subjects.
 - Archived subjects are hidden from students and listed separately for the teacher.
 - A teacher can delete an own subject that has no lectures and no assignments, archived or not. Any other subject can only be archived by the teacher. The admin can delete any subject (see Deleting).
@@ -146,6 +146,9 @@ Foreign keys use `restrictOnDelete()`. Teachers archive or keep records with his
 - Students of the subject's batch can view and download them.
 
 ### Assignments and submissions
+- The teacher sidebar has an Assignments page with three tabs. All lists the assignments of the teacher's active subjects in one semester, newest first, with a semester dropdown that defaults to the latest semester, as on the subjects page. Closed lists the closed assignments of that semester, newest first, with the submissions still to mark on each card. Waiting for marks lists every assignment with a submission still to mark, from any semester or subject, earliest deadline first. Each tab is paginated on its own.
+- The student sidebar has an Assignments page: the assignments of every subject of the own batch (not archived) in one semester, with the same semester dropdown. What is still to submit comes first, then the submitted and closed ones, each group earliest deadline first. The student dashboard shows five assignments to submit, with a See all link to this page when there are more.
+- Assignment cards that mix subjects show the subject title and code, and the batch on the teacher's lists.
 - Teacher creates an assignment for the Mid Term or the Final, with title, instructions, optional attachment, deadline, total marks and the late rule.
 - The teacher can replace the question file or remove it, also after students have submitted.
 - **Extend deadline**: the teacher sets a new `due_at`; it must be later than the current one. Only `due_at` changes. The normal edit form has no deadline field, so this is the only way to change it.
